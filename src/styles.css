@@ -196,10 +196,6 @@ body {
   will-change: transform;
 }
 .stage.gesturing .node .card { filter: none; }
-.stage.gesturing .branch,
-.stage.gesturing .node,
-.stage.gesturing .trunk { animation: none !important; }
-.stage.gesturing .node { opacity: 1; }
 
 .foliage ellipse { fill: #d5e4c8; opacity: 0.38; }
 .trunk { fill: url(#trunk); opacity: 0; }
@@ -240,6 +236,11 @@ body {
 .node.dim { opacity: 0.22; }
 .node.related { opacity: 1; }
 .branch.dim { opacity: 0.18; }
+.tree.settled .branch { stroke-dashoffset: 0; animation: none; }
+.tree.settled .branch.hypothesis { stroke-dasharray: 0.035 0.025; stroke-dashoffset: 0; animation: none; }
+.tree.settled .node { opacity: 1; animation: none; }
+.tree.settled .node.dim { opacity: 0.22; }
+.tree.settled .trunk { opacity: 0.92; animation: none; }
 
 .zoom-controls {
   position: absolute;
@@ -497,6 +498,10 @@ body.list-mode .legend-bar { display: none; }
 @keyframes slideIn {
   from { transform: translateX(24px); opacity: 0; }
   to { transform: none; opacity: 1; }
+}
+
+@media (max-width: 820px), (pointer: coarse) {
+  .node .card { filter: none; }
 }
 
 @media (max-width: 820px) {

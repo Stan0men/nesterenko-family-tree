@@ -380,9 +380,31 @@ function renderTree(): void {
     });
   });
 
-  requestAnimationFrame(() => {
-    svg.classList.add("grown");
-  });
+  startIntro();
+}
+
+let introTimer = 0;
+let introFinished = false;
+
+function settleTree(): void {
+  introFinished = true;
+  if (introTimer) {
+    window.clearTimeout(introTimer);
+    introTimer = 0;
+  }
+  svg.classList.add("grown");
+  svg.classList.add("settled");
+}
+
+function startIntro(): void {
+  if (introFinished) {
+    settleTree();
+    return;
+  }
+  svg.classList.remove("settled");
+  requestAnimationFrame(() => svg.classList.add("grown"));
+  const lastDelay = 80 + Math.max(0, data.people.length - 1) * 18;
+  introTimer = window.setTimeout(settleTree, lastDelay + 1200 + 80);
 }
 
 function escapeXml(value: string): string {
@@ -832,6 +854,7 @@ function bindStage(): void {
   const beginGesture = () => {
     if (gesture) return;
     gesture = true;
+    if (!svg.classList.contains("settled")) settleTree();
     stage.classList.add("gesturing");
   };
   const endGesture = () => {
@@ -956,6 +979,7 @@ function bindUi(): void {
     renderChrome();
     renderTree();
     if (viewMode === "tree") initialView();
+    settleTree();
     if (selectedId) openPerson(selectedId);
     if (viewMode === "list") renderList();
   });
