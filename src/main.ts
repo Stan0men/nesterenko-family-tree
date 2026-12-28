@@ -50,13 +50,18 @@ app.innerHTML = `
         </label>
         <a class="btn pdf" id="pdf-link" download></a>
         <button class="btn ghost" id="lang-toggle" type="button"></button>
-        <button class="btn ghost" id="list-toggle" type="button" data-i18n="people"></button>
+        <div class="mode-toggle" role="group" aria-label="Дерево / Список">
+          <button class="btn ghost" id="mode-tree" type="button" data-i18n="treeMode"></button>
+          <button class="btn ghost" id="mode-list" type="button" data-i18n="listMode"></button>
+        </div>
       </div>
     </header>
 
     <section class="legend-bar" id="legend"></section>
 
-    <main class="stage-wrap">
+    <main class="list-wrap" id="list-wrap" hidden></main>
+
+    <main class="stage-wrap" id="stage-wrap">
       <div class="stage" id="stage">
         <svg id="tree" class="tree" xmlns="http://www.w3.org/2000/svg"></svg>
       </div>
@@ -69,9 +74,9 @@ app.innerHTML = `
       <p class="hint" data-i18n="hint"></p>
     </main>
 
+    <div class="sheet-backdrop" id="sheet-backdrop" hidden></div>
     <aside class="panel" id="panel" hidden></aside>
     <div class="tooltip" id="tooltip" hidden></div>
-    <div class="drawer" id="drawer" hidden></div>
     <div class="lightbox" id="lightbox" hidden></div>
   </div>
 `;
@@ -80,14 +85,32 @@ const stage = document.querySelector<HTMLDivElement>("#stage")!;
 const svg = document.querySelector<SVGSVGElement>("#tree")!;
 const panel = document.querySelector<HTMLElement>("#panel")!;
 const tooltip = document.querySelector<HTMLElement>("#tooltip")!;
-const drawer = document.querySelector<HTMLElement>("#drawer")!;
+const listWrap = document.querySelector<HTMLElement>("#list-wrap")!;
+const stageWrap = document.querySelector<HTMLElement>("#stage-wrap")!;
+const sheetBackdrop = document.querySelector<HTMLElement>("#sheet-backdrop")!;
 const lightbox = document.querySelector<HTMLElement>("#lightbox")!;
 const searchInput = document.querySelector<HTMLInputElement>("#search")!;
 const searchResults = document.querySelector<HTMLUListElement>("#search-results")!;
 
 function asset(path: string): string {
-  return `${BASE}${path}`.replace(/\/{2,}/g, "/").replace(":/", "://");
+  const base = BASE.endsWith("/") ? BASE : `${BASE}/`;
+  return `${base}${path.replace(/^\//, "")}`;
 }
+
+type ViewMode = "tree" | "list";
+const MODE_KEY = "nesterenko-view";
+
+function isPhoneLayout(): boolean {
+  return window.matchMedia("(max-width: 820px), (pointer: coarse)").matches;
+}
+
+function readMode(): ViewMode {
+  const saved = localStorage.getItem(MODE_KEY);
+  if (saved === "tree" || saved === "list") return saved;
+  return isPhoneLayout() ? "list" : "tree";
+}
+
+let viewMode: ViewMode = readMode();
 
 function ui() {
   return t(lang);
@@ -297,10 +320,6 @@ function renderTree(): void {
       applyHighlight();
       hideTooltip();
     });
-    el.addEventListener("click", (ev) => {
-      ev.stopPropagation();
-      openPerson(id);
-    });
   });
 
   requestAnimationFrame(() => {
@@ -362,6 +381,13 @@ function personLink(id: string | null): string {
   return `<button type="button" class="chip" data-goto="${id}">${escapeXml(p.displayName)}</button>`;
 }
 
+function sourceBadge(person: Person): string {
+  const strings = ui();
+  if (person.status === "hypothesis" || person.parentLink === "hypothesis") return strings.sourceBadgeHypothesis;
+  if (person.status === "archive") return strings.sourceBadgeArchive;
+  return strings.sourceBadgeFamily;
+}
+
 function openPerson(id: string): void {
   selectedId = id;
   applyHighlight();
@@ -370,13 +396,20 @@ function openPerson(id: string): void {
   const strings = ui();
   const children = childrenOf.get(id) ?? [];
   const scans = person.scanIds.map((sid) => scansById.get(sid)).filter((s): s is Scan => Boolean(s));
+  const familyOnly = person.sourceIds.every((sid) => sourcesById.get(sid)?.type === "family") && scans.length === 0;
+  const onlineLinks = [
+    ...person.links,
+    ...person.sourceIds.map((sid) => sourcesById.get(sid)).filter((s) => s?.href).map((s) => ({ label: s!.label, href: s!.href! })),
+  ];
   panel.hidden = false;
+  sheetBackdrop.hidden = false;
+  panel.classList.toggle("sheet", isPhoneLayout());
   panel.innerHTML = `
     <div class="panel-head">
       <div>
-        <p class="role-line">${escapeXml(person.generationLabel ?? "")}</p>
+        <p class="role-line">${escapeXml(person.role ?? person.generationLabel ?? "")}</p>
         <h2>${escapeXml(person.displayName)}</h2>
-        <p class="status-pill ${statusClass(person)}">${escapeXml(statusText(person))}</p>
+        <p class="status-pill ${statusClass(person)}">${escapeXml(sourceBadge(person))}</p>
       </div>
       <button type="button" class="icon-btn" id="panel-close" aria-label="${strings.close}">×</button>
     </div>
@@ -387,61 +420,78 @@ function openPerson(id: string): void {
       ${person.death ? `<p><b>${strings.died}:</b> ${escapeXml(person.death.display)}${person.death.place ? ", " + escapeXml(person.death.place) : ""}</p>` : ""}
       ${person.places.length ? `<p><b>${strings.places}:</b> ${escapeXml(person.places.join(" · "))}</p>` : ""}
       ${person.parentLink === "hypothesis" ? `<p class="hyp-note">${strings.hypothesisLink}</p>` : ""}
-      <div class="rel">
-        <p><b>${strings.father}:</b> ${person.fatherId ? personLink(person.fatherId) : "—"}</p>
-        <p><b>${strings.mother}:</b> ${person.motherId ? personLink(person.motherId) : "—"}</p>
-        <p><b>${strings.spouses}:</b> ${person.spouseIds.length ? person.spouseIds.map(personLink).join(" ") : "—"}</p>
-        <p><b>${strings.children}:</b> ${children.length ? children.map(personLink).join(" ") : "—"}</p>
+      <div class="walk">
+        <div>
+          <b>${strings.walkParents}</b>
+          <div class="walk-row">
+            ${person.fatherId ? personLink(person.fatherId) : ""}
+            ${person.motherId ? personLink(person.motherId) : ""}
+            ${!person.fatherId && !person.motherId ? "<span>—</span>" : ""}
+          </div>
+        </div>
+        <div>
+          <b>${strings.walkChildren}</b>
+          <div class="walk-row">${children.length ? children.map(personLink).join("") : "<span>—</span>"}</div>
+        </div>
       </div>
       ${person.notes.length ? `<h3>${strings.notes}</h3><ul>${person.notes.map((n) => `<li>${escapeXml(n)}</li>`).join("")}</ul>` : ""}
       <h3>${strings.sources}</h3>
+      ${familyOnly ? `<p class="family-only">${strings.familyOnly}</p>` : ""}
       <ul>${person.sourceIds
         .map((sid) => sourcesById.get(sid))
         .filter(Boolean)
-        .map((s) => `<li>${escapeXml(s!.citation)}${s!.href ? ` · <a href="${s!.href}" target="_blank" rel="noreferrer">${escapeXml(s!.label)}</a>` : ""}</li>`)
+        .map((s) => `<li><span class="status-pill ${s!.type === "family" ? "family" : s!.type === "archive" ? "archive" : "hypothesis"}">${escapeXml(s!.type === "family" ? strings.sourceBadgeFamily : s!.label)}</span> ${escapeXml(s!.citation)}</li>`)
         .join("")}</ul>
-      ${person.links.map((l) => `<p><a href="${l.href}" target="_blank" rel="noreferrer">${escapeXml(l.label)}</a></p>`).join("")}
+      ${
+        onlineLinks.length
+          ? onlineLinks.map((l) => `<p><a href="${l.href}" target="_blank" rel="noreferrer">${escapeXml(l.label)}</a></p>`).join("")
+          : scans.length
+            ? `<p class="muted">${strings.noOnlineLink}</p>`
+            : ""
+      }
       ${
         scans.length
           ? `<h3>${strings.scans}</h3>${scans
-              .map(
-                (scan) => `
+              .map((scan) => {
+                const others = scan.personIds
+                  .filter((pid) => pid !== person.id)
+                  .map((pid) => peopleById.get(pid)?.displayName)
+                  .filter(Boolean);
+                return `
             <figure class="scan">
               ${scan.kind === "searched-not-found" ? `<figcaption class="search-flag">${strings.searchedNotFound}</figcaption>` : ""}
               <button type="button" class="scan-btn" data-scan="${scan.id}">
-                <img src="${asset(scan.file)}" alt="${escapeXml(scan.title)}" />
+                <img src="${asset(scan.file)}" alt="${escapeXml(scan.title)}" loading="lazy" />
               </button>
               <figcaption>${escapeXml(scan.citation)}</figcaption>
-            </figure>`,
-              )
+              ${others.length ? `<p class="shared-scan">${strings.sharedScan}: ${escapeXml(others.join(", "))}</p>` : ""}
+            </figure>`;
+              })
               .join("")}`
-          : ""
+          : familyOnly
+            ? ""
+            : `<p class="family-only">${strings.familyOnly}</p>`
       }
     </div>
   `;
   panel.querySelector("#panel-close")?.addEventListener("click", closePanel);
   panel.querySelectorAll<HTMLButtonElement>("[data-goto]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const next = btn.dataset.goto!;
-      openPerson(next);
-      focusPerson(next);
-    });
+    btn.addEventListener("click", () => openPerson(btn.dataset.goto!));
   });
   panel.querySelectorAll<HTMLButtonElement>("[data-scan]").forEach((btn) => {
     btn.addEventListener("click", () => openLightbox(btn.dataset.scan!));
   });
-}
-
-function statusText(person: Person): string {
-  const strings = ui();
-  if (person.status === "hypothesis") return strings.hypothesis;
-  if (person.status === "archive") return strings.confirmed;
-  return strings.family;
+  panel.querySelectorAll<HTMLImageElement>(".scan img").forEach((img) => {
+    img.addEventListener("error", () => {
+      img.replaceWith(Object.assign(document.createElement("p"), { className: "family-only", textContent: img.alt }));
+    });
+  });
 }
 
 function closePanel(): void {
   selectedId = null;
   panel.hidden = true;
+  sheetBackdrop.hidden = true;
   applyHighlight();
 }
 
@@ -465,7 +515,7 @@ function openLightbox(scanId: string): void {
   const img = lightbox.querySelector<HTMLImageElement>("#lb-img")!;
   const lbStage = lightbox.querySelector<HTMLElement>("#lb-stage")!;
   const apply = () => {
-    img.style.transform = `translate(${lightboxX}px, ${lightboxY}px) scale(${lightboxScale})`;
+    img.style.transform = `translate3d(${lightboxX}px, ${lightboxY}px, 0) scale(${lightboxScale})`;
   };
   apply();
   lightbox.querySelector("#lb-close")?.addEventListener("click", closeLightbox);
@@ -474,34 +524,64 @@ function openLightbox(scanId: string): void {
     lightboxScale = Math.min(6, Math.max(0.6, lightboxScale * (ev.deltaY < 0 ? 1.12 : 0.9)));
     apply();
   }, { passive: false });
-  let dragging = false;
+  const pts = new Map<number, { x: number; y: number }>();
   let lx = 0;
   let ly = 0;
+  let pinch0 = 0;
+  let scale0 = 1;
   lbStage.addEventListener("pointerdown", (ev) => {
-    dragging = true;
+    pts.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+    lbStage.setPointerCapture(ev.pointerId);
     lx = ev.clientX;
     ly = ev.clientY;
-    lbStage.setPointerCapture(ev.pointerId);
+    if (pts.size === 2) {
+      const [a, b] = [...pts.values()];
+      pinch0 = Math.hypot(a.x - b.x, a.y - b.y) || 1;
+      scale0 = lightboxScale;
+    }
   });
   lbStage.addEventListener("pointermove", (ev) => {
-    if (!dragging) return;
+    if (!pts.has(ev.pointerId)) return;
+    pts.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+    if (pts.size === 2) {
+      const [a, b] = [...pts.values()];
+      const dist = Math.hypot(a.x - b.x, a.y - b.y) || 1;
+      lightboxScale = Math.min(6, Math.max(0.6, scale0 * (dist / pinch0)));
+      apply();
+      return;
+    }
     lightboxX += ev.clientX - lx;
     lightboxY += ev.clientY - ly;
     lx = ev.clientX;
     ly = ev.clientY;
     apply();
   });
-  lbStage.addEventListener("pointerup", () => {
-    dragging = false;
-  });
+  const endLb = (ev: PointerEvent) => {
+    pts.delete(ev.pointerId);
+  };
+  lbStage.addEventListener("pointerup", endLb);
+  lbStage.addEventListener("pointercancel", endLb);
 }
 
 function closeLightbox(): void {
   lightbox.hidden = true;
 }
 
+let transformRaf = 0;
 function applyTransform(): void {
-  svg.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
+  if (transformRaf) return;
+  transformRaf = requestAnimationFrame(() => {
+    transformRaf = 0;
+    svg.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${scale})`;
+  });
+}
+
+function applyTransformNow(): void {
+  if (transformRaf) {
+    cancelAnimationFrame(transformRaf);
+    transformRaf = 0;
+  }
+  svg.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${scale})`;
 }
 
 function fitTree(): void {
@@ -554,6 +634,8 @@ function renderChrome(): void {
   pdf.href = asset(data.meta.pdf);
   pdf.textContent = strings.downloadPdf;
   document.querySelector("#lang-toggle")!.textContent = strings.lang;
+  document.querySelector("#mode-tree")!.textContent = strings.treeMode;
+  document.querySelector("#mode-list")!.textContent = strings.listMode;
   document.querySelectorAll<HTMLElement>("[data-i18n]").forEach((el) => {
     const key = el.dataset.i18n as keyof typeof strings;
     if (strings[key]) el.textContent = strings[key];
@@ -565,37 +647,95 @@ function renderChrome(): void {
   renderLegend();
 }
 
-function renderDrawer(): void {
+const LIST_GROUPS: { title: string; ids: string[] }[] = [
+  {
+    title: "Батькова лінія — Нестеренки",
+    ids: [
+      "yakiv", "andrii-yakovych", "mariia-maryna", "nestor", "mariana-pylypivna",
+      "makarii", "hryhorii-nestorovych", "stefan", "markiian", "mariia-ihnativna",
+      "mykhailo-andriiovych", "varvara-dmytrivna", "paraskeva", "antonii", "synklitiia",
+      "ioann", "yevfrosyniia", "feodosii", "klyment", "ahrypyna", "syla", "zina",
+      "hryhorii-klymovych", "maryna-pylypivna", "vasyl", "hanna-hryhorivna",
+      "halyna-hryhorivna", "mariia-hryhorivna", "tetiana-hryhorivna",
+      "mykola-vasylovych", "anatolii", "valentyna-vasylivna", "oleksandr", "oksana",
+    ],
+  },
+  {
+    title: "Сатиренки і Даценки",
+    ids: [
+      "terentii", "oleksandra-datsenko", "lidiia", "mykola-terentiiovych",
+      "yevheniia-terentiivna", "liuba-terentiivna",
+    ],
+  },
+  {
+    title: "Материна лінія — Мельники",
+    ids: [
+      "hryhorii-osypovych", "akylyna", "andrii-melnyk", "zhenia", "ivan-nevidomskyi",
+      "dmytro-nevidomskyi", "oleksandr-nevidomskyi", "marusia", "ihor-kovalchuk",
+      "kostiantyn-kovalchuk", "hrysha", "volodymyr-melnyk", "ruslan-melnyk",
+      "andrii-andriiovych", "viktor-melnyk", "valentyna-andriivna", "mykola-melnyk",
+      "nataliia", "alla",
+    ],
+  },
+  {
+    title: "Мохначі",
+    ids: ["ivan-mokhnach", "kseniia", "horpyna", "mokhnach-priadko-mother"],
+  },
+  {
+    title: "Маковійчуки",
+    ids: ["pavlo-makoviichuk", "oleksandra-makoviichuk", "lina"],
+  },
+  {
+    title: "Прядки",
+    ids: ["tymofii-priadko", "vasyl-priadko", "avksentii-priadko", "oleksii-priadko", "priadko-mykola"],
+  },
+];
+
+function renderList(): void {
   const strings = ui();
-  const items = [...data.people].sort((a, b) => a.displayName.localeCompare(b.displayName, "uk"));
-  drawer.innerHTML = `
-    <div class="drawer-head">
-      <h2>${strings.people} · ${items.length}</h2>
-      <button type="button" id="drawer-close">×</button>
-    </div>
-    <ul>${items
-      .map(
-        (p) =>
-          `<li><button type="button" data-goto="${p.id}"><b>${escapeXml(p.displayName)}</b><span>${escapeXml(datesLine(p) || p.role || "")}</span></button></li>`,
-      )
-      .join("")}</ul>
-    <section class="chronicle">
-      <h3>${strings.chronicle}</h3>
-      ${data.meta.chronicle.map((line) => `<p>${escapeXml(line)}</p>`).join("")}
-      <p>${escapeXml(data.meta.footerArchive)}</p>
-      <p>${escapeXml(data.meta.footerMaternal)}</p>
-    </section>
-  `;
-  drawer.querySelector("#drawer-close")?.addEventListener("click", () => {
-    drawer.hidden = true;
+  listWrap.innerHTML = LIST_GROUPS.map((group) => {
+    const cards = group.ids
+      .map((id) => peopleById.get(id))
+      .filter((p): p is Person => Boolean(p))
+      .map((person) => {
+        const dates = datesLine(person);
+        const place = person.birth?.place || person.places[0] || "";
+        return `
+          <article class="person-card ${statusClass(person)}">
+            <button type="button" class="person-open" data-goto="${person.id}">
+              <span class="person-rel">${escapeXml(person.role ?? "")}</span>
+              <strong>${escapeXml(person.displayName)}</strong>
+              ${dates ? `<span>${escapeXml(dates)}</span>` : ""}
+              ${place ? `<span>${escapeXml(place)}</span>` : ""}
+              <span class="person-source">${escapeXml(sourceBadge(person))}${person.scanIds.length ? " · скан" : ""}</span>
+              <span class="tap-hint">${strings.tapForDetails}</span>
+            </button>
+            <div class="walk-row">
+              ${person.fatherId ? `<button type="button" class="chip" data-goto="${person.fatherId}">${strings.father}</button>` : ""}
+              ${person.motherId ? `<button type="button" class="chip" data-goto="${person.motherId}">${strings.mother}</button>` : ""}
+              ${(childrenOf.get(person.id) ?? []).slice(0, 4).map((cid) => `<button type="button" class="chip" data-goto="${cid}">${strings.walkChildren}</button>`).join("")}
+            </div>
+          </article>`;
+      })
+      .join("");
+    return `<section class="list-group"><h2>${escapeXml(group.title)}</h2>${cards}</section>`;
+  }).join("");
+  listWrap.querySelectorAll<HTMLButtonElement>("[data-goto]").forEach((btn) => {
+    btn.addEventListener("click", () => openPerson(btn.dataset.goto!));
   });
-  drawer.querySelectorAll<HTMLButtonElement>("[data-goto]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      drawer.hidden = true;
-      openPerson(btn.dataset.goto!);
-      focusPerson(btn.dataset.goto!);
-    });
-  });
+}
+
+function setMode(mode: ViewMode, persist = true): void {
+  viewMode = mode;
+  if (persist) localStorage.setItem(MODE_KEY, mode);
+  const list = mode === "list";
+  listWrap.hidden = !list;
+  stageWrap.hidden = list;
+  document.querySelector("#mode-tree")?.classList.toggle("active", !list);
+  document.querySelector("#mode-list")?.classList.toggle("active", list);
+  document.body.classList.toggle("list-mode", list);
+  if (list) renderList();
+  else initialView();
 }
 
 function searchPeople(query: string): Person[] {
@@ -604,51 +744,131 @@ function searchPeople(query: string): Person[] {
   return data.people.filter((p) => p.searchText.toLowerCase().includes(q)).slice(0, 8);
 }
 
+function zoomAt(clientX: number, clientY: number, nextScale: number): void {
+  const rect = stage.getBoundingClientRect();
+  const mx = clientX - rect.left;
+  const my = clientY - rect.top;
+  const next = Math.min(2.8, Math.max(0.18, nextScale));
+  tx = mx - ((mx - tx) * next) / scale;
+  ty = my - ((my - ty) * next) / scale;
+  scale = next;
+  applyTransform();
+}
+
 function bindStage(): void {
+  const pointers = new Map<number, { x: number; y: number }>();
   let dragging = false;
+  let moved = false;
   let lastX = 0;
   let lastY = 0;
-  const pointers = new Map<number, { x: number; y: number }>();
   let pinchStart = 0;
   let scaleStart = 1;
+  let pinchMidX = 0;
+  let pinchMidY = 0;
+  let startTx = 0;
+  let startTy = 0;
+  let tapNode: string | null = null;
+  let lastTap = 0;
+  let gesture = false;
+
+  const beginGesture = () => {
+    if (gesture) return;
+    gesture = true;
+    stage.classList.add("gesturing");
+  };
+  const endGesture = () => {
+    gesture = false;
+    stage.classList.remove("gesturing");
+    applyTransformNow();
+  };
 
   stage.addEventListener("pointerdown", (ev) => {
-    if ((ev.target as Element).closest(".node")) return;
     pointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
     stage.setPointerCapture(ev.pointerId);
+    moved = false;
+    const node = (ev.target as Element).closest?.(".node") as SVGGElement | null;
+    tapNode = node?.dataset.id ?? null;
     if (pointers.size === 1) {
       dragging = true;
       lastX = ev.clientX;
       lastY = ev.clientY;
     } else if (pointers.size === 2) {
       const [a, b] = [...pointers.values()];
-      pinchStart = Math.hypot(a.x - b.x, a.y - b.y);
+      pinchStart = Math.hypot(a.x - b.x, a.y - b.y) || 1;
       scaleStart = scale;
+      pinchMidX = (a.x + b.x) / 2;
+      pinchMidY = (a.y + b.y) / 2;
+      startTx = tx;
+      startTy = ty;
       dragging = false;
+      tapNode = null;
+      beginGesture();
     }
   });
+
   stage.addEventListener("pointermove", (ev) => {
     if (!pointers.has(ev.pointerId)) return;
     pointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
     if (pointers.size === 2) {
       const [a, b] = [...pointers.values()];
-      const dist = Math.hypot(a.x - b.x, a.y - b.y);
-      if (pinchStart) {
-        scale = Math.min(2.8, Math.max(0.18, scaleStart * (dist / pinchStart)));
-        applyTransform();
-      }
+      const dist = Math.hypot(a.x - b.x, a.y - b.y) || 1;
+      const midX = (a.x + b.x) / 2;
+      const midY = (a.y + b.y) / 2;
+      const rect = stage.getBoundingClientRect();
+      const next = Math.min(2.8, Math.max(0.18, scaleStart * (dist / pinchStart)));
+      const startMx = pinchMidX - rect.left;
+      const startMy = pinchMidY - rect.top;
+      tx = midX - rect.left - ((startMx - startTx) * next) / scaleStart;
+      ty = midY - rect.top - ((startMy - startTy) * next) / scaleStart;
+      scale = next;
+      applyTransform();
       return;
     }
     if (!dragging) return;
-    tx += ev.clientX - lastX;
-    ty += ev.clientY - lastY;
+    const dx = ev.clientX - lastX;
+    const dy = ev.clientY - lastY;
+    if (Math.hypot(dx, dy) > 7) {
+      moved = true;
+      tapNode = null;
+      beginGesture();
+    }
+    if (!moved) return;
+    tx += dx;
+    ty += dy;
     lastX = ev.clientX;
     lastY = ev.clientY;
     applyTransform();
   });
+
   const endPointer = (ev: PointerEvent) => {
+    const wasTap = !moved && tapNode && pointers.size === 1;
+    const nodeId = tapNode;
     pointers.delete(ev.pointerId);
+    if (pointers.size < 2) pinchStart = 0;
     dragging = pointers.size === 1;
+    if (pointers.size === 0) {
+      endGesture();
+      if (wasTap && nodeId) {
+        const now = Date.now();
+        if (now - lastTap < 280) {
+          zoomAt(ev.clientX, ev.clientY, scale * 1.45);
+          lastTap = 0;
+        } else {
+          openPerson(nodeId);
+          lastTap = now;
+        }
+      } else if (!moved && pointers.size === 0) {
+        const now = Date.now();
+        if (now - lastTap < 280) {
+          zoomAt(ev.clientX, ev.clientY, scale * 1.45);
+          lastTap = 0;
+        } else {
+          lastTap = now;
+        }
+      }
+      tapNode = null;
+      moved = false;
+    }
   };
   stage.addEventListener("pointerup", endPointer);
   stage.addEventListener("pointercancel", endPointer);
@@ -656,14 +876,7 @@ function bindStage(): void {
     "wheel",
     (ev) => {
       ev.preventDefault();
-      const rect = stage.getBoundingClientRect();
-      const mx = ev.clientX - rect.left;
-      const my = ev.clientY - rect.top;
-      const next = Math.min(2.8, Math.max(0.18, scale * (ev.deltaY < 0 ? 1.08 : 0.92)));
-      tx = mx - ((mx - tx) * next) / scale;
-      ty = my - ((my - ty) * next) / scale;
-      scale = next;
-      applyTransform();
+      zoomAt(ev.clientX, ev.clientY, scale * (ev.deltaY < 0 ? 1.08 : 0.92));
     },
     { passive: false },
   );
@@ -683,13 +896,12 @@ function bindUi(): void {
   document.querySelector("#lang-toggle")!.addEventListener("click", () => {
     lang = lang === "uk" ? "en" : "uk";
     renderChrome();
-    renderDrawer();
     if (selectedId) openPerson(selectedId);
+    if (viewMode === "list") renderList();
   });
-  document.querySelector("#list-toggle")!.addEventListener("click", () => {
-    drawer.hidden = !drawer.hidden;
-    if (!drawer.hidden) renderDrawer();
-  });
+  document.querySelector("#mode-tree")!.addEventListener("click", () => setMode("tree"));
+  document.querySelector("#mode-list")!.addEventListener("click", () => setMode("list"));
+  sheetBackdrop.addEventListener("click", closePanel);
   searchInput.addEventListener("input", () => {
     const hits = searchPeople(searchInput.value);
     if (!searchInput.value.trim()) {
@@ -715,7 +927,7 @@ function bindUi(): void {
     if (ev.key === "Escape") {
       if (!lightbox.hidden) closeLightbox();
       else if (!panel.hidden) closePanel();
-      else drawer.hidden = true;
+      else closePanel();
     }
   });
   window.addEventListener("resize", () => {
@@ -727,4 +939,4 @@ renderChrome();
 renderTree();
 bindStage();
 bindUi();
-initialView();
+setMode(viewMode, false);
