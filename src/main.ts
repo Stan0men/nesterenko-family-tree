@@ -711,9 +711,9 @@ function renderList(): void {
               <span class="tap-hint">${strings.tapForDetails}</span>
             </button>
             <div class="walk-row">
-              ${person.fatherId ? `<button type="button" class="chip" data-goto="${person.fatherId}">${strings.father}</button>` : ""}
-              ${person.motherId ? `<button type="button" class="chip" data-goto="${person.motherId}">${strings.mother}</button>` : ""}
-              ${(childrenOf.get(person.id) ?? []).slice(0, 4).map((cid) => `<button type="button" class="chip" data-goto="${cid}">${strings.walkChildren}</button>`).join("")}
+              ${person.fatherId ? `<button type="button" class="chip" data-goto="${person.fatherId}">${strings.father}: ${escapeXml(peopleById.get(person.fatherId)?.givenName ?? "")}</button>` : ""}
+              ${person.motherId ? `<button type="button" class="chip" data-goto="${person.motherId}">${strings.mother}: ${escapeXml(peopleById.get(person.motherId)?.givenName ?? "")}</button>` : ""}
+              ${(childrenOf.get(person.id) ?? []).slice(0, 4).map((cid) => `<button type="button" class="chip" data-goto="${cid}">${escapeXml(peopleById.get(cid)?.givenName ?? strings.walkChildren)}</button>`).join("")}
             </div>
           </article>`;
       })
