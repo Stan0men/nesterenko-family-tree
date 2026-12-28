@@ -122,6 +122,64 @@ function statusClass(person: Person): string {
   return "family";
 }
 
+const RELATION_EN: Record<string, string> = {
+  "Головна особа": "Main person",
+  "Рідна сестра": "Sister",
+  "Батько": "Father",
+  "Мати": "Mother",
+  "Дядько по батькові": "Uncle on the father's side",
+  "Тітка по батькові": "Aunt on the father's side",
+  "Тітка по матері": "Aunt on the mother's side",
+  "Дідусь по батькові": "Paternal grandfather",
+  "Бабуся по батькові": "Paternal grandmother",
+  "Сестра діда Василя": "Sister of grandfather Vasyl",
+  "Брат бабусі Лідії": "Brother of grandmother Lidiia",
+  "Сестра бабусі Лідії": "Sister of grandmother Lidiia",
+  "Дідусь по матері": "Maternal grandfather",
+  "Бабуся по матері": "Maternal grandmother",
+  "Двоюрідний брат діда": "Cousin of the grandfather",
+  "Сестра діда Миколи": "Sister of grandfather Mykola",
+  "Чоловік Євгенії Андріївни": "Husband of Yevheniia Andriivna",
+  "Брат діда Миколи": "Brother of grandfather Mykola",
+  "Двоюрідний брат матері": "Cousin of the mother",
+  "Двоюрідна сестра матері": "Cousin of the mother",
+  "Прадід (4-те покоління по батькові)": "Great-grandfather (4th generation, paternal line)",
+  "Прабабуся (4-те покоління по батькові)": "Great-grandmother (4th generation, paternal line)",
+  "Прадід (4-те покоління по матері)": "Great-grandfather (4th generation, maternal line)",
+  "Прабабуся (4-те покоління по матері)": "Great-grandmother (4th generation, maternal line)",
+  "Батько Миколи Прядка": "Father of Mykola Priadko",
+  "Сестра Ксенії, мати М. О. Прядка": "Sister of Kseniia, mother of M. O. Priadko",
+  "Сестра Ксенії": "Sister of Kseniia",
+  "Прапрадід (5-те покоління по батькові)": "Great-great-grandfather (5th generation, paternal line)",
+  "Прапрабабуся (5-те покоління по батькові)": "Great-great-grandmother (5th generation, paternal line)",
+  "Брат Климента": "Brother of Klyment",
+  "Сестра Климента": "Sister of Klyment",
+  "Батько Ксенії, Горпини та матері Прядка": "Father of Kseniia, Horpyna, and Priadko's mother",
+  "Гіпотетичний батько Олексія Прядка": "Hypothetical father of Oleksii Priadko",
+  "Син Тимофія Прядка (гіпотеза)": "Son of Tymofii Priadko (hypothesis)",
+  "Гіпотетичний батько Андрія Мельника": "Hypothetical father of Andrii Melnyk",
+  "Гіпотетична мати Андрія Мельника": "Hypothetical mother of Andrii Melnyk",
+  "Прапрапрадід (6-те покоління по батькові)": "Great-great-great-grandfather (6th generation, paternal line)",
+  "Прапрапрабабуся (6-те покоління по батькові)": "Great-great-great-grandmother (6th generation, paternal line)",
+  "Брат Маркіяна": "Brother of Markiian",
+  "Сестра Маркіяна": "Sister of Markiian",
+  "Дружина Михайла Андрійовича": "Wife of Mykhailo Andriiovych",
+  "Дочка Михайла Андрійовича": "Daughter of Mykhailo Andriiovych",
+  "Прапрапрапрадід (7-ме покоління по батькові)": "4× great-grandfather (7th generation, paternal line)",
+  "Прапрапрапрабабуся (7-ме покоління по батькові)": "4× great-grandmother (7th generation, paternal line)",
+  "Брат Андрія Яковича": "Brother of Andrii Yakovych",
+  "Дружина Нестора Яковича": "Wife of Nestor Yakovych",
+  "Син Нестора Яковича": "Son of Nestor Yakovych",
+  "Прапрапрапрапрадід (8-ме покоління по батькові)": "5× great-grandfather (8th generation, paternal line)",
+  "Прапрадід (5-те покоління по матері)": "Great-great-grandfather (5th generation, maternal line)",
+};
+
+function relationLabel(person: Person): string {
+  const raw = person.role || person.generationLabel || "";
+  if (lang === "en") return RELATION_EN[raw] ?? raw;
+  return raw;
+}
+
 function datesLine(person: Person): string {
   const bits: string[] = [];
   if (person.birth?.display) bits.push(person.birth.display);
@@ -263,7 +321,7 @@ function renderTree(): void {
         <rect class="card" width="${node.w}" height="${node.h}" rx="12" />
         <clipPath id="clip-${person.id}"><rect width="${node.w}" height="${node.h}" rx="12"/></clipPath>
         <g clip-path="url(#clip-${person.id})">
-        <text class="role" x="10" y="16">${escapeXml(person.generationLabel ?? person.role ?? "")}</text>
+        <text class="role" x="10" y="16">${escapeXml(relationLabel(person))}</text>
         <text class="name" x="10" y="36">${escapeXml(person.surname ? `${person.surname}` : person.givenName)}</text>
         <text class="given" x="10" y="52">${escapeXml(person.surname ? `${person.givenName}${person.patronymic ? " " + person.patronymic : ""}` : (person.patronymic ?? person.aliases[0] ?? ""))}</text>
         <text class="dates" x="10" y="66">${escapeXml(dates || person.places[0] || "")}</text>
@@ -355,7 +413,7 @@ function showTooltip(id: string, x: number, y: number): void {
   tooltip.hidden = false;
   tooltip.innerHTML = `
     <strong>${escapeXml(person.displayName)}</strong>
-    <span>${escapeXml(person.role ?? "")}</span>
+    <span>${escapeXml(relationLabel(person))}</span>
     ${person.birth ? `<span>${strings.born}: ${escapeXml(person.birth.display)}${person.birth.place ? " · " + escapeXml(person.birth.place) : ""}</span>` : ""}
     ${person.death ? `<span>${strings.died}: ${escapeXml(person.death.display)}${person.death.place ? " · " + escapeXml(person.death.place) : ""}</span>` : ""}
     <span>${escapeXml(sourceLabel(person) || strings.familyAccount)}</span>
@@ -407,7 +465,7 @@ function openPerson(id: string): void {
   panel.innerHTML = `
     <div class="panel-head">
       <div>
-        <p class="role-line">${escapeXml(person.role ?? person.generationLabel ?? "")}</p>
+        <p class="role-line">${escapeXml(relationLabel(person))}</p>
         <h2>${escapeXml(person.displayName)}</h2>
         <p class="status-pill ${statusClass(person)}">${escapeXml(sourceBadge(person))}</p>
       </div>
@@ -703,7 +761,7 @@ function renderList(): void {
         return `
           <article class="person-card ${statusClass(person)}">
             <button type="button" class="person-open" data-goto="${person.id}">
-              <span class="person-rel">${escapeXml(person.role ?? "")}</span>
+              <span class="person-rel">${escapeXml(relationLabel(person))}</span>
               <strong>${escapeXml(person.displayName)}</strong>
               ${dates ? `<span>${escapeXml(dates)}</span>` : ""}
               ${place ? `<span>${escapeXml(place)}</span>` : ""}
@@ -896,6 +954,8 @@ function bindUi(): void {
   document.querySelector("#lang-toggle")!.addEventListener("click", () => {
     lang = lang === "uk" ? "en" : "uk";
     renderChrome();
+    renderTree();
+    if (viewMode === "tree") initialView();
     if (selectedId) openPerson(selectedId);
     if (viewMode === "list") renderList();
   });
