@@ -96,10 +96,21 @@ const ROWS: { left: string[]; right: string[]; center?: string[] }[] = [
   { left: [], right: [], center: ["oleksandr", "oksana"] },
 ];
 
+export interface TreeBounds {
+  minX: number;
+  minY: number;
+  maxX: number;
+  maxY: number;
+  width: number;
+  height: number;
+}
+
 export interface TreeLayout {
   nodes: Map<string, LayoutNode>;
   width: number;
   height: number;
+  bounds: TreeBounds;
+  cardW: number;
 }
 
 function rowWidth(count: number): number {
@@ -139,7 +150,28 @@ export function buildLayout(people: Person[]): TreeLayout {
   const missing = people.filter((p) => !placed.has(p.id)).map((p) => p.id);
   if (missing.length) throw new Error(`People missing from layout: ${missing.join(", ")}`);
 
-  return { nodes, width, height: TOP + ROWS.length * ROW_H + 70 };
+  const pad = 28;
+  const xs = [...nodes.values()];
+  const minX = Math.min(...xs.map((n) => n.x)) - pad;
+  const minY = Math.min(...xs.map((n) => n.y)) - pad;
+  const maxX = Math.max(...xs.map((n) => n.x + n.w)) + pad;
+  const maxY = Math.max(...xs.map((n) => n.y + n.h)) + 64;
+  const bounds: TreeBounds = {
+    minX,
+    minY,
+    maxX,
+    maxY,
+    width: maxX - minX,
+    height: maxY - minY,
+  };
+
+  return {
+    nodes,
+    width: Math.max(width, maxX + pad),
+    height: Math.max(TOP + ROWS.length * ROW_H + 70, maxY + pad),
+    bounds,
+    cardW: CARD_W,
+  };
 }
 
 export function nodeCenter(node: LayoutNode): { x: number; y: number } {

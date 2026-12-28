@@ -200,13 +200,14 @@ body {
   stroke: var(--line);
   stroke-width: 3.2;
   stroke-linecap: round;
-  stroke-dasharray: 420;
-  stroke-dashoffset: 420;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
 }
-.branch.spouse { stroke: #8c4a3e; stroke-width: 2; }
-.branch.hypothesis { stroke: var(--hyp); stroke-dasharray: 8 6; }
+.branch.spouse { stroke: #8c4a3e; stroke-width: 2.2; }
+.branch.hypothesis { stroke: var(--hyp); stroke-dasharray: 0.035 0.025; stroke-dashoffset: 0; }
 .grown .branch { animation: draw 1.2s ease forwards; }
-.grown .branch.hypothesis { animation: drawHyp 1.2s ease forwards; }
+.grown .branch.hypothesis { animation: none; stroke-dashoffset: 0; }
 
 .node { cursor: pointer; opacity: 0; transform-box: fill-box; }
 .grown .node { animation: nodeIn 0.55s ease forwards; animation-delay: var(--delay); }

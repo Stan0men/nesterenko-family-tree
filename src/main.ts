@@ -141,42 +141,95 @@ function ancestorsAndDescendants(id: string): Set<string> {
   return set;
 }
 
-function branchPath(from: LayoutNode, to: LayoutNode, dashed: boolean): string {
-  const x1 = from.x + from.w / 2;
-  const y1 = from.y + from.h;
-  const x2 = to.x + to.w / 2;
-  const y2 = to.y;
-  const mid = (y1 + y2) / 2;
-  const cls = dashed ? "branch hypothesis" : "branch";
-  return `<path class="${cls}" d="M ${x1} ${y1} C ${x1} ${mid}, ${x2} ${mid}, ${x2} ${y2}" />`;
+function cardBottom(node: LayoutNode): { x: number; y: number } {
+  return { x: node.x + node.w / 2, y: node.y + node.h };
+}
+
+function cardTop(node: LayoutNode): { x: number; y: number } {
+  return { x: node.x + node.w / 2, y: node.y };
+}
+
+function branchClass(dashed: boolean, extra = ""): string {
+  return `branch${dashed ? " hypothesis" : ""}${extra ? ` ${extra}` : ""}`;
+}
+
+function curvePath(x1: number, y1: number, x2: number, y2: number, dashed: boolean, extra = ""): string {
+  const midY = (y1 + y2) / 2;
+  return `<path class="${branchClass(dashed, extra)}" pathLength="1" d="M ${x1} ${y1} C ${x1} ${midY}, ${x2} ${midY}, ${x2} ${y2}" />`;
+}
+
+function linePath(x1: number, y1: number, x2: number, y2: number, dashed: boolean, extra = ""): string {
+  return `<path class="${branchClass(dashed, extra)}" pathLength="1" d="M ${x1} ${y1} L ${x2} ${y2}" />`;
+}
+
+function familyBranches(): string[] {
+  const families = new Map<string, { parentIds: string[]; childIds: string[]; dashed: boolean }>();
+  for (const person of data.people) {
+    const parentIds = [person.fatherId, person.motherId].filter((id): id is string => Boolean(id));
+    if (!parentIds.length) continue;
+    const key = [...parentIds].sort().join("+");
+    const family = families.get(key) ?? { parentIds, childIds: [], dashed: false };
+    family.childIds.push(person.id);
+    family.dashed = family.dashed || person.parentLink === "hypothesis";
+    families.set(key, family);
+  }
+
+  const paths: string[] = [];
+  for (const family of families.values()) {
+    const parents = family.parentIds
+      .map((id) => layout.nodes.get(id))
+      .filter((n): n is LayoutNode => Boolean(n))
+      .sort((a, b) => a.x - b.x);
+    const children = family.childIds
+      .map((id) => layout.nodes.get(id))
+      .filter((n): n is LayoutNode => Boolean(n))
+      .sort((a, b) => a.x - b.x);
+    if (!parents.length || !children.length) continue;
+
+    const childTopY = Math.min(...children.map((c) => c.y));
+    const busY = childTopY - 18;
+    const childXs = children.map((c) => cardTop(c).x);
+    const busLeft = Math.min(...childXs);
+    const busRight = Math.max(...childXs);
+
+    if (parents.length === 1) {
+      const start = cardBottom(parents[0]);
+      const joinX = (busLeft + busRight) / 2;
+      paths.push(curvePath(start.x, start.y, joinX, busY, family.dashed));
+    } else {
+      const left = parents[0];
+      const right = parents[1];
+      const sameRow = Math.abs(left.y - right.y) < 4;
+      const gap = right.x - (left.x + left.w);
+      const close = sameRow && gap >= -2 && gap < 48;
+      if (close) {
+        const barY = left.y + left.h / 2;
+        paths.push(linePath(left.x + left.w, barY, right.x, barY, false, "spouse"));
+        const stemX = (left.x + left.w + right.x) / 2;
+        paths.push(linePath(stemX, barY, stemX, busY, family.dashed));
+      } else {
+        const joinX = (busLeft + busRight) / 2;
+        const a = cardBottom(left);
+        const b = cardBottom(right);
+        paths.push(curvePath(a.x, a.y, joinX, busY, family.dashed));
+        paths.push(curvePath(b.x, b.y, joinX, busY, family.dashed));
+      }
+    }
+
+    if (children.length > 1) {
+      paths.push(linePath(busLeft, busY, busRight, busY, family.dashed));
+    }
+    for (const child of children) {
+      const top = cardTop(child);
+      paths.push(linePath(top.x, busY, top.x, top.y, family.dashed));
+    }
+  }
+  return paths;
 }
 
 function renderTree(): void {
-  const branches: string[] = [];
+  const branches = familyBranches();
   const cards: string[] = [];
-
-  for (const person of data.people) {
-    const node = layout.nodes.get(person.id)!;
-    const parents = [person.fatherId, person.motherId]
-      .map((id) => (id ? layout.nodes.get(id) : undefined))
-      .filter((n): n is LayoutNode => Boolean(n));
-    if (parents.length === 1) {
-      branches.push(branchPath(parents[0], node, person.parentLink === "hypothesis"));
-    } else if (parents.length === 2) {
-      const mid: LayoutNode = {
-        id: "mid",
-        x: (parents[0].x + parents[0].w / 2 + parents[1].x + parents[1].w / 2) / 2 - 1,
-        y: Math.max(parents[0].y, parents[1].y),
-        w: 2,
-        h: parents[0].h,
-      };
-      const spouseDash = person.parentLink === "hypothesis";
-      branches.push(
-        `<path class="branch spouse" d="M ${parents[0].x + parents[0].w / 2} ${parents[0].y + parents[0].h / 2} L ${parents[1].x + parents[1].w / 2} ${parents[1].y + parents[1].h / 2}" />`,
-      );
-      branches.push(branchPath(mid, node, spouseDash));
-    }
-  }
 
   data.people.forEach((person, index) => {
     const node = layout.nodes.get(person.id)!;
@@ -453,11 +506,12 @@ function applyTransform(): void {
 
 function fitTree(): void {
   const rect = stage.getBoundingClientRect();
-  const sx = (rect.width - 24) / layout.width;
-  const sy = (rect.height - 24) / layout.height;
+  const box = layout.bounds;
+  const sx = (rect.width - 12) / box.width;
+  const sy = (rect.height - 12) / box.height;
   scale = Math.min(sx, sy);
-  tx = (rect.width - layout.width * scale) / 2;
-  ty = (rect.height - layout.height * scale) / 2;
+  tx = (rect.width - box.width * scale) / 2 - box.minX * scale;
+  ty = (rect.height - box.height * scale) / 2 - box.minY * scale;
   applyTransform();
 }
 
@@ -465,16 +519,19 @@ function focusPerson(id: string, preferredScale?: number): void {
   const node = layout.nodes.get(id);
   if (!node) return;
   const rect = stage.getBoundingClientRect();
-  scale = preferredScale ?? (window.innerWidth < 720 ? 0.92 : 1);
+  scale = preferredScale ?? (window.innerWidth < 720 ? 1.05 : 1);
   const c = nodeCenter(node);
   tx = rect.width / 2 - c.x * scale;
-  ty = rect.height / 2 - c.y * scale;
+  ty = rect.height * 0.62 - c.y * scale;
   applyTransform();
 }
 
 function initialView(): void {
-  if (window.innerWidth < 820) focusPerson(data.meta.rootId, 0.88);
-  else fitTree();
+  if (window.innerWidth < 820) {
+    focusPerson(data.meta.rootId, 1.08);
+    return;
+  }
+  fitTree();
 }
 
 function renderLegend(): void {
