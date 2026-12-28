@@ -1,0 +1,3167 @@
+{
+  "meta": {
+    "title": "Родовідне дерево Олександра Миколайовича Нестеренка",
+    "subtitle": "Батьківська лінія: Нестеренко · Сатиренко · Даценко (Жидівська Гребля, Потоки). Материнська лінія: Мельник · Мохнач · Маковійчук · Прядко (Полонне, Коханівка → Борщів).",
+    "updated": "29.12.2026",
+    "rootId": "oleksandr",
+    "pdf": "rodovid_nesterenko_full.pdf",
+    "pdfLabel": "Завантажити PDF",
+    "datesNote": "Дати до 1918 р.: ст. ст. / н. ст.",
+    "footerArchive": "Батьківська лінія — ЦДІАК ф. 127, оп. 1015, спр. 636 (СР 1842, двір №180) та спр. 960 (СР 1859, двори №215–216); ф. 127, оп. 1078, спр. 597 (1875–76), спр. 2833 (1885), спр. 3080 (1910), с. Жидівська Гребля.",
+    "footerMaternal": "Гіпотези 1913 р. — ДАЖО ф. 1, оп. 73, спр. 507 (м. Полонне, Петропавлівська ц.: Мохначі арк. 354, 356–357; Прядко арк. 360; Мельник арк. 376–377). Родинні дані — від Наталії Миколаївни Нестеренко (дів. Мельник).",
+    "chronicle": [
+      "1782 р. (VIII коліно): Яків Нестеренко — найдавніший знайдений предок, вдівець 60 р. (СР 1842, ЦДІАК ф. 127, оп. 1015, спр. 636, двір №180).",
+      "1811–1910 рр. (VII–IV коліна): Андрій Якович (~1811) → Маркіян (~1840) → Климент (1875) → Григорій (1910), с. Жидівська Гребля (нині Калинове).",
+      "Полонне (Мельники, Мохначі, Прядки): підтверджено 5 поколінь по лінії Мохначів; Прядко М. О. — двоюрідний брат діда Миколи через рід Мохначів.",
+      "Коханівка (Маковійчуки): бабуся Ліна Павлівна нар. 25.09.1937 у с. Коханівка Липовецького р-ну Вінницької обл. (батьки Павло та Олександра).",
+      "Гіпотези 1913 р. (пунктир): Андрій Григорович Мельник (18 р., ~1895) і Олексій Тимофійович Прядко (24 р., ~1889) у 1913 р. ще неодружені — узгоджується з роками дітей."
+    ],
+    "peopleCount": 71
+  },
+  "people": [
+    {
+      "patronymic": "Миколайович",
+      "maidenName": null,
+      "marriedSurname": null,
+      "aliases": [],
+      "sex": "m",
+      "birth": {
+        "display": "16.02.1990",
+        "year": 1990
+      },
+      "death": null,
+      "places": [],
+      "notes": [
+        "8 підтверджених поколінь по батьківській лінії (1782–1990)"
+      ],
+      "role": "Головна особа",
+      "generationLabel": "I · головна особа",
+      "status": "family",
+      "branch": "self",
+      "line": "direct",
+      "fatherId": "mykola-vasylovych",
+      "motherId": "nataliia",
+      "parentLink": null,
+      "spouseIds": [],
+      "sourceIds": [
+        "family-account"
+      ],
+      "scanIds": [],
+      "links": [],
+      "living": null,
+      "highlight": true,
+      "id": "oleksandr",
+      "surname": "Нестеренко",
+      "givenName": "Олександр",
+      "displayName": "Нестеренко Олександр Миколайович",
+      "searchText": "Нестеренко Олександр Миколайович Головна особа"
+    },
+    {
+      "patronymic": "Миколаївна",
+      "maidenName": null,
+      "marriedSurname": null,
+      "aliases": [],
+      "sex": "f",
+      "birth": null,
+      "death": null,
+      "places": [],
+      "notes": [
+        "Рідна сестра Олександра",
+        "Дочка Миколи Васильовича та Наталії Миколаївни"
+      ],
+      "role": "Рідна сестра",
+      "generationLabel": "I · рідна сестра",
+      "status": "family",
+      "branch": "self",
+      "line": "sibling",
+      "fatherId": "mykola-vasylovych",
+      "motherId": "nataliia",
+      "parentLink": null,
+      "spouseIds": [],
+      "sourceIds": [
+        "family-account"
+      ],
+      "scanIds": [],
+      "links": [],
+      "living": null,
+      "highlight": false,
+      "id": "oksana",
+      "surname": "Нестеренко",
+      "givenName": "Оксана",
+      "displayName": "Нестеренко Оксана Миколаївна",
+      "searchText": "Нестеренко Оксана Миколаївна Рідна сестра"
+    },
+    {
+      "patronymic": "Васильович",
+      "maidenName": null,
+      "marriedSurname": null,
+      "aliases": [],
+      "sex": "m",
+      "birth": null,
+      "death": null,
+      "places": [],
+      "notes": [
+        "Син Василя Григоровича та Лідії Терентіївни",
+        "Продовжувач лінії Нестеренків із с. Жидівська Гребля"
+      ],
+      "role": "Батько",
+      "generationLabel": "II · батько",
+      "status": "family",
+      "branch": "paternal",
+      "line": "direct",
+      "fatherId": "vasyl",
+      "motherId": "lidiia",
+      "parentLink": null,
+      "spouseIds": [
+        "nataliia"
+      ],
+      "sourceIds": [
+        "family-account"
+      ],
+      "scanIds": [],
+      "links": [],
+      "living": null,
+      "highlight": false,
+      "id": "mykola-vasylovych",
+      "surname": "Нестеренко",
+      "givenName": "Микола",
+      "displayName": "Нестеренко Микола Васильович",
+      "searchText": "Нестеренко Микола Васильович Батько"
+    },
+    {
+      "patronymic": "Миколаївна",
+      "maidenName": "Мельник",
+      "marriedSurname": null,
+      "aliases": [],
+      "sex": "f",
+      "birth": null,
+      "death": null,
+      "places": [],
+      "notes": [
+        "Дівоче прізвище: Мельник",
+        "Дочка Миколи Андрійовича та Ліни Павлівни"
+      ],
+      "role": "Мати",
+      "generationLabel": "II · мати",
+      "status": "family",
+      "branch": "maternal",
+      "line": "direct",
+      "fatherId": "mykola-melnyk",
+      "motherId": "lina",
+      "parentLink": null,
+      "spouseIds": [
+        "mykola-vasylovych"
+      ],
+      "sourceIds": [
+        "family-account"
+      ],
+      "scanIds": [],
+      "links": [],
+      "living": null,
+      "highlight": false,
+      "id": "nataliia",
+      "surname": "Нестеренко",
+      "givenName": "Наталія",
+      "displayName": "Нестеренко Наталія Миколаївна",
+      "searchText": "Нестеренко Наталія Миколаївна Мельник Мати"
+    },
+    {
+      "patronymic": "Васильович",
+      "maidenName": null,
+      "marriedSurname": null,
+      "aliases": [],
+      "sex": "m",
+      "birth": null,
+      "death": {
+        "display": "помер"
+      },
+      "places": [],
+      "notes": [
+        "Помер"
+      ],
+      "role": "Дядько по батькові",
+      "generationLabel": "II · дядько по батькові",
+      "status": "family",
+      "branch": "paternal",
+      "line": "collateral",
+      "fatherId": "vasyl",
+      "motherId": "lidiia",
+      "parentLink": null,
+      "spouseIds": [],
+      "sourceIds": [
+        "family-account"
+      ],
+      "scanIds": [],
+      "links": [],
+      "living": false,
+      "highlight": false,
+      "id": "anatolii",
+      "surname": "Нестеренко",
+      "givenName": "Анатолій",
+      "displayName": "Нестеренко Анатолій Васильович",
+      "searchText": "Нестеренко Анатолій Васильович Дядько по батькові"
+    },
+    {
+      "patronymic": "Василівна",
+      "maidenName": null,
+      "marriedSurname": null,
+      "aliases": [],
+      "sex": "f",
+      "birth": null,
+      "death": null,
+      "places": [],
+      "notes": [
+        "Дівоче прізвище: Нестеренко"
+      ],
+      "role": "Тітка по батькові",
+      "generationLabel": "II · тітка по батькові",
+      "status": "family",
+      "branch": "paternal",
+      "line": "collateral",
+      "fatherId": "vasyl",
+      "motherId": "lidiia",
+      "parentLink": null,
+      "spouseIds": [],
+      "sourceIds": [
+        "family-account"
+      ],
+      "scanIds": [],
+      "links": [],
+      "living": null,
+      "highlight": false,
+      "id": "valentyna-vasylivna",
+      "surname": "Нестеренко",
+      "givenName": "Валентина",
+      "displayName": "Нестеренко Валентина Василівна",
+      "searchText": "Нестеренко Валентина Василівна Тітка по батькові"
+    },
+    {
+      "patronymic": "Миколаївна",
+      "maidenName": "Мельник",
+      "marriedSurname": null,
+      "aliases": [],
+      "sex": "f",
+      "birth": null,
+      "death": null,
+      "places": [],
+      "notes": [
+        "Сестра матері (дівоче прізвище: Мельник)",
+        "Дочка Миколи Андрійовича та Ліни Павлівни"
+      ],
+      "role": "Тітка по матері",
+      "generationLabel": "II · тітка по матері",
+      "status": "family",
+      "branch": "maternal",
+      "line": "collateral",
+      "fatherId": "mykola-melnyk",
+      "motherId": "lina",
+      "parentLink": null,
+      "spouseIds": [],
+      "sourceIds": [
+        "family-account"
+      ],
+      "scanIds": [],
+      "links": [],
+      "living": null,
+      "highlight": false,
+      "id": "alla",
+      "surname": "Бабок",
+      "givenName": "Алла",
+      "displayName": "Бабок Алла Миколаївна",
+      "searchText": "Бабок Алла Миколаївна Мельник Тітка по матері"
+    },
+    {
+      "patronymic": "Григорович",
+      "maidenName": null,
+      "marriedSurname": null,
+      "aliases": [],
+      "sex": "m",
+      "birth": {
+        "display": "1936",
+        "year": 1936,
+        "place": "с. Чапаєвка (нині Калинове)"
+      },
+      "death": {
+        "display": "27.12.2021"
+      },
+      "places": [
+        "с. Чапаєвка (нині Калинове)"
+      ],
+      "notes": [
+        "1936, с. Чапаєвка (нині Калинове) — 27.12.2021"
+      ],
+      "role": "Дідусь по батькові",
+      "generationLabel": "III · дідусь по батькові",
+      "status": "family",
+      "branch": "paternal",
+      "line": "direct",
+      "fatherId": "hryhorii-klymovych",
+      "motherId": "maryna-pylypivna",
+      "parentLink": null,
+      "spouseIds": [
+        "lidiia"
+      ],
+      "sourceIds": [
+        "family-account"
+      ],
+      "scanIds": [],
+      "links": [],
+      "living": false,
+      "highlight": false,
+      "id": "vasyl",
+      "surname": "Нестеренко",
+      "givenName": "Василь",
+      "displayName": "Нестеренко Василь Григорович",
+      "searchText": "Нестеренко Василь Григорович Дідусь по батькові"
+    },
+    {
+      "patronymic": "Терентіївна",
+      "maidenName": "Сатиренко",
+      "marriedSurname": null,
+      "aliases": [],
+      "sex": "f",
+      "birth": null,
+      "death": null,
+      "places": [],
+      "notes": [
+        "Дівоче прізвище: Сатиренко"
+      ],
+      "role": "Бабуся по батькові",
+      "generationLabel": "III · бабуся по батькові",
+      "status": "family",
+      "branch": "paternal",
+      "line": "direct",
+      "fatherId": "terentii",
+      "motherId": "oleksandra-datsenko",
+      "parentLink": null,
+      "spouseIds": [
+        "vasyl"
+      ],
+      "sourceIds": [
+        "family-account"
+      ],
+      "scanIds": [],
+      "links": [],
+      "living": null,
+      "highlight": false,
+      "id": "lidiia",
+      "surname": "Нестеренко",
+      "givenName": "Лідія",
+      "displayName": "Нестеренко Лідія Терентіївна",
+      "searchText": "Нестеренко Лідія Терентіївна Сатиренко Бабуся по батькові"
+    },
+    {
+      "patronymic": "Григорівна",
+      "maidenName": "Нестеренко",
+      "marriedSurname": null,
+      "aliases": [],
+      "sex": "f",
+      "birth": {
+        "display": "~1928?",
+        "year": 1928,
+        "approx": true,
+        "uncertain": true
+      },
+      "death": null,
+      "places": [
+        "с. Чапаєвка"
+      ],
+      "notes": [
+        "Сестра Василя Григоровича",
+        "Усі сестри з Чапаєвки, прізвища у шлюбі"
+      ],
+      "role": "Сестра діда Василя",
+      "generationLabel": "III · сестра діда",
+      "status": "family",
+      "branch": "paternal",
+      "line": "collateral",
+      "fatherId": "hryhorii-klymovych",
+      "motherId": null,
+      "parentLink": null,
+      "spouseIds": [],
+      "sourceIds": [
+        "family-account"
+      ],
+      "scanIds": [],
+      "links": [],
+      "living": null,
+      "highlight": false,
+      "id": "hanna-hryhorivna",
+      "surname": "Вітренко",
+      "givenName": "Ганна",
+      "displayName": "Вітренко Ганна Григорівна",
+      "searchText": "Вітренко Ганна Григорівна Нестеренко Сестра діда Василя"
+    },
+    {
+      "patronymic": "Григорівна",
+      "maidenName": "Нестеренко",
+      "marriedSurname": null,
+      "aliases": [],
+      "sex": "f",
+      "birth": {
+        "display": "~1934",
+        "year": 1934,
+        "approx": true
+      },
+      "death": null,
+      "places": [
+        "с. Чапаєвка"
+      ],
+      "notes": [
+        "Сестра Василя Григоровича"
+      ],
+      "role": "Сестра діда Василя",
+      "generationLabel": "III · сестра діда",
+      "status": "family",
+      "branch": "paternal",
+      "line": "collateral",
+      "fatherId": "hryhorii-klymovych",
+      "motherId": null,
+      "parentLink": null,
+      "spouseIds": [],
+      "sourceIds": [
+        "family-account"
+      ],
+      "scanIds": [],
+      "links": [],
+      "living": null,
+      "highlight": false,
+      "id": "halyna-hryhorivna",
+      "surname": "Жвава",
+      "givenName": "Галина",
+      "displayName": "Жвава Галина Григорівна",
+      "searchText": "Жвава Галина Григорівна Нестеренко Сестра діда Василя"
+    },
+    {
+      "patronymic": "Григорівна",
+      "maidenName": "Нестеренко",
+      "marriedSurname": null,
+      "aliases": [],
+      "sex": "f",
+      "birth": {
+        "display": "~1938",
+        "year": 1938,
+        "approx": true
+      },
+      "death": null,
+      "places": [
+        "с. Чапаєвка"
+      ],
+      "notes": [
+        "Сестра Василя Григоровича"
+      ],
+      "role": "Сестра діда Василя",
+      "generationLabel": "III · сестра діда",
+      "status": "family",
+      "branch": "paternal",
+      "line": "collateral",
+      "fatherId": "hryhorii-klymovych",
+      "motherId": null,
+      "parentLink": null,
+      "spouseIds": [],
+      "sourceIds": [
+        "family-account"
+      ],
+      "scanIds": [],
+      "links": [],
+      "living": null,
+      "highlight": false,
+      "id": "mariia-hryhorivna",
+      "surname": "Третяк",
+      "givenName": "Марія",
+      "displayName": "Третяк Марія Григорівна",
+      "searchText": "Третяк Марія Григорівна Нестеренко Сестра діда Василя"
+    },
+    {
+      "patronymic": "Григорівна",
+      "maidenName": "Нестеренко",
+      "marriedSurname": null,
+      "aliases": [],
+      "sex": "f",
+      "birth": {
+        "display": "1943",
+        "year": 1943
+      },
+      "death": null,
+      "places": [
+        "с. Чапаєвка"
+      ],
+      "notes": [
+        "Сестра Василя Григоровича"
+      ],
+      "role": "Сестра діда Василя",
+      "generationLabel": "III · сестра діда",
+      "status": "family",
+      "branch": "paternal",
+      "line": "collateral",
+      "fatherId": "hryhorii-klymovych",
+      "motherId": null,
+      "parentLink": null,
+      "spouseIds": [],
+      "sourceIds": [
+        "family-account"
+      ],
+      "scanIds": [],
+      "links": [],
+      "living": null,
+      "highlight": false,
+      "id": "tetiana-hryhorivna",
+      "surname": "Лещенко",
+      "givenName": "Тетяна",
+      "displayName": "Лещенко Тетяна Григорівна",
+      "searchText": "Лещенко Тетяна Григорівна Нестеренко Сестра діда Василя"
+    },
+    {
+      "patronymic": "Терентійович",
+      "maidenName": null,
+      "marriedSurname": null,
+      "aliases": [],
+      "sex": "m",
+      "birth": {
+        "display": "1940",
+        "year": 1940
+      },
+      "death": null,
+      "places": [],
+      "notes": [
+        "Брат Лідії Терентіївни"
+      ],
+      "role": "Брат бабусі Лідії",
+      "generationLabel": "III · брат бабусі",
+      "status": "family",
+      "branch": "paternal",
+      "line": "collateral",
+      "fatherId": "terentii",
+      "motherId": null,
+      "parentLink": null,
+      "spouseIds": [],
+      "sourceIds": [
+        "family-account"
+      ],
+      "scanIds": [],
+      "links": [],
+      "living": null,
+      "highlight": false,
+      "id": "mykola-terentiiovych",
+      "surname": "Сатиренко",
+      "givenName": "Микола",
+      "displayName": "Сатиренко Микола Терентійович",
+      "searchText": "Сатиренко Микола Терентійович Брат бабусі Лідії"
+    },
+    {
+      "patronymic": "Терентіївна",
+      "maidenName": null,
+      "marriedSurname": null,
+      "aliases": [],
+      "sex": "f",
+      "birth": {
+        "display": "1943",
+        "year": 1943
+      },
+      "death": null,
+      "places": [],
+      "notes": [
+        "Сестра Лідії Терентіївни"
+      ],
+      "role": "Сестра бабусі Лідії",
+      "generationLabel": "III · сестра бабусі",
+      "status": "family",
+      "branch": "paternal",
+      "line": "collateral",
+      "fatherId": "terentii",
+      "motherId": null,
+      "parentLink": null,
+      "spouseIds": [],
+      "sourceIds": [
+        "family-account"
+      ],
+      "scanIds": [],
+      "links": [],
+      "living": null,
+      "highlight": false,
+      "id": "yevheniia-terentiivna",
+      "surname": "Сатиренко",
+      "givenName": "Євгенія",
+      "displayName": "Сатиренко Євгенія Терентіївна",
+      "searchText": "Сатиренко Євгенія Терентіївна Сестра бабусі Лідії"
+    },
+    {
+      "patronymic": "Терентіївна",
+      "maidenName": null,
+      "marriedSurname": "Берегова",
+      "aliases": [],
+      "sex": "f",
+      "birth": {
+        "display": "1948",
+        "year": 1948
+      },
+      "death": null,
+      "places": [],
+      "notes": [
+        "Люба Терентіївна (Берегова?, 1948)",
+        "Прізвище у шлюбі вказане з питанням у джерелі"
+      ],
+      "role": "Сестра бабусі Лідії",
+      "generationLabel": "III · сестра бабусі",
+      "status": "family",
+      "branch": "paternal",
+      "line": "collateral",
+      "fatherId": "terentii",
+      "motherId": null,
+      "parentLink": null,
+      "spouseIds": [],
+      "sourceIds": [
+        "family-account"
+      ],
+      "scanIds": [],
+      "links": [],
+      "living": null,
+      "highlight": false,
+      "id": "liuba-terentiivna",
+      "surname": "Сатиренко",
+      "givenName": "Люба",
+      "displayName": "Сатиренко Люба Терентіївна",
+      "searchText": "Сатиренко Люба Терентіївна Берегова Сестра бабусі Лідії"
+    },
+    {
+      "patronymic": "Андрійович",
+      "maidenName": null,
+      "marriedSurname": null,
+      "aliases": [],
+      "sex": "m",
+      "birth": {
+        "display": "29.04.1934",
+        "year": 1934,
+        "place": "м. Полонне"
+      },
+      "death": {
+        "display": "~1995–1996",
+        "place": "м. Борщів",
+        "approx": true
+      },
+      "places": [
+        "м. Полонне",
+        "м. Борщів"
+      ],
+      "notes": [
+        "З 1961 р. — Борщівський цукр. з-д",
+        "Наймолодший із 5 дітей Андрія й Ксенії"
+      ],
+      "role": "Дідусь по матері",
+      "generationLabel": "III · дідусь по матері",
+      "status": "family",
+      "branch": "maternal",
+      "line": "direct",
+      "fatherId": "andrii-melnyk",
+      "motherId": "kseniia",
+      "parentLink": null,
+      "spouseIds": [
+        "lina"
+      ],
+      "sourceIds": [
+        "family-account"
+      ],
+      "scanIds": [],
+      "links": [],
+      "living": false,
+      "highlight": false,
+      "id": "mykola-melnyk",
+      "surname": "Мельник",
+      "givenName": "Микола",
+      "displayName": "Мельник Микола Андрійович",
+      "searchText": "Мельник Микола Андрійович Дідусь по матері"
+    },
+    {
+      "patronymic": "Павлівна",
+      "maidenName": "Маковійчук",
+      "marriedSurname": null,
+      "aliases": [],
+      "sex": "f",
+      "birth": {
+        "display": "25.09.1937",
+        "year": 1937,
+        "place": "с. Коханівка, Липовецький р-н, Вінницька обл."
+      },
+      "death": {
+        "display": "~2012",
+        "place": "м. Борщів",
+        "approx": true
+      },
+      "places": [
+        "с. Коханівка, Липовецький р-н, Вінницька обл.",
+        "м. Борщів"
+      ],
+      "notes": [
+        "Дівоче прізвище: Маковійчук"
+      ],
+      "role": "Бабуся по матері",
+      "generationLabel": "III · бабуся по матері",
+      "status": "family",
+      "branch": "maternal",
+      "line": "direct",
+      "fatherId": "pavlo-makoviichuk",
+      "motherId": "oleksandra-makoviichuk",
+      "parentLink": null,
+      "spouseIds": [
+        "mykola-melnyk"
+      ],
+      "sourceIds": [
+        "family-account"
+      ],
+      "scanIds": [],
+      "links": [],
+      "living": false,
+      "highlight": false,
+      "id": "lina",
+      "surname": "Мельник",
+      "givenName": "Ліна",
+      "displayName": "Мельник Ліна Павлівна",
+      "searchText": "Мельник Ліна Павлівна Маковійчук Бабуся по матері"
+    },
+    {
+      "patronymic": "Олексійович",
+      "maidenName": null,
+      "marriedSurname": null,
+      "aliases": [],
+      "sex": "m",
+      "birth": {
+        "display": "22.12.1937",
+        "year": 1937,
+        "place": "м. Полонне"
+      },
+      "death": null,
+      "places": [
+        "м. Полонне"
+      ],
+      "notes": [
+        "Доктор технічних наук, професор НУХТ",
+        "Двоюрідний брат діда Миколи через рід Мохначів",
+        "Рідня через Мохначів"
+      ],
+      "role": "Двоюрідний брат діда",
+      "generationLabel": "III · двоюр. брат діда",
+      "status": "family",
+      "branch": "maternal",
+      "line": "collateral",
+      "fatherId": "oleksii-priadko",
+      "motherId": "mokhnach-priadko-mother",
+      "parentLink": null,
+      "spouseIds": [],
+      "sourceIds": [
+        "family-account",
+        "esu-priadko"
+      ],
+      "scanIds": [],
+      "links": [
+        {
+          "label": "ЕСУ: Прядко Микола Олексійович",
+          "href": "https://esu.com.ua/article-883502"
+        }
+      ],
+      "living": null,
+      "highlight": false,
+      "id": "priadko-mykola",
+      "surname": "Прядко",
+      "givenName": "Микола",
+      "displayName": "Прядко Микола Олексійович",
+      "searchText": "Прядко Микола Олексійович Двоюрідний брат діда"
+    },
+    {
+      "patronymic": "Андріївна",
+      "maidenName": null,
+      "marriedSurname": null,
+      "aliases": [
+        "Женя"
+      ],
+      "sex": "f",
+      "birth": {
+        "display": "1922",
+        "year": 1922
+      },
+      "death": null,
+      "places": [],
+      "notes": [
+        "Чоловік: Іван Невідомський"
+      ],
+      "role": "Сестра діда Миколи",
+      "generationLabel": "III · сестра діда",
+      "status": "family",
+      "branch": "maternal",
+      "line": "collateral",
+      "fatherId": "andrii-melnyk",
+      "motherId": "kseniia",
+      "parentLink": null,
+      "spouseIds": [
+        "ivan-nevidomskyi"
+      ],
+      "sourceIds": [
+        "family-account"
+      ],
+      "scanIds": [],
+      "links": [],
+      "living": null,
+      "highlight": false,
+      "id": "zhenia",
+      "surname": "Мельник",
+      "givenName": "Євгенія",
+      "displayName": "Мельник Євгенія Андріївна",
+      "searchText": "Мельник Євгенія Андріївна Женя Сестра діда Миколи"
+    },
+    {
+      "patronymic": null,
+      "maidenName": null,
+      "marriedSurname": null,
+      "aliases": [],
+      "sex": "m",
+      "birth": null,
+      "death": null,
+      "places": [],
+      "notes": [
+        "Чоловік Євгенії (Жені) Андріївни"
+      ],
+      "role": "Чоловік Євгенії Андріївни",
+      "generationLabel": "III · чоловік сестри діда",
+      "status": "family",
+      "branch": "maternal",
+      "line": "spouse",
+      "fatherId": null,
+      "motherId": null,
+      "parentLink": null,
+      "spouseIds": [
+        "zhenia"
+      ],
+      "sourceIds": [
+        "family-account"
+      ],
+      "scanIds": [],
+      "links": [],
+      "living": null,
+      "highlight": false,
+      "id": "ivan-nevidomskyi",
+      "surname": "Невідомський",
+      "givenName": "Іван",
+      "displayName": "Невідомський Іван",
+      "searchText": "Невідомський Іван Чоловік Євгенії Андріївни"
+    },
+    {
+      "patronymic": "Андріївна",
+      "maidenName": null,
+      "marriedSurname": "Ковальчук",
+      "aliases": [
+        "Маруся"
+      ],
+      "sex": "f",
+      "birth": {
+        "display": "1924",
+        "year": 1924
+      },
+      "death": null,
+      "places": [],
+      "notes": [
+        "У шлюбі: Ковальчук"
+      ],
+      "role": "Сестра діда Миколи",
+      "generationLabel": "III · сестра діда",
+      "status": "family",
+      "branch": "maternal",
+      "line": "collateral",
+      "fatherId": "andrii-melnyk",
+      "motherId": "kseniia",
+      "parentLink": null,
+      "spouseIds": [],
+      "sourceIds": [
+        "family-account"
+      ],
+      "scanIds": [],
+      "links": [],
+      "living": null,
+      "highlight": false,
+      "id": "marusia",
+      "surname": "Мельник",
+      "givenName": "Марія",
+      "displayName": "Мельник Марія Андріївна",
+      "searchText": "Мельник Марія Андріївна Ковальчук Маруся Сестра діда Миколи"
+    },
+    {
+      "patronymic": "Андрійович",
+      "maidenName": null,
+      "marriedSurname": null,
+      "aliases": [
+        "Гриша"
+      ],
+      "sex": "m",
+      "birth": {
+        "display": "1927",
+        "year": 1927
+      },
+      "death": null,
+      "places": [],
+      "notes": [],
+      "role": "Брат діда Миколи",
+      "generationLabel": "III · брат діда",
+      "status": "family",
+      "branch": "maternal",
+      "line": "collateral",
+      "fatherId": "andrii-melnyk",
+      "motherId": "kseniia",
+      "parentLink": null,
+      "spouseIds": [],
+      "sourceIds": [
+        "family-account"
+      ],
+      "scanIds": [],
+      "links": [],
+      "living": null,
+      "highlight": false,
+      "id": "hrysha",
+      "surname": "Мельник",
+      "givenName": "Григорій",
+      "displayName": "Мельник Григорій Андрійович",
+      "searchText": "Мельник Григорій Андрійович Гриша Брат діда Миколи"
+    },
+    {
+      "patronymic": "Андрійович",
+      "maidenName": null,
+      "marriedSurname": null,
+      "aliases": [],
+      "sex": "m",
+      "birth": {
+        "display": "1930",
+        "year": 1930
+      },
+      "death": null,
+      "places": [],
+      "notes": [],
+      "role": "Брат діда Миколи",
+      "generationLabel": "III · брат діда",
+      "status": "family",
+      "branch": "maternal",
+      "line": "collateral",
+      "fatherId": "andrii-melnyk",
+      "motherId": "kseniia",
+      "parentLink": null,
+      "spouseIds": [],
+      "sourceIds": [
+        "family-account"
+      ],
+      "scanIds": [],
+      "links": [],
+      "living": null,
+      "highlight": false,
+      "id": "andrii-andriiovych",
+      "surname": "Мельник",
+      "givenName": "Андрій",
+      "displayName": "Мельник Андрій Андрійович",
+      "searchText": "Мельник Андрій Андрійович Брат діда Миколи"
+    },
+    {
+      "patronymic": "Іванович",
+      "maidenName": null,
+      "marriedSurname": null,
+      "aliases": [],
+      "sex": "m",
+      "birth": {
+        "display": "17.06.1948",
+        "year": 1948
+      },
+      "death": null,
+      "places": [],
+      "notes": [],
+      "role": "Двоюрідний брат матері",
+      "generationLabel": "II · двоюрідний матері",
+      "status": "family",
+      "branch": "maternal",
+      "line": "collateral",
+      "fatherId": "ivan-nevidomskyi",
+      "motherId": "zhenia",
+      "parentLink": null,
+      "spouseIds": [],
+      "sourceIds": [
+        "family-account"
+      ],
+      "scanIds": [],
+      "links": [],
+      "living": null,
+      "highlight": false,
+      "id": "dmytro-nevidomskyi",
+      "surname": "Невідомський",
+      "givenName": "Дмитро",
+      "displayName": "Невідомський Дмитро Іванович",
+      "searchText": "Невідомський Дмитро Іванович Двоюрідний брат матері"
+    },
+    {
+      "patronymic": "Іванович",
+      "maidenName": null,
+      "marriedSurname": null,
+      "aliases": [],
+      "sex": "m",
+      "birth": {
+        "display": "17.06.1952",
+        "year": 1952
+      },
+      "death": null,
+      "places": [],
+      "notes": [],
+      "role": "Двоюрідний брат матері",
+      "generationLabel": "II · двоюрідний матері",
+      "status": "family",
+      "branch": "maternal",
+      "line": "collateral",
+      "fatherId": "ivan-nevidomskyi",
+      "motherId": "zhenia",
+      "parentLink": null,
+      "spouseIds": [],
+      "sourceIds": [
+        "family-account"
+      ],
+      "scanIds": [],
+      "links": [],
+      "living": null,
+      "highlight": false,
+      "id": "oleksandr-nevidomskyi",
+      "surname": "Невідомський",
+      "givenName": "Олександр",
+      "displayName": "Невідомський Олександр Іванович",
+      "searchText": "Невідомський Олександр Іванович Двоюрідний брат матері"
+    },
+    {
+      "patronymic": "Олександрович",
+      "maidenName": null,
+      "marriedSurname": null,
+      "aliases": [],
+      "sex": "m",
+      "birth": {
+        "display": "1947",
+        "year": 1947
+      },
+      "death": null,
+      "places": [],
+      "notes": [
+        "Син Марії (Марусі) Андріївни"
+      ],
+      "role": "Двоюрідний брат матері",
+      "generationLabel": "II · двоюрідний матері",
+      "status": "family",
+      "branch": "maternal",
+      "line": "collateral",
+      "fatherId": null,
+      "motherId": "marusia",
+      "parentLink": null,
+      "spouseIds": [],
+      "sourceIds": [
+        "family-account"
+      ],
+      "scanIds": [],
+      "links": [],
+      "living": null,
+      "highlight": false,
+      "id": "ihor-kovalchuk",
+      "surname": "Ковальчук",
+      "givenName": "Ігор",
+      "displayName": "Ковальчук Ігор Олександрович",
+      "searchText": "Ковальчук Ігор Олександрович Двоюрідний брат матері"
+    },
+    {
+      "patronymic": "Олександрович",
+      "maidenName": null,
+      "marriedSurname": null,
+      "aliases": [],
+      "sex": "m",
+      "birth": {
+        "display": "10.03.1951",
+        "year": 1951
+      },
+      "death": null,
+      "places": [],
+      "notes": [
+        "Син Марії (Марусі) Андріївни"
+      ],
+      "role": "Двоюрідний брат матері",
+      "generationLabel": "II · двоюрідний матері",
+      "status": "family",
+      "branch": "maternal",
+      "line": "collateral",
+      "fatherId": null,
+      "motherId": "marusia",
+      "parentLink": null,
+      "spouseIds": [],
+      "sourceIds": [
+        "family-account"
+      ],
+      "scanIds": [],
+      "links": [],
+      "living": null,
+      "highlight": false,
+      "id": "kostiantyn-kovalchuk",
+      "surname": "Ковальчук",
+      "givenName": "Костянтин",
+      "displayName": "Ковальчук Костянтин Олександрович",
+      "searchText": "Ковальчук Костянтин Олександрович Двоюрідний брат матері"
+    },
+    {
+      "patronymic": "Григорович",
+      "maidenName": null,
+      "marriedSurname": null,
+      "aliases": [],
+      "sex": "m",
+      "birth": {
+        "display": "1951–52?",
+        "year": 1951,
+        "uncertain": true
+      },
+      "death": null,
+      "places": [],
+      "notes": [],
+      "role": "Двоюрідний брат матері",
+      "generationLabel": "II · двоюрідний матері",
+      "status": "family",
+      "branch": "maternal",
+      "line": "collateral",
+      "fatherId": "hrysha",
+      "motherId": null,
+      "parentLink": null,
+      "spouseIds": [],
+      "sourceIds": [
+        "family-account"
+      ],
+      "scanIds": [],
+      "links": [],
+      "living": null,
+      "highlight": false,
+      "id": "volodymyr-melnyk",
+      "surname": "Мельник",
+      "givenName": "Володимир",
+      "displayName": "Мельник Володимир Григорович",
+      "searchText": "Мельник Володимир Григорович Двоюрідний брат матері"
+    },
+    {
+      "patronymic": "Григорович",
+      "maidenName": null,
+      "marriedSurname": null,
+      "aliases": [],
+      "sex": "m",
+      "birth": {
+        "display": "1956",
+        "year": 1956
+      },
+      "death": null,
+      "places": [],
+      "notes": [],
+      "role": "Двоюрідний брат матері",
+      "generationLabel": "II · двоюрідний матері",
+      "status": "family",
+      "branch": "maternal",
+      "line": "collateral",
+      "fatherId": "hrysha",
+      "motherId": null,
+      "parentLink": null,
+      "spouseIds": [],
+      "sourceIds": [
+        "family-account"
+      ],
+      "scanIds": [],
+      "links": [],
+      "living": null,
+      "highlight": false,
+      "id": "ruslan-melnyk",
+      "surname": "Мельник",
+      "givenName": "Руслан",
+      "displayName": "Мельник Руслан Григорович",
+      "searchText": "Мельник Руслан Григорович Двоюрідний брат матері"
+    },
+    {
+      "patronymic": "Андрійович",
+      "maidenName": null,
+      "marriedSurname": null,
+      "aliases": [],
+      "sex": "m",
+      "birth": {
+        "display": "17.01.1957",
+        "year": 1957
+      },
+      "death": null,
+      "places": [],
+      "notes": [],
+      "role": "Двоюрідний брат матері",
+      "generationLabel": "II · двоюрідний матері",
+      "status": "family",
+      "branch": "maternal",
+      "line": "collateral",
+      "fatherId": "andrii-andriiovych",
+      "motherId": null,
+      "parentLink": null,
+      "spouseIds": [],
+      "sourceIds": [
+        "family-account"
+      ],
+      "scanIds": [],
+      "links": [],
+      "living": null,
+      "highlight": false,
+      "id": "viktor-melnyk",
+      "surname": "Мельник",
+      "givenName": "Віктор",
+      "displayName": "Мельник Віктор Андрійович",
+      "searchText": "Мельник Віктор Андрійович Двоюрідний брат матері"
+    },
+    {
+      "patronymic": "Андріївна",
+      "maidenName": null,
+      "marriedSurname": null,
+      "aliases": [],
+      "sex": "f",
+      "birth": {
+        "display": "18.12.1959",
+        "year": 1959
+      },
+      "death": null,
+      "places": [],
+      "notes": [],
+      "role": "Двоюрідна сестра матері",
+      "generationLabel": "II · двоюрідна матері",
+      "status": "family",
+      "branch": "maternal",
+      "line": "collateral",
+      "fatherId": "andrii-andriiovych",
+      "motherId": null,
+      "parentLink": null,
+      "spouseIds": [],
+      "sourceIds": [
+        "family-account"
+      ],
+      "scanIds": [],
+      "links": [],
+      "living": null,
+      "highlight": false,
+      "id": "valentyna-andriivna",
+      "surname": "Мельник",
+      "givenName": "Валентина",
+      "displayName": "Мельник Валентина Андріївна",
+      "searchText": "Мельник Валентина Андріївна Двоюрідна сестра матері"
+    },
+    {
+      "patronymic": "Климович",
+      "maidenName": null,
+      "marriedSurname": null,
+      "aliases": [],
+      "sex": "m",
+      "birth": {
+        "display": "24.01/06.02.1910",
+        "year": 1910,
+        "place": "с. Жидівська Гребля",
+        "oldStyle": "24.01.1910",
+        "newStyle": "06.02.1910"
+      },
+      "death": null,
+      "places": [
+        "с. Жидівська Гребля"
+      ],
+      "notes": [
+        "Хресна Григорія (1910): Зіна (Зіновія) у шлюбі Кизима"
+      ],
+      "role": "Прадідусь",
+      "generationLabel": "IV · прадід",
+      "status": "archive",
+      "branch": "paternal",
+      "line": "direct",
+      "fatherId": "klyment",
+      "motherId": "ahrypyna",
+      "parentLink": null,
+      "spouseIds": [
+        "maryna-pylypivna"
+      ],
+      "sourceIds": [
+        "cdiak-3080",
+        "family-account"
+      ],
+      "scanIds": [
+        "e8_parents"
+      ],
+      "links": [],
+      "living": null,
+      "highlight": false,
+      "id": "hryhorii-klymovych",
+      "surname": "Нестеренко",
+      "givenName": "Григорій",
+      "displayName": "Нестеренко Григорій Климович",
+      "searchText": "Нестеренко Григорій Климович Прадідусь"
+    },
+    {
+      "patronymic": "Пилипівна",
+      "maidenName": null,
+      "marriedSurname": "Нестеренко",
+      "aliases": [],
+      "sex": "f",
+      "birth": {
+        "display": "1903",
+        "year": 1903,
+        "place": "с. Потоки (біля Лісовичів)"
+      },
+      "death": null,
+      "places": [
+        "с. Потоки (біля Лісовичів)"
+      ],
+      "notes": [
+        "Дівоче прізвище Марини Пилипівни поки невідоме"
+      ],
+      "role": "Прабабуся",
+      "generationLabel": "IV · прабабуся",
+      "status": "family",
+      "branch": "paternal",
+      "line": "direct",
+      "fatherId": null,
+      "motherId": null,
+      "parentLink": null,
+      "spouseIds": [
+        "hryhorii-klymovych"
+      ],
+      "sourceIds": [
+        "family-account"
+      ],
+      "scanIds": [],
+      "links": [],
+      "living": null,
+      "highlight": false,
+      "id": "maryna-pylypivna",
+      "givenName": "Марина",
+      "displayName": "Марина Пилипівна",
+      "searchText": "Марина Пилипівна Нестеренко Прабабуся"
+    },
+    {
+      "patronymic": "Сафронович",
+      "maidenName": null,
+      "marriedSurname": null,
+      "aliases": [],
+      "sex": "m",
+      "birth": {
+        "display": "1914",
+        "year": 1914,
+        "place": "Рокитнянщина / Таращанщина"
+      },
+      "death": null,
+      "places": [
+        "Рокитнянщина / Таращанщина"
+      ],
+      "notes": [],
+      "role": "Прадідусь (лінія бабусі Лідії)",
+      "generationLabel": "IV · прадід · лінія бабусі Лідії",
+      "status": "family",
+      "branch": "paternal",
+      "line": "direct",
+      "fatherId": null,
+      "motherId": null,
+      "parentLink": null,
+      "spouseIds": [
+        "oleksandra-datsenko"
+      ],
+      "sourceIds": [
+        "family-account"
+      ],
+      "scanIds": [],
+      "links": [],
+      "living": null,
+      "highlight": false,
+      "id": "terentii",
+      "surname": "Сатиренко",
+      "givenName": "Терентій",
+      "displayName": "Сатиренко Терентій Сафронович",
+      "searchText": "Сатиренко Терентій Сафронович Прадідусь (лінія бабусі Лідії)"
+    },
+    {
+      "patronymic": "Кононівна",
+      "maidenName": null,
+      "marriedSurname": "Сатиренко",
+      "aliases": [],
+      "sex": "f",
+      "birth": {
+        "display": "~1912",
+        "year": 1912,
+        "approx": true
+      },
+      "death": null,
+      "places": [
+        "Жидівська Гребля"
+      ],
+      "notes": [
+        "Даценки — місцеві в Жид. Греблі"
+      ],
+      "role": "Прабабуся (лінія бабусі Лідії)",
+      "generationLabel": "IV · прабабуся · лінія бабусі Лідії",
+      "status": "family",
+      "branch": "paternal",
+      "line": "direct",
+      "fatherId": null,
+      "motherId": null,
+      "parentLink": null,
+      "spouseIds": [
+        "terentii"
+      ],
+      "sourceIds": [
+        "family-account"
+      ],
+      "scanIds": [],
+      "links": [],
+      "living": null,
+      "highlight": false,
+      "id": "oleksandra-datsenko",
+      "surname": "Даценко",
+      "givenName": "Олександра",
+      "displayName": "Даценко Олександра Кононівна",
+      "searchText": "Даценко Олександра Кононівна Сатиренко Прабабуся (лінія бабусі Лідії)"
+    },
+    {
+      "patronymic": null,
+      "maidenName": null,
+      "marriedSurname": null,
+      "aliases": [],
+      "sex": "m",
+      "birth": null,
+      "death": null,
+      "places": [
+        "м. Полонне",
+        "Гамарня (навпроти автошколи ДОСААФ)"
+      ],
+      "notes": [
+        "Жили на Гамарні (навпроти автошколи ДОСААФ)",
+        "Діти (1922–34): Женя, Маруся, Гриша, Андрій, Микола",
+        "Гіпотеза 1913 р.: Андрій Григорович Мельник (18 р., ~1895) у 1913 р. ще неодружений — узгоджується з роками дітей. Потребує перевірки."
+      ],
+      "role": "Прадідусь по матері",
+      "generationLabel": "IV · прадід · Полонне",
+      "status": "family",
+      "branch": "maternal",
+      "line": "direct",
+      "fatherId": "hryhorii-osypovych",
+      "motherId": "akylyna",
+      "parentLink": "hypothesis",
+      "spouseIds": [
+        "kseniia"
+      ],
+      "sourceIds": [
+        "family-account",
+        "dazho-507"
+      ],
+      "scanIds": [
+        "zoom_p376_bot",
+        "zoom_p377_top"
+      ],
+      "links": [],
+      "living": null,
+      "highlight": false,
+      "id": "andrii-melnyk",
+      "surname": "Мельник",
+      "givenName": "Андрій",
+      "displayName": "Мельник Андрій",
+      "searchText": "Мельник Андрій Прадідусь по матері"
+    },
+    {
+      "patronymic": "Іванівна",
+      "maidenName": null,
+      "marriedSurname": "Мельник",
+      "aliases": [
+        "баба Сянька",
+        "Сянька"
+      ],
+      "sex": "f",
+      "birth": null,
+      "death": null,
+      "places": [
+        "м. Полонне",
+        "Гамарня (навпроти автошколи ДОСААФ)"
+      ],
+      "notes": [
+        "«Баба Сянька»",
+        "Сестри: Горпина та мати Прядка",
+        "У сповідному розписі 1913 р. Мохначів шукали на арк. 354–358 — Ксенію та Горпину там не знайдено."
+      ],
+      "role": "Прабабуся по матері",
+      "generationLabel": "IV · прабабуся · Полонне",
+      "status": "family",
+      "branch": "maternal",
+      "line": "direct",
+      "fatherId": "ivan-mokhnach",
+      "motherId": null,
+      "parentLink": null,
+      "spouseIds": [
+        "andrii-melnyk"
+      ],
+      "sourceIds": [
+        "family-account",
+        "dazho-507",
+        "pokrovska-590"
+      ],
+      "scanIds": [
+        "zoom_p354_top",
+        "zoom_p354_bot",
+        "zoom_p357_top",
+        "zoom_p357_bot",
+        "zoom_p358_top",
+        "pokr_p590"
+      ],
+      "links": [],
+      "living": null,
+      "highlight": false,
+      "id": "kseniia",
+      "surname": "Мохнач",
+      "givenName": "Ксенія",
+      "displayName": "Мохнач Ксенія Іванівна",
+      "searchText": "Мохнач Ксенія Іванівна Мельник баба Сянька Сянька Прабабуся по матері"
+    },
+    {
+      "patronymic": null,
+      "maidenName": null,
+      "marriedSurname": null,
+      "aliases": [],
+      "sex": "m",
+      "birth": null,
+      "death": null,
+      "places": [
+        "с. Коханівка, Липовецький р-н, Вінницька обл."
+      ],
+      "notes": [
+        "Батько Ліни Павлівни Мельник (25.09.1937)"
+      ],
+      "role": "Прадідусь (лінія бабусі Ліни)",
+      "generationLabel": "IV · прадід · Маковійчуки",
+      "status": "family",
+      "branch": "maternal",
+      "line": "direct",
+      "fatherId": null,
+      "motherId": null,
+      "parentLink": null,
+      "spouseIds": [
+        "oleksandra-makoviichuk"
+      ],
+      "sourceIds": [
+        "family-account"
+      ],
+      "scanIds": [],
+      "links": [],
+      "living": null,
+      "highlight": false,
+      "id": "pavlo-makoviichuk",
+      "surname": "Маковійчук",
+      "givenName": "Павло",
+      "displayName": "Маковійчук Павло",
+      "searchText": "Маковійчук Павло Прадідусь (лінія бабусі Ліни)"
+    },
+    {
+      "patronymic": null,
+      "maidenName": null,
+      "marriedSurname": "Маковійчук",
+      "aliases": [
+        "бабуся Шура",
+        "Шура"
+      ],
+      "sex": "f",
+      "birth": null,
+      "death": null,
+      "places": [
+        "с. Коханівка, Липовецький р-н, Вінницька обл."
+      ],
+      "notes": [
+        "«бабуся Шура»",
+        "Мати Ліни Павлівни Мельник (25.09.1937)"
+      ],
+      "role": "Прабабуся (лінія бабусі Ліни)",
+      "generationLabel": "IV · прабабуся · Маковійчуки",
+      "status": "family",
+      "branch": "maternal",
+      "line": "direct",
+      "fatherId": null,
+      "motherId": null,
+      "parentLink": null,
+      "spouseIds": [
+        "pavlo-makoviichuk"
+      ],
+      "sourceIds": [
+        "family-account"
+      ],
+      "scanIds": [],
+      "links": [],
+      "living": null,
+      "highlight": false,
+      "id": "oleksandra-makoviichuk",
+      "givenName": "Олександра",
+      "displayName": "Олександра",
+      "searchText": "Олександра Маковійчук бабуся Шура Шура Прабабуся (лінія бабусі Ліни)"
+    },
+    {
+      "patronymic": null,
+      "maidenName": null,
+      "marriedSurname": null,
+      "aliases": [],
+      "sex": "m",
+      "birth": null,
+      "death": null,
+      "places": [
+        "м. Полонне"
+      ],
+      "notes": [
+        "Батько Миколи Олексійовича Прядка",
+        "Дружина — рідна сестра Ксенії Іванівни Мохнач (ім’я невідоме)",
+        "Гіпотеза: у СР 1913 р., двір №73, син Олексій (24 р., ~1889) Тимофія Романовича Прядка — у 1913 ще неодружений. Потребує перевірки."
+      ],
+      "role": "Батько Миколи Прядка",
+      "generationLabel": "IV · гілка Прядків (через Мохначів)",
+      "status": "family",
+      "branch": "maternal",
+      "line": "collateral",
+      "fatherId": "tymofii-priadko",
+      "motherId": null,
+      "parentLink": "hypothesis",
+      "spouseIds": [
+        "mokhnach-priadko-mother"
+      ],
+      "sourceIds": [
+        "family-account",
+        "dazho-507"
+      ],
+      "scanIds": [
+        "zoom_p360"
+      ],
+      "links": [],
+      "living": null,
+      "highlight": false,
+      "id": "oleksii-priadko",
+      "surname": "Прядко",
+      "givenName": "Олексій",
+      "displayName": "Прядко Олексій",
+      "searchText": "Прядко Олексій Батько Миколи Прядка"
+    },
+    {
+      "patronymic": null,
+      "maidenName": null,
+      "marriedSurname": "Прядко",
+      "aliases": [],
+      "sex": "f",
+      "birth": null,
+      "death": null,
+      "places": [
+        "м. Полонне"
+      ],
+      "notes": [
+        "Дружина Олексія Прядка — рідна сестра Ксенії Іванівни Мохнач (ім’я невідоме)",
+        "Мати Миколи Олексійовича Прядка"
+      ],
+      "role": "Сестра Ксенії, мати М. О. Прядка",
+      "generationLabel": "IV · сестра Ксенії",
+      "status": "family",
+      "branch": "maternal",
+      "line": "collateral",
+      "fatherId": "ivan-mokhnach",
+      "motherId": null,
+      "parentLink": null,
+      "spouseIds": [
+        "oleksii-priadko"
+      ],
+      "sourceIds": [
+        "family-account"
+      ],
+      "scanIds": [],
+      "links": [],
+      "living": null,
+      "highlight": false,
+      "id": "mokhnach-priadko-mother",
+      "surname": "Мохнач",
+      "givenName": "[ім’я невідоме]",
+      "displayName": "Мохнач [ім’я невідоме]",
+      "searchText": "Мохнач [ім’я невідоме] Прядко Сестра Ксенії, мати М. О. Прядка"
+    },
+    {
+      "patronymic": "Іванівна",
+      "maidenName": null,
+      "marriedSurname": null,
+      "aliases": [],
+      "sex": "f",
+      "birth": null,
+      "death": null,
+      "places": [
+        "м. Полонне"
+      ],
+      "notes": [
+        "Рідна сестра Ксенії та матері М. О. Прядка",
+        "У сповідному розписі 1913 р. Мохначів шукали на арк. 354–358 — Ксенію та Горпину там не знайдено."
+      ],
+      "role": "Сестра Ксенії",
+      "generationLabel": "IV · сестра Ксенії",
+      "status": "family",
+      "branch": "maternal",
+      "line": "collateral",
+      "fatherId": "ivan-mokhnach",
+      "motherId": null,
+      "parentLink": null,
+      "spouseIds": [],
+      "sourceIds": [
+        "family-account",
+        "dazho-507",
+        "pokrovska-590"
+      ],
+      "scanIds": [
+        "zoom_p354_top",
+        "zoom_p354_bot",
+        "zoom_p357_top",
+        "zoom_p357_bot",
+        "zoom_p358_top",
+        "pokr_p590"
+      ],
+      "links": [],
+      "living": null,
+      "highlight": false,
+      "id": "horpyna",
+      "surname": "Мохнач",
+      "givenName": "Горпина",
+      "displayName": "Мохнач Горпина Іванівна",
+      "searchText": "Мохнач Горпина Іванівна Сестра Ксенії"
+    },
+    {
+      "patronymic": "Маркіянович",
+      "maidenName": null,
+      "marriedSurname": null,
+      "aliases": [
+        "Клим"
+      ],
+      "sex": "m",
+      "birth": {
+        "display": "24.01/05.02.1875",
+        "year": 1875,
+        "place": "с. Жидівська Гребля",
+        "oldStyle": "24.01.1875",
+        "newStyle": "05.02.1875"
+      },
+      "death": null,
+      "places": [
+        "с. Жидівська Гребля"
+      ],
+      "notes": [
+        "Шлюб бл. 1900–1909",
+        "Хресні Климента: Єфим Кучер, Наталія Борисенко"
+      ],
+      "role": "Прапрадід",
+      "generationLabel": "V · прапрадід",
+      "status": "archive",
+      "branch": "paternal",
+      "line": "direct",
+      "fatherId": "markiian",
+      "motherId": "mariia-ihnativna",
+      "parentLink": null,
+      "spouseIds": [
+        "ahrypyna"
+      ],
+      "sourceIds": [
+        "cdiak-597",
+        "cdiak-3080"
+      ],
+      "scanIds": [
+        "crop_1875_klyment_markiyanovych_nesterenko",
+        "e8_parents"
+      ],
+      "links": [],
+      "living": null,
+      "highlight": false,
+      "id": "klyment",
+      "surname": "Нестеренко",
+      "givenName": "Климент",
+      "displayName": "Нестеренко Климент Маркіянович",
+      "searchText": "Нестеренко Климент Маркіянович Клим Прапрадід"
+    },
+    {
+      "patronymic": "Федорівна",
+      "maidenName": null,
+      "marriedSurname": "Нестеренко",
+      "aliases": [],
+      "sex": "f",
+      "birth": null,
+      "death": null,
+      "places": [],
+      "notes": [
+        "Дружина Климента (Клима) Маркіяновича",
+        "Мати Григорія Климовича"
+      ],
+      "role": "Прапрабабуся",
+      "generationLabel": "V · прапрабабуся",
+      "status": "archive",
+      "branch": "paternal",
+      "line": "direct",
+      "fatherId": null,
+      "motherId": null,
+      "parentLink": null,
+      "spouseIds": [
+        "klyment"
+      ],
+      "sourceIds": [
+        "cdiak-3080"
+      ],
+      "scanIds": [
+        "e8_parents"
+      ],
+      "links": [],
+      "living": null,
+      "highlight": false,
+      "id": "ahrypyna",
+      "givenName": "Агрипина",
+      "displayName": "Агрипина Федорівна",
+      "searchText": "Агрипина Федорівна Нестеренко Прапрабабуся"
+    },
+    {
+      "patronymic": "Маркіянович",
+      "maidenName": null,
+      "marriedSurname": null,
+      "aliases": [],
+      "sex": "m",
+      "birth": {
+        "display": "30.07/11.08.1876",
+        "year": 1876,
+        "oldStyle": "30.07.1876",
+        "newStyle": "11.08.1876"
+      },
+      "death": null,
+      "places": [],
+      "notes": [
+        "спр. 597, арк. 224"
+      ],
+      "role": "Брат Климента",
+      "generationLabel": "V · брат Климента",
+      "status": "archive",
+      "branch": "paternal",
+      "line": "collateral",
+      "fatherId": "markiian",
+      "motherId": "mariia-ihnativna",
+      "parentLink": null,
+      "spouseIds": [],
+      "sourceIds": [
+        "cdiak-597"
+      ],
+      "scanIds": [
+        "crop_1876_syla_markiyanovych_nesterenko"
+      ],
+      "links": [],
+      "living": null,
+      "highlight": false,
+      "id": "syla",
+      "surname": "Нестеренко",
+      "givenName": "Сила",
+      "displayName": "Нестеренко Сила Маркіянович",
+      "searchText": "Нестеренко Сила Маркіянович Брат Климента"
+    },
+    {
+      "patronymic": "Маркіянівна",
+      "maidenName": null,
+      "marriedSurname": "Кизима",
+      "aliases": [
+        "Зіна"
+      ],
+      "sex": "f",
+      "birth": {
+        "display": "19/31.05.1885",
+        "year": 1885,
+        "oldStyle": "19.05.1885",
+        "newStyle": "31.05.1885"
+      },
+      "death": null,
+      "places": [],
+      "notes": [
+        "спр. 2833",
+        "у шлюбі Кизима",
+        "хресна Григорія (1910)"
+      ],
+      "role": "Сестра Климента",
+      "generationLabel": "V · сестра Климента",
+      "status": "archive",
+      "branch": "paternal",
+      "line": "collateral",
+      "fatherId": "markiian",
+      "motherId": "mariia-ihnativna",
+      "parentLink": null,
+      "spouseIds": [],
+      "sourceIds": [
+        "cdiak-2833",
+        "cdiak-3080"
+      ],
+      "scanIds": [
+        "crop_1885_zina_markiyanivna_nesterenko"
+      ],
+      "links": [],
+      "living": null,
+      "highlight": false,
+      "id": "zina",
+      "surname": "Нестеренко",
+      "givenName": "Зіновія",
+      "displayName": "Нестеренко Зіновія Маркіянівна",
+      "searchText": "Нестеренко Зіновія Маркіянівна Кизима Зіна Сестра Климента"
+    },
+    {
+      "patronymic": null,
+      "maidenName": null,
+      "marriedSurname": null,
+      "aliases": [],
+      "sex": "m",
+      "birth": null,
+      "death": null,
+      "places": [
+        "м. Полонне"
+      ],
+      "notes": [
+        "Батько Ксенії («баби Сяньки»), Горпини та сестри — матері М. О. Прядка",
+        "У СР 1913 р. Петропавл. ц. — 4 двори Мохначів",
+        "Пошук Ксенії та Горпини серед дворів Мохначів 1913 р. (арк. 354–358) і в покажчику Покровської парафії (арк. 590): не знайдено."
+      ],
+      "role": "Батько Ксенії, Горпини та матері Прядка",
+      "generationLabel": "V · прапрадід · Мохначі (Полонне)",
+      "status": "family",
+      "branch": "maternal",
+      "line": "direct",
+      "fatherId": null,
+      "motherId": null,
+      "parentLink": null,
+      "spouseIds": [],
+      "sourceIds": [
+        "family-account",
+        "dazho-507",
+        "pokrovska-590"
+      ],
+      "scanIds": [
+        "zoom_p354_top",
+        "zoom_p354_bot",
+        "zoom_p357_top",
+        "zoom_p357_bot",
+        "zoom_p358_top",
+        "pokr_p590"
+      ],
+      "links": [],
+      "living": null,
+      "highlight": false,
+      "id": "ivan-mokhnach",
+      "surname": "Мохнач",
+      "givenName": "Іван",
+      "displayName": "Мохнач Іван",
+      "searchText": "Мохнач Іван Батько Ксенії, Горпини та матері Прядка"
+    },
+    {
+      "patronymic": "Романович",
+      "maidenName": null,
+      "marriedSurname": null,
+      "aliases": [],
+      "sex": "m",
+      "birth": {
+        "display": "~1858",
+        "year": 1858,
+        "approx": true,
+        "place": "м. Полонне"
+      },
+      "death": null,
+      "places": [
+        "м. Полонне"
+      ],
+      "notes": [
+        "55 р., двір №73, м. Полонне (СР 1913)",
+        "Син Олексій (24 р., ~1889, у 1913 ще неодр.), Василь (18), Авксентій (14)",
+        "Потребує перевірки"
+      ],
+      "role": "Гіпотетичний батько Олексія Прядка",
+      "generationLabel": "Гіпотеза · V · СР 1913 р. (Петропавл. ц.)",
+      "status": "hypothesis",
+      "branch": "maternal",
+      "line": "hypothesis",
+      "fatherId": null,
+      "motherId": null,
+      "parentLink": null,
+      "spouseIds": [],
+      "sourceIds": [
+        "dazho-507"
+      ],
+      "scanIds": [
+        "zoom_p360"
+      ],
+      "links": [],
+      "living": null,
+      "highlight": false,
+      "id": "tymofii-priadko",
+      "surname": "Прядко",
+      "givenName": "Тимофій",
+      "displayName": "Прядко Тимофій Романович",
+      "searchText": "Прядко Тимофій Романович Гіпотетичний батько Олексія Прядка"
+    },
+    {
+      "patronymic": null,
+      "maidenName": null,
+      "marriedSurname": null,
+      "aliases": [],
+      "sex": "m",
+      "birth": null,
+      "death": null,
+      "places": [],
+      "notes": [
+        "Василь (18) — син Тимофія Романовича у СР 1913, двір №73",
+        "Потребує перевірки"
+      ],
+      "role": "Син Тимофія Прядка (гіпотеза)",
+      "generationLabel": "Гіпотеза · син Тимофія",
+      "status": "hypothesis",
+      "branch": "maternal",
+      "line": "hypothesis",
+      "fatherId": "tymofii-priadko",
+      "motherId": null,
+      "parentLink": "hypothesis",
+      "spouseIds": [],
+      "sourceIds": [
+        "dazho-507"
+      ],
+      "scanIds": [
+        "zoom_p360"
+      ],
+      "links": [],
+      "living": null,
+      "highlight": false,
+      "id": "vasyl-priadko",
+      "surname": "Прядко",
+      "givenName": "Василь",
+      "displayName": "Прядко Василь",
+      "searchText": "Прядко Василь Син Тимофія Прядка (гіпотеза)"
+    },
+    {
+      "patronymic": null,
+      "maidenName": null,
+      "marriedSurname": null,
+      "aliases": [],
+      "sex": "m",
+      "birth": null,
+      "death": null,
+      "places": [],
+      "notes": [
+        "Авксентій (14) — син Тимофія Романовича у СР 1913, двір №73",
+        "Потребує перевірки"
+      ],
+      "role": "Син Тимофія Прядка (гіпотеза)",
+      "generationLabel": "Гіпотеза · син Тимофія",
+      "status": "hypothesis",
+      "branch": "maternal",
+      "line": "hypothesis",
+      "fatherId": "tymofii-priadko",
+      "motherId": null,
+      "parentLink": "hypothesis",
+      "spouseIds": [],
+      "sourceIds": [
+        "dazho-507"
+      ],
+      "scanIds": [
+        "zoom_p360"
+      ],
+      "links": [],
+      "living": null,
+      "highlight": false,
+      "id": "avksentii-priadko",
+      "surname": "Прядко",
+      "givenName": "Авксентій",
+      "displayName": "Прядко Авксентій",
+      "searchText": "Прядко Авксентій Син Тимофія Прядка (гіпотеза)"
+    },
+    {
+      "patronymic": "Осипович(?)",
+      "maidenName": null,
+      "marriedSurname": null,
+      "aliases": [],
+      "sex": "m",
+      "birth": {
+        "display": "~1854",
+        "year": 1854,
+        "approx": true,
+        "place": "м. Полонне"
+      },
+      "death": null,
+      "places": [
+        "м. Полонне"
+      ],
+      "notes": [
+        "59 р., двір №160, м. Полонне (СР 1913)",
+        "По батькові в джерелі: Осипович(?)",
+        "Син Андрій (18 р., ~1895, неодр. у 1913) — діти 1922–1934: правдоподібно!"
+      ],
+      "role": "Гіпотетичний батько Андрія Мельника",
+      "generationLabel": "Гіпотеза · V · СР 1913 р. (ДАЖО ф. 1, оп. 73, спр. 507, арк. 376–377)",
+      "status": "hypothesis",
+      "branch": "maternal",
+      "line": "hypothesis",
+      "fatherId": null,
+      "motherId": null,
+      "parentLink": null,
+      "spouseIds": [
+        "akylyna"
+      ],
+      "sourceIds": [
+        "dazho-507"
+      ],
+      "scanIds": [
+        "zoom_p376_bot",
+        "zoom_p377_top"
+      ],
+      "links": [],
+      "living": null,
+      "highlight": false,
+      "id": "hryhorii-osypovych",
+      "surname": "Мельник",
+      "givenName": "Григорій",
+      "displayName": "Мельник Григорій Осипович(?)",
+      "searchText": "Мельник Григорій Осипович(?) Гіпотетичний батько Андрія Мельника"
+    },
+    {
+      "patronymic": "Семенівна",
+      "maidenName": null,
+      "marriedSurname": "Мельник",
+      "aliases": [],
+      "sex": "f",
+      "birth": {
+        "display": "~1856",
+        "year": 1856,
+        "approx": true,
+        "place": "м. Полонне"
+      },
+      "death": null,
+      "places": [
+        "м. Полонне"
+      ],
+      "notes": [
+        "57 р., двір №160, м. Полонне (СР 1913)",
+        "Дружина Григорія Осиповича(?)"
+      ],
+      "role": "Гіпотетична мати Андрія Мельника",
+      "generationLabel": "Гіпотеза · V · СР 1913 р.",
+      "status": "hypothesis",
+      "branch": "maternal",
+      "line": "hypothesis",
+      "fatherId": null,
+      "motherId": null,
+      "parentLink": null,
+      "spouseIds": [
+        "hryhorii-osypovych"
+      ],
+      "sourceIds": [
+        "dazho-507"
+      ],
+      "scanIds": [
+        "zoom_p376_bot",
+        "zoom_p377_top"
+      ],
+      "links": [],
+      "living": null,
+      "highlight": false,
+      "id": "akylyna",
+      "givenName": "Акилина",
+      "displayName": "Акилина Семенівна",
+      "searchText": "Акилина Семенівна Мельник Гіпотетична мати Андрія Мельника"
+    },
+    {
+      "patronymic": "Андрійович",
+      "maidenName": null,
+      "marriedSurname": null,
+      "aliases": [],
+      "sex": "m",
+      "birth": {
+        "display": "~1840",
+        "year": 1840,
+        "approx": true,
+        "place": "Жидівська Гребля"
+      },
+      "death": null,
+      "places": [
+        "Жидівська Гребля"
+      ],
+      "notes": [
+        "2 р. у 1842, 19 р. у 1859",
+        "Діти (МК): Климент (1875), Сила (1876), Зіна / Зіновія (1885)"
+      ],
+      "role": "Прапрапрадід",
+      "generationLabel": "VI · пра³дід",
+      "status": "archive",
+      "branch": "paternal",
+      "line": "direct",
+      "fatherId": "andrii-yakovych",
+      "motherId": "mariia-maryna",
+      "parentLink": null,
+      "spouseIds": [
+        "mariia-ihnativna"
+      ],
+      "sourceIds": [
+        "cdiak-636",
+        "cdiak-960",
+        "cdiak-597",
+        "cdiak-2833"
+      ],
+      "scanIds": [
+        "crop_1842_yakiv_andriy_nesterenko",
+        "crop_1859_andriy_nesterenko",
+        "crop_1859_andriy_ivanovych_nesterenko"
+      ],
+      "links": [],
+      "living": null,
+      "highlight": false,
+      "id": "markiian",
+      "surname": "Нестеренко",
+      "givenName": "Маркіян",
+      "displayName": "Нестеренко Маркіян Андрійович",
+      "searchText": "Нестеренко Маркіян Андрійович Прапрапрадід"
+    },
+    {
+      "patronymic": "Ігнатівна",
+      "maidenName": null,
+      "marriedSurname": "Нестеренко",
+      "aliases": [],
+      "sex": "f",
+      "birth": null,
+      "death": null,
+      "places": [],
+      "notes": [
+        "Дружина Маркіяна Андрійовича"
+      ],
+      "role": "Прапрапрабабуся",
+      "generationLabel": "VI · пра³бабуся",
+      "status": "archive",
+      "branch": "paternal",
+      "line": "direct",
+      "fatherId": null,
+      "motherId": null,
+      "parentLink": null,
+      "spouseIds": [
+        "markiian"
+      ],
+      "sourceIds": [
+        "cdiak-597",
+        "cdiak-2833"
+      ],
+      "scanIds": [
+        "crop_1875_klyment_markiyanovych_nesterenko",
+        "crop_1876_syla_markiyanovych_nesterenko",
+        "crop_1885_zina_markiyanivna_nesterenko"
+      ],
+      "links": [],
+      "living": null,
+      "highlight": false,
+      "id": "mariia-ihnativna",
+      "givenName": "Марія",
+      "displayName": "Марія Ігнатівна",
+      "searchText": "Марія Ігнатівна Нестеренко Прапрапрабабуся"
+    },
+    {
+      "patronymic": "Андрійович",
+      "maidenName": null,
+      "marriedSurname": null,
+      "aliases": [],
+      "sex": "m",
+      "birth": {
+        "display": "~1848",
+        "year": 1848,
+        "approx": true
+      },
+      "death": null,
+      "places": [],
+      "notes": [
+        "11 р. у 1859",
+        "Дружина Варвара Дмитрівна",
+        "Дочка Параскева (нар. 16.10.1885 ст. ст.)"
+      ],
+      "role": "Брат Маркіяна",
+      "generationLabel": "VI · брат Маркіяна",
+      "status": "archive",
+      "branch": "paternal",
+      "line": "collateral",
+      "fatherId": "andrii-yakovych",
+      "motherId": "mariia-maryna",
+      "parentLink": null,
+      "spouseIds": [
+        "varvara-dmytrivna"
+      ],
+      "sourceIds": [
+        "cdiak-960",
+        "cdiak-2833"
+      ],
+      "scanIds": [
+        "crop_1859_andriy_nesterenko",
+        "crop_1859_andriy_ivanovych_nesterenko"
+      ],
+      "links": [],
+      "living": null,
+      "highlight": false,
+      "id": "mykhailo-andriiovych",
+      "surname": "Нестеренко",
+      "givenName": "Михайло",
+      "displayName": "Нестеренко Михайло Андрійович",
+      "searchText": "Нестеренко Михайло Андрійович Брат Маркіяна"
+    },
+    {
+      "patronymic": "Дмитрівна",
+      "maidenName": null,
+      "marriedSurname": "Нестеренко",
+      "aliases": [],
+      "sex": "f",
+      "birth": null,
+      "death": null,
+      "places": [],
+      "notes": [
+        "Дружина Михайла Андрійовича"
+      ],
+      "role": "Дружина Михайла Андрійовича",
+      "generationLabel": "VI · дружина брата Маркіяна",
+      "status": "archive",
+      "branch": "paternal",
+      "line": "spouse",
+      "fatherId": null,
+      "motherId": null,
+      "parentLink": null,
+      "spouseIds": [
+        "mykhailo-andriiovych"
+      ],
+      "sourceIds": [
+        "cdiak-2833"
+      ],
+      "scanIds": [],
+      "links": [],
+      "living": null,
+      "highlight": false,
+      "id": "varvara-dmytrivna",
+      "givenName": "Варвара",
+      "displayName": "Варвара Дмитрівна",
+      "searchText": "Варвара Дмитрівна Нестеренко Дружина Михайла Андрійовича"
+    },
+    {
+      "patronymic": null,
+      "maidenName": null,
+      "marriedSurname": null,
+      "aliases": [],
+      "sex": "f",
+      "birth": {
+        "display": "16.10.1885 ст. ст.",
+        "year": 1885,
+        "oldStyle": "16.10.1885"
+      },
+      "death": null,
+      "places": [],
+      "notes": [
+        "Дочка Михайла Андрійовича та Варвари Дмитрівни"
+      ],
+      "role": "Дочка Михайла Андрійовича",
+      "generationLabel": "V · дочка Михайла",
+      "status": "archive",
+      "branch": "paternal",
+      "line": "collateral",
+      "fatherId": "mykhailo-andriiovych",
+      "motherId": "varvara-dmytrivna",
+      "parentLink": null,
+      "spouseIds": [],
+      "sourceIds": [
+        "cdiak-2833"
+      ],
+      "scanIds": [],
+      "links": [],
+      "living": null,
+      "highlight": false,
+      "id": "paraskeva",
+      "surname": "Нестеренко",
+      "givenName": "Параскева",
+      "displayName": "Нестеренко Параскева",
+      "searchText": "Нестеренко Параскева Дочка Михайла Андрійовича"
+    },
+    {
+      "patronymic": null,
+      "maidenName": null,
+      "marriedSurname": null,
+      "aliases": [],
+      "sex": "m",
+      "birth": {
+        "display": "~1842",
+        "year": 1842,
+        "approx": true
+      },
+      "death": null,
+      "places": [],
+      "notes": [
+        "Інші діти Андрія Яковича (1859)"
+      ],
+      "role": "Брат Маркіяна",
+      "generationLabel": "VI · брат Маркіяна",
+      "status": "archive",
+      "branch": "paternal",
+      "line": "collateral",
+      "fatherId": "andrii-yakovych",
+      "motherId": "mariia-maryna",
+      "parentLink": null,
+      "spouseIds": [],
+      "sourceIds": [
+        "cdiak-960"
+      ],
+      "scanIds": [
+        "crop_1859_andriy_nesterenko",
+        "crop_1859_andriy_ivanovych_nesterenko"
+      ],
+      "links": [],
+      "living": null,
+      "highlight": false,
+      "id": "antonii",
+      "surname": "Нестеренко",
+      "givenName": "Антоній",
+      "displayName": "Нестеренко Антоній",
+      "searchText": "Нестеренко Антоній Брат Маркіяна"
+    },
+    {
+      "patronymic": null,
+      "maidenName": null,
+      "marriedSurname": null,
+      "aliases": [],
+      "sex": "f",
+      "birth": {
+        "display": "~1843",
+        "year": 1843,
+        "approx": true
+      },
+      "death": null,
+      "places": [],
+      "notes": [
+        "Інші діти Андрія Яковича (1859)"
+      ],
+      "role": "Сестра Маркіяна",
+      "generationLabel": "VI · сестра Маркіяна",
+      "status": "archive",
+      "branch": "paternal",
+      "line": "collateral",
+      "fatherId": "andrii-yakovych",
+      "motherId": "mariia-maryna",
+      "parentLink": null,
+      "spouseIds": [],
+      "sourceIds": [
+        "cdiak-960"
+      ],
+      "scanIds": [
+        "crop_1859_andriy_nesterenko",
+        "crop_1859_andriy_ivanovych_nesterenko"
+      ],
+      "links": [],
+      "living": null,
+      "highlight": false,
+      "id": "synklitiia",
+      "surname": "Нестеренко",
+      "givenName": "Синклітікія",
+      "displayName": "Нестеренко Синклітікія",
+      "searchText": "Нестеренко Синклітікія Сестра Маркіяна"
+    },
+    {
+      "patronymic": null,
+      "maidenName": null,
+      "marriedSurname": null,
+      "aliases": [],
+      "sex": "m",
+      "birth": {
+        "display": "~1851",
+        "year": 1851,
+        "approx": true
+      },
+      "death": null,
+      "places": [],
+      "notes": [
+        "Інші діти Андрія Яковича (1859)"
+      ],
+      "role": "Брат Маркіяна",
+      "generationLabel": "VI · брат Маркіяна",
+      "status": "archive",
+      "branch": "paternal",
+      "line": "collateral",
+      "fatherId": "andrii-yakovych",
+      "motherId": "mariia-maryna",
+      "parentLink": null,
+      "spouseIds": [],
+      "sourceIds": [
+        "cdiak-960"
+      ],
+      "scanIds": [
+        "crop_1859_andriy_nesterenko",
+        "crop_1859_andriy_ivanovych_nesterenko"
+      ],
+      "links": [],
+      "living": null,
+      "highlight": false,
+      "id": "ioann",
+      "surname": "Нестеренко",
+      "givenName": "Іоанн",
+      "displayName": "Нестеренко Іоанн",
+      "searchText": "Нестеренко Іоанн Брат Маркіяна"
+    },
+    {
+      "patronymic": null,
+      "maidenName": null,
+      "marriedSurname": null,
+      "aliases": [],
+      "sex": "f",
+      "birth": {
+        "display": "~1851",
+        "year": 1851,
+        "approx": true
+      },
+      "death": null,
+      "places": [],
+      "notes": [
+        "Інші діти Андрія Яковича (1859)"
+      ],
+      "role": "Сестра Маркіяна",
+      "generationLabel": "VI · сестра Маркіяна",
+      "status": "archive",
+      "branch": "paternal",
+      "line": "collateral",
+      "fatherId": "andrii-yakovych",
+      "motherId": "mariia-maryna",
+      "parentLink": null,
+      "spouseIds": [],
+      "sourceIds": [
+        "cdiak-960"
+      ],
+      "scanIds": [
+        "crop_1859_andriy_nesterenko",
+        "crop_1859_andriy_ivanovych_nesterenko"
+      ],
+      "links": [],
+      "living": null,
+      "highlight": false,
+      "id": "yevfrosyniia",
+      "surname": "Нестеренко",
+      "givenName": "Євфросинія",
+      "displayName": "Нестеренко Євфросинія",
+      "searchText": "Нестеренко Євфросинія Сестра Маркіяна"
+    },
+    {
+      "patronymic": null,
+      "maidenName": null,
+      "marriedSurname": null,
+      "aliases": [],
+      "sex": "m",
+      "birth": {
+        "display": "~1854",
+        "year": 1854,
+        "approx": true
+      },
+      "death": null,
+      "places": [],
+      "notes": [
+        "Інші діти Андрія Яковича (1859)"
+      ],
+      "role": "Брат Маркіяна",
+      "generationLabel": "VI · брат Маркіяна",
+      "status": "archive",
+      "branch": "paternal",
+      "line": "collateral",
+      "fatherId": "andrii-yakovych",
+      "motherId": "mariia-maryna",
+      "parentLink": null,
+      "spouseIds": [],
+      "sourceIds": [
+        "cdiak-960"
+      ],
+      "scanIds": [
+        "crop_1859_andriy_nesterenko",
+        "crop_1859_andriy_ivanovych_nesterenko"
+      ],
+      "links": [],
+      "living": null,
+      "highlight": false,
+      "id": "feodosii",
+      "surname": "Нестеренко",
+      "givenName": "Феодосій",
+      "displayName": "Нестеренко Феодосій",
+      "searchText": "Нестеренко Феодосій Брат Маркіяна"
+    },
+    {
+      "patronymic": "Якович",
+      "maidenName": null,
+      "marriedSurname": null,
+      "aliases": [],
+      "sex": "m",
+      "birth": {
+        "display": "~1811–1814",
+        "year": 1811,
+        "approx": true,
+        "place": "Жидівська Гребля"
+      },
+      "death": null,
+      "places": [
+        "Жидівська Гребля"
+      ],
+      "notes": [
+        "28 р. у 1842",
+        "у СР 1859 описка «Ивановъ», 48 р.",
+        "Сини: Маркіян та брати й сестри"
+      ],
+      "role": "Пра⁴дід",
+      "generationLabel": "VII · пра⁴дід",
+      "status": "archive",
+      "branch": "paternal",
+      "line": "direct",
+      "fatherId": "yakiv",
+      "motherId": null,
+      "parentLink": null,
+      "spouseIds": [
+        "mariia-maryna"
+      ],
+      "sourceIds": [
+        "cdiak-636",
+        "cdiak-960"
+      ],
+      "scanIds": [
+        "crop_1842_yakiv_andriy_nesterenko",
+        "crop_1859_andriy_nesterenko",
+        "crop_1859_andriy_ivanovych_nesterenko"
+      ],
+      "links": [],
+      "living": null,
+      "highlight": false,
+      "id": "andrii-yakovych",
+      "surname": "Нестеренко",
+      "givenName": "Андрій",
+      "displayName": "Нестеренко Андрій Якович",
+      "searchText": "Нестеренко Андрій Якович Пра⁴дід"
+    },
+    {
+      "patronymic": "Андріївна",
+      "maidenName": null,
+      "marriedSurname": "Нестеренко",
+      "aliases": [],
+      "sex": "f",
+      "birth": {
+        "display": "~1818",
+        "year": 1818,
+        "approx": true,
+        "place": "Жидівська Гребля"
+      },
+      "death": null,
+      "places": [
+        "Жидівська Гребля"
+      ],
+      "notes": [
+        "24 р. у 1842, 41 р. у 1859",
+        "Дружина Андрія Яковича"
+      ],
+      "role": "Пра⁴бабуся",
+      "generationLabel": "VII · пра⁴бабуся",
+      "status": "archive",
+      "branch": "paternal",
+      "line": "direct",
+      "fatherId": null,
+      "motherId": null,
+      "parentLink": null,
+      "spouseIds": [
+        "andrii-yakovych"
+      ],
+      "sourceIds": [
+        "cdiak-636",
+        "cdiak-960"
+      ],
+      "scanIds": [
+        "crop_1842_yakiv_andriy_nesterenko",
+        "crop_1859_andriy_nesterenko",
+        "crop_1859_andriy_ivanovych_nesterenko"
+      ],
+      "links": [],
+      "living": null,
+      "highlight": false,
+      "id": "mariia-maryna",
+      "givenName": "Марія / Марина",
+      "displayName": "Марія / Марина Андріївна",
+      "searchText": "Марія / Марина Андріївна Нестеренко Пра⁴бабуся"
+    },
+    {
+      "patronymic": "Якович",
+      "maidenName": null,
+      "marriedSurname": null,
+      "aliases": [],
+      "sex": "m",
+      "birth": {
+        "display": "~1816–1818",
+        "year": 1816,
+        "approx": true
+      },
+      "death": null,
+      "places": [],
+      "notes": [
+        "24 р. у 1842, 43 р. у 1859",
+        "Дружина: Маріана Пилипівна (38 р. у 1859)",
+        "Сини (1859): Макарій (15), Григорій (6), Стефан (3)"
+      ],
+      "role": "Брат Андрія Яковича",
+      "generationLabel": "Брат Андрія · СР 1842, 1859 (двір №215)",
+      "status": "archive",
+      "branch": "paternal",
+      "line": "collateral",
+      "fatherId": "yakiv",
+      "motherId": null,
+      "parentLink": null,
+      "spouseIds": [
+        "mariana-pylypivna"
+      ],
+      "sourceIds": [
+        "cdiak-636",
+        "cdiak-960"
+      ],
+      "scanIds": [
+        "crop_1842_yakiv_andriy_nesterenko",
+        "crop_1859_andriy_nesterenko",
+        "crop_1859_andriy_ivanovych_nesterenko"
+      ],
+      "links": [],
+      "living": null,
+      "highlight": false,
+      "id": "nestor",
+      "surname": "Нестеренко",
+      "givenName": "Нестор",
+      "displayName": "Нестеренко Нестор Якович",
+      "searchText": "Нестеренко Нестор Якович Брат Андрія Яковича"
+    },
+    {
+      "patronymic": "Пилипівна",
+      "maidenName": null,
+      "marriedSurname": "Нестеренко",
+      "aliases": [],
+      "sex": "f",
+      "birth": null,
+      "death": null,
+      "places": [],
+      "notes": [
+        "38 р. у 1859",
+        "Дружина Нестора Яковича"
+      ],
+      "role": "Дружина Нестора Яковича",
+      "generationLabel": "Дружина Нестора · СР 1859",
+      "status": "archive",
+      "branch": "paternal",
+      "line": "spouse",
+      "fatherId": null,
+      "motherId": null,
+      "parentLink": null,
+      "spouseIds": [
+        "nestor"
+      ],
+      "sourceIds": [
+        "cdiak-960"
+      ],
+      "scanIds": [
+        "crop_1859_andriy_nesterenko",
+        "crop_1859_andriy_ivanovych_nesterenko"
+      ],
+      "links": [],
+      "living": null,
+      "highlight": false,
+      "id": "mariana-pylypivna",
+      "givenName": "Маріана",
+      "displayName": "Маріана Пилипівна",
+      "searchText": "Маріана Пилипівна Нестеренко Дружина Нестора Яковича"
+    },
+    {
+      "patronymic": null,
+      "maidenName": null,
+      "marriedSurname": null,
+      "aliases": [],
+      "sex": "m",
+      "birth": null,
+      "death": null,
+      "places": [],
+      "notes": [
+        "15 р. у 1859",
+        "Син Нестора Яковича"
+      ],
+      "role": "Син Нестора Яковича",
+      "generationLabel": "Син Нестора · СР 1859",
+      "status": "archive",
+      "branch": "paternal",
+      "line": "collateral",
+      "fatherId": "nestor",
+      "motherId": "mariana-pylypivna",
+      "parentLink": null,
+      "spouseIds": [],
+      "sourceIds": [
+        "cdiak-960"
+      ],
+      "scanIds": [
+        "crop_1859_andriy_nesterenko",
+        "crop_1859_andriy_ivanovych_nesterenko"
+      ],
+      "links": [],
+      "living": null,
+      "highlight": false,
+      "id": "makarii",
+      "surname": "Нестеренко",
+      "givenName": "Макарій",
+      "displayName": "Нестеренко Макарій",
+      "searchText": "Нестеренко Макарій Син Нестора Яковича"
+    },
+    {
+      "patronymic": null,
+      "maidenName": null,
+      "marriedSurname": null,
+      "aliases": [],
+      "sex": "m",
+      "birth": null,
+      "death": null,
+      "places": [],
+      "notes": [
+        "6 р. у 1859",
+        "Син Нестора Яковича"
+      ],
+      "role": "Син Нестора Яковича",
+      "generationLabel": "Син Нестора · СР 1859",
+      "status": "archive",
+      "branch": "paternal",
+      "line": "collateral",
+      "fatherId": "nestor",
+      "motherId": "mariana-pylypivna",
+      "parentLink": null,
+      "spouseIds": [],
+      "sourceIds": [
+        "cdiak-960"
+      ],
+      "scanIds": [
+        "crop_1859_andriy_nesterenko",
+        "crop_1859_andriy_ivanovych_nesterenko"
+      ],
+      "links": [],
+      "living": null,
+      "highlight": false,
+      "id": "hryhorii-nestorovych",
+      "surname": "Нестеренко",
+      "givenName": "Григорій",
+      "displayName": "Нестеренко Григорій",
+      "searchText": "Нестеренко Григорій Син Нестора Яковича"
+    },
+    {
+      "patronymic": null,
+      "maidenName": null,
+      "marriedSurname": null,
+      "aliases": [],
+      "sex": "m",
+      "birth": null,
+      "death": null,
+      "places": [],
+      "notes": [
+        "3 р. у 1859",
+        "Син Нестора Яковича"
+      ],
+      "role": "Син Нестора Яковича",
+      "generationLabel": "Син Нестора · СР 1859",
+      "status": "archive",
+      "branch": "paternal",
+      "line": "collateral",
+      "fatherId": "nestor",
+      "motherId": "mariana-pylypivna",
+      "parentLink": null,
+      "spouseIds": [],
+      "sourceIds": [
+        "cdiak-960"
+      ],
+      "scanIds": [
+        "crop_1859_andriy_nesterenko",
+        "crop_1859_andriy_ivanovych_nesterenko"
+      ],
+      "links": [],
+      "living": null,
+      "highlight": false,
+      "id": "stefan",
+      "surname": "Нестеренко",
+      "givenName": "Стефан",
+      "displayName": "Нестеренко Стефан",
+      "searchText": "Нестеренко Стефан Син Нестора Яковича"
+    },
+    {
+      "patronymic": null,
+      "maidenName": null,
+      "marriedSurname": null,
+      "aliases": [],
+      "sex": "m",
+      "birth": {
+        "display": "~1782",
+        "year": 1782,
+        "approx": true,
+        "place": "с. Жидівська Гребля"
+      },
+      "death": null,
+      "places": [
+        "с. Жидівська Гребля"
+      ],
+      "notes": [
+        "60 р., вдівець у 1842 р.",
+        "Найдавніший знайдений предок",
+        "Сини: Андрій (~1811–1814) та Нестор (~1816–1818)"
+      ],
+      "role": "Пра⁵дід",
+      "generationLabel": "VIII · пра⁵дід · СР 1842 (двір №180)",
+      "status": "archive",
+      "branch": "paternal",
+      "line": "direct",
+      "fatherId": null,
+      "motherId": null,
+      "parentLink": null,
+      "spouseIds": [],
+      "sourceIds": [
+        "cdiak-636"
+      ],
+      "scanIds": [
+        "crop_1842_yakiv_andriy_nesterenko"
+      ],
+      "links": [],
+      "living": null,
+      "highlight": false,
+      "id": "yakiv",
+      "surname": "Нестеренко",
+      "givenName": "Яків",
+      "displayName": "Нестеренко Яків",
+      "searchText": "Нестеренко Яків Пра⁵дід"
+    }
+  ],
+  "sources": [
+    {
+      "id": "family-account",
+      "type": "family",
+      "label": "Родинна розповідь",
+      "citation": "Родинні дані — від Наталії Миколаївни Нестеренко (дів. Мельник), родичів і самого Олександра."
+    },
+    {
+      "id": "cdiak-636",
+      "type": "archive",
+      "label": "СР 1842",
+      "citation": "ЦДІАК ф. 127, оп. 1015, спр. 636, сповідний розпис 1842 р., с. Жидівська Гребля, двір №180, арк. 395."
+    },
+    {
+      "id": "cdiak-960",
+      "type": "archive",
+      "label": "СР 1859",
+      "citation": "ЦДІАК ф. 127, оп. 1015, спр. 960, сповідний розпис 1859 р., двори №215–216."
+    },
+    {
+      "id": "cdiak-597",
+      "type": "archive",
+      "label": "МК 1875–76",
+      "citation": "ЦДІАК ф. 127, оп. 1078, спр. 597 (1875–76), с. Жидівська Гребля."
+    },
+    {
+      "id": "cdiak-2833",
+      "type": "archive",
+      "label": "МК 1885",
+      "citation": "ЦДІАК ф. 127, оп. 1078, спр. 2833 (1885), с. Жидівська Гребля."
+    },
+    {
+      "id": "cdiak-3080",
+      "type": "archive",
+      "label": "МК 1910",
+      "citation": "ЦДІАК ф. 127, оп. 1078, спр. 3080, запис №8, 1910 р., с. Жидівська Гребля."
+    },
+    {
+      "id": "dazho-507",
+      "type": "archive",
+      "label": "СР 1913 Полонне",
+      "citation": "ДАЖО ф. 1, оп. 73, спр. 507, м. Полонне, Петропавлівська церква, сповідний розпис 1913 р."
+    },
+    {
+      "id": "pokrovska-590",
+      "type": "archive",
+      "label": "Покровська парафія, покажчик",
+      "citation": "Покажчик Покровської парафії, арк. 590 — Мохначів не знайдено (лише контекст пошуку)."
+    },
+    {
+      "id": "esu-priadko",
+      "type": "encyclopedia",
+      "label": "ЕСУ",
+      "citation": "Енциклопедія Сучасної України: Прядко Микола Олексійович.",
+      "href": "https://esu.com.ua/article-883502"
+    }
+  ],
+  "scans": [
+    {
+      "id": "crop_1842_yakiv_andriy_nesterenko",
+      "file": "scans/crop_1842_yakiv_andriy_nesterenko.jpg",
+      "title": "Сповідний розпис 1842 р.",
+      "citation": "ЦДІАК ф.127 оп.1015 спр.636, арк. 395, двір №180, с. Жидівська Гребля. Яків Нестеренко (~1782), сини Андрій Якович (~1814) і Нестор Якович та їхні родини.",
+      "kind": "archive",
+      "personIds": [
+        "yakiv",
+        "andrii-yakovych",
+        "mariia-maryna",
+        "nestor",
+        "markiian"
+      ]
+    },
+    {
+      "id": "crop_1859_andriy_nesterenko",
+      "file": "scans/crop_1859_andriy_nesterenko.jpg",
+      "title": "Сповідний розпис 1859 р.",
+      "citation": "ЦДІАК ф.127 оп.1015 спр.960, двори №215–216. Родина Андрія Яковича: Маркіян (~1840) і брати та сестри.",
+      "kind": "archive",
+      "personIds": [
+        "andrii-yakovych",
+        "mariia-maryna",
+        "markiian",
+        "nestor"
+      ]
+    },
+    {
+      "id": "crop_1859_andriy_ivanovych_nesterenko",
+      "file": "scans/crop_1859_andriy_ivanovych_nesterenko.jpg",
+      "title": "Сповідний розпис 1859 р. (описка «Ивановъ»)",
+      "citation": "ЦДІАК ф.127 оп.1015 спр.960. Той самий Андрій Якович; ім’я по батькові в писаря — описка «Ивановъ».",
+      "kind": "archive",
+      "personIds": [
+        "andrii-yakovych",
+        "mariia-maryna",
+        "markiian"
+      ]
+    },
+    {
+      "id": "crop_1875_klyment_markiyanovych_nesterenko",
+      "file": "scans/crop_1875_klyment_markiyanovych_nesterenko.jpg",
+      "title": "Народження Климента Маркіяновича",
+      "citation": "ЦДІАК, спр. 597, арк. 167, запис №9. Народження Климента (Клима) Маркіяновича, 24.01.1875 ст. ст.",
+      "kind": "archive",
+      "personIds": [
+        "klyment",
+        "markiian",
+        "mariia-ihnativna"
+      ]
+    },
+    {
+      "id": "crop_1876_syla_markiyanovych_nesterenko",
+      "file": "scans/crop_1876_syla_markiyanovych_nesterenko.jpg",
+      "title": "Народження Сили Маркіяновича",
+      "citation": "ЦДІАК, спр. 597, арк. 224. Народження Сили Маркіяновича, 1876 р.",
+      "kind": "archive",
+      "personIds": [
+        "syla",
+        "markiian",
+        "mariia-ihnativna"
+      ]
+    },
+    {
+      "id": "crop_1885_zina_markiyanivna_nesterenko",
+      "file": "scans/crop_1885_zina_markiyanivna_nesterenko.jpg",
+      "title": "Народження Зіновії Маркіянівни",
+      "citation": "ЦДІАК, спр. 2833, арк. 128. Народження Зіновії Маркіянівни, 1885 р.",
+      "kind": "archive",
+      "personIds": [
+        "zina",
+        "markiian",
+        "mariia-ihnativna"
+      ]
+    },
+    {
+      "id": "e8_parents",
+      "file": "scans/e8_parents.jpg",
+      "title": "Народження Григорія Климовича, 1910 р.",
+      "citation": "ЦДІАК ф.127 оп.1078 спр.3080, запис №8. Батьки: Климент Маркіянович та Агрипина Федорівна.",
+      "kind": "archive",
+      "personIds": [
+        "hryhorii-klymovych",
+        "klyment",
+        "ahrypyna"
+      ]
+    },
+    {
+      "id": "zoom_p376_bot",
+      "file": "scans/zoom_p376_bot.jpg",
+      "title": "СР 1913, Полонне, арк. 376",
+      "citation": "ДАЖО ф.1 оп.73 спр.507, Петропавлівська парафія, арк. 376–377, двір №160. Родина Мельників: Григорій Осипович(?) та Акилина, син Андрій, 18 р. Гіпотеза щодо прадіда Андрія Мельника.",
+      "kind": "hypothesis",
+      "personIds": [
+        "hryhorii-osypovych",
+        "akylyna",
+        "andrii-melnyk"
+      ]
+    },
+    {
+      "id": "zoom_p377_top",
+      "file": "scans/zoom_p377_top.jpg",
+      "title": "СР 1913, Полонне, арк. 377",
+      "citation": "ДАЖО ф.1 оп.73 спр.507, арк. 377. Продовження двору Мельників №160.",
+      "kind": "hypothesis",
+      "personIds": [
+        "hryhorii-osypovych",
+        "akylyna",
+        "andrii-melnyk"
+      ]
+    },
+    {
+      "id": "zoom_p360",
+      "file": "scans/zoom_p360.jpg",
+      "title": "СР 1913, Полонне, арк. 360, двір №73",
+      "citation": "ДАЖО ф.1 оп.73 спр.507, арк. 360, двір №73. Родина Прядків: Тимофій Романович, син Олексій, 24 р. Гіпотеза щодо батька Миколи Олексійовича Прядка.",
+      "kind": "hypothesis",
+      "personIds": [
+        "tymofii-priadko",
+        "oleksii-priadko",
+        "vasyl-priadko",
+        "avksentii-priadko"
+      ]
+    },
+    {
+      "id": "zoom_p354_top",
+      "file": "scans/zoom_p354_top.jpg",
+      "title": "СР 1913, Мохначі, арк. 354 (верх)",
+      "citation": "ДАЖО ф.1 оп.73 спр.507, арк. 354. Двори Мохначів. Контекст пошуку: Ксенію та Горпину тут не знайдено.",
+      "kind": "searched-not-found",
+      "personIds": [
+        "ivan-mokhnach",
+        "kseniia",
+        "horpyna"
+      ]
+    },
+    {
+      "id": "zoom_p354_bot",
+      "file": "scans/zoom_p354_bot.jpg",
+      "title": "СР 1913, Мохначі, арк. 354 (низ)",
+      "citation": "ДАЖО ф.1 оп.73 спр.507, арк. 354. Двори Мохначів. Контекст пошуку: Ксенію та Горпину тут не знайдено.",
+      "kind": "searched-not-found",
+      "personIds": [
+        "ivan-mokhnach",
+        "kseniia",
+        "horpyna"
+      ]
+    },
+    {
+      "id": "zoom_p357_top",
+      "file": "scans/zoom_p357_top.jpg",
+      "title": "СР 1913, Мохначі, арк. 357 (верх)",
+      "citation": "ДАЖО ф.1 оп.73 спр.507, арк. 357. Двори Мохначів. Контекст пошуку: Ксенію та Горпину тут не знайдено.",
+      "kind": "searched-not-found",
+      "personIds": [
+        "ivan-mokhnach",
+        "kseniia",
+        "horpyna"
+      ]
+    },
+    {
+      "id": "zoom_p357_bot",
+      "file": "scans/zoom_p357_bot.jpg",
+      "title": "СР 1913, Мохначі, арк. 357 (низ)",
+      "citation": "ДАЖО ф.1 оп.73 спр.507, арк. 357. Двори Мохначів. Контекст пошуку: Ксенію та Горпину тут не знайдено.",
+      "kind": "searched-not-found",
+      "personIds": [
+        "ivan-mokhnach",
+        "kseniia",
+        "horpyna"
+      ]
+    },
+    {
+      "id": "zoom_p358_top",
+      "file": "scans/zoom_p358_top.jpg",
+      "title": "СР 1913, Мохначі, арк. 358 (верх)",
+      "citation": "ДАЖО ф.1 оп.73 спр.507, арк. 358. Двори Мохначів. Контекст пошуку: Ксенію та Горпину тут не знайдено.",
+      "kind": "searched-not-found",
+      "personIds": [
+        "ivan-mokhnach",
+        "kseniia",
+        "horpyna"
+      ]
+    },
+    {
+      "id": "pokr_p590",
+      "file": "scans/pokr_p590.jpg",
+      "title": "Покажчик Покровської парафії, арк. 590",
+      "citation": "Покажчик Покровської парафії, арк. 590. Мохначів немає. Лише контекст пошуку.",
+      "kind": "searched-not-found",
+      "personIds": [
+        "ivan-mokhnach",
+        "kseniia",
+        "horpyna"
+      ]
+    }
+  ]
+}
