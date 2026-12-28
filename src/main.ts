@@ -116,10 +116,33 @@ function ui() {
   return t(lang);
 }
 
-function statusClass(person: Person): string {
+type Evidence = "archive" | "family" | "hypothesis";
+
+function statusClass(person: Person): Evidence {
   if (person.status === "hypothesis" || person.parentLink === "hypothesis") return "hypothesis";
   if (person.status === "archive") return "archive";
   return "family";
+}
+
+function evidenceRank(level: Evidence): number {
+  if (level === "hypothesis") return 2;
+  if (level === "family") return 1;
+  return 0;
+}
+
+function weakerEvidence(a: Evidence, b: Evidence): Evidence {
+  return evidenceRank(a) >= evidenceRank(b) ? a : b;
+}
+
+function personEvidence(id: string): Evidence {
+  const person = peopleById.get(id);
+  return person ? statusClass(person) : "family";
+}
+
+function evidenceBadge(level: Evidence): string {
+  if (level === "archive") return "✓";
+  if (level === "hypothesis") return "?";
+  return "💬";
 }
 
 const RELATION_EN: Record<string, string> = {
@@ -159,18 +182,18 @@ const RELATION_EN: Record<string, string> = {
   "Син Тимофія Прядка (гіпотеза)": "Son of Tymofii Priadko (hypothesis)",
   "Гіпотетичний батько Андрія Мельника": "Hypothetical father of Andrii Melnyk",
   "Гіпотетична мати Андрія Мельника": "Hypothetical mother of Andrii Melnyk",
-  "Прапрапрадід (6-те покоління по батькові)": "Great-great-great-grandfather (6th generation, paternal line)",
-  "Прапрапрабабуся (6-те покоління по батькові)": "Great-great-great-grandmother (6th generation, paternal line)",
+  "пра3дід (6-те покоління по батькові)": "3× great-grandfather (6th generation, paternal line)",
+  "пра3бабуся (6-те покоління по батькові)": "3× great-grandmother (6th generation, paternal line)",
   "Брат Маркіяна": "Brother of Markiian",
   "Сестра Маркіяна": "Sister of Markiian",
   "Дружина Михайла Андрійовича": "Wife of Mykhailo Andriiovych",
   "Дочка Михайла Андрійовича": "Daughter of Mykhailo Andriiovych",
-  "Прапрапрапрадід (7-ме покоління по батькові)": "4× great-grandfather (7th generation, paternal line)",
-  "Прапрапрапрабабуся (7-ме покоління по батькові)": "4× great-grandmother (7th generation, paternal line)",
+  "пра4дід (7-ме покоління по батькові)": "4× great-grandfather (7th generation, paternal line)",
+  "пра4бабуся (7-ме покоління по батькові)": "4× great-grandmother (7th generation, paternal line)",
   "Брат Андрія Яковича": "Brother of Andrii Yakovych",
   "Дружина Нестора Яковича": "Wife of Nestor Yakovych",
   "Син Нестора Яковича": "Son of Nestor Yakovych",
-  "Прапрапрапрапрадід (8-ме покоління по батькові)": "5× great-grandfather (8th generation, paternal line)",
+  "пра5дід (8-ме покоління по батькові)": "5× great-grandfather (8th generation, paternal line)",
   "Прапрадід (5-те покоління по матері)": "Great-great-grandfather (5th generation, maternal line)",
 };
 
@@ -230,79 +253,82 @@ function cardTop(node: LayoutNode): { x: number; y: number } {
   return { x: node.x + node.w / 2, y: node.y };
 }
 
-function branchClass(dashed: boolean, extra = ""): string {
-  return `branch${dashed ? " hypothesis" : ""}${extra ? ` ${extra}` : ""}`;
+function branchClass(level: Evidence, extra = ""): string {
+  return `branch ${level}${extra ? ` ${extra}` : ""}`;
 }
 
-function curvePath(x1: number, y1: number, x2: number, y2: number, dashed: boolean, extra = ""): string {
+function curvePath(x1: number, y1: number, x2: number, y2: number, level: Evidence, extra = ""): string {
   const midY = (y1 + y2) / 2;
-  return `<path class="${branchClass(dashed, extra)}" pathLength="1" d="M ${x1} ${y1} C ${x1} ${midY}, ${x2} ${midY}, ${x2} ${y2}" />`;
+  return `<path class="${branchClass(level, extra)}" d="M ${x1} ${y1} C ${x1} ${midY}, ${x2} ${midY}, ${x2} ${y2}" />`;
 }
 
-function linePath(x1: number, y1: number, x2: number, y2: number, dashed: boolean, extra = ""): string {
-  return `<path class="${branchClass(dashed, extra)}" pathLength="1" d="M ${x1} ${y1} L ${x2} ${y2}" />`;
+function linePath(x1: number, y1: number, x2: number, y2: number, level: Evidence, extra = ""): string {
+  return `<path class="${branchClass(level, extra)}" d="M ${x1} ${y1} L ${x2} ${y2}" />`;
 }
 
 function familyBranches(): string[] {
-  const families = new Map<string, { parentIds: string[]; childIds: string[]; dashed: boolean }>();
+  const families = new Map<string, { parentIds: string[]; childIds: string[] }>();
   for (const person of data.people) {
     const parentIds = [person.fatherId, person.motherId].filter((id): id is string => Boolean(id));
     if (!parentIds.length) continue;
     const key = [...parentIds].sort().join("+");
-    const family = families.get(key) ?? { parentIds, childIds: [], dashed: false };
+    const family = families.get(key) ?? { parentIds, childIds: [] };
     family.childIds.push(person.id);
-    family.dashed = family.dashed || person.parentLink === "hypothesis";
     families.set(key, family);
   }
 
   const paths: string[] = [];
   for (const family of families.values()) {
     const parents = family.parentIds
-      .map((id) => layout.nodes.get(id))
-      .filter((n): n is LayoutNode => Boolean(n))
-      .sort((a, b) => a.x - b.x);
+      .map((id) => ({ id, node: layout.nodes.get(id) }))
+      .filter((item): item is { id: string; node: LayoutNode } => Boolean(item.node))
+      .sort((a, b) => a.node.x - b.node.x);
     const children = family.childIds
-      .map((id) => layout.nodes.get(id))
-      .filter((n): n is LayoutNode => Boolean(n))
-      .sort((a, b) => a.x - b.x);
+      .map((id) => ({ id, node: layout.nodes.get(id) }))
+      .filter((item): item is { id: string; node: LayoutNode } => Boolean(item.node))
+      .sort((a, b) => a.node.x - b.node.x);
     if (!parents.length || !children.length) continue;
 
-    const childTopY = Math.min(...children.map((c) => c.y));
+    const parentLevel = parents.map((item) => personEvidence(item.id)).reduce(weakerEvidence);
+    const childLevel = children.map((item) => personEvidence(item.id)).reduce(weakerEvidence);
+    const familyLevel = weakerEvidence(parentLevel, childLevel);
+
+    const childTopY = Math.min(...children.map((c) => c.node.y));
     const busY = childTopY - 18;
-    const childXs = children.map((c) => cardTop(c).x);
+    const childXs = children.map((c) => cardTop(c.node).x);
     const busLeft = Math.min(...childXs);
     const busRight = Math.max(...childXs);
 
     if (parents.length === 1) {
-      const start = cardBottom(parents[0]);
+      const start = cardBottom(parents[0].node);
       const joinX = (busLeft + busRight) / 2;
-      paths.push(curvePath(start.x, start.y, joinX, busY, family.dashed));
+      paths.push(curvePath(start.x, start.y, joinX, busY, weakerEvidence(personEvidence(parents[0].id), childLevel)));
     } else {
       const left = parents[0];
       const right = parents[1];
-      const sameRow = Math.abs(left.y - right.y) < 4;
-      const gap = right.x - (left.x + left.w);
+      const sameRow = Math.abs(left.node.y - right.node.y) < 4;
+      const gap = right.node.x - (left.node.x + left.node.w);
       const close = sameRow && gap >= -2 && gap < 48;
       if (close) {
-        const barY = left.y + left.h / 2;
-        paths.push(linePath(left.x + left.w, barY, right.x, barY, false, "spouse"));
-        const stemX = (left.x + left.w + right.x) / 2;
-        paths.push(linePath(stemX, barY, stemX, busY, family.dashed));
+        const barY = left.node.y + left.node.h / 2;
+        paths.push(linePath(left.node.x + left.node.w, barY, right.node.x, barY, weakerEvidence(personEvidence(left.id), personEvidence(right.id)), "spouse"));
+        const stemX = (left.node.x + left.node.w + right.node.x) / 2;
+        paths.push(linePath(stemX, barY, stemX, busY, familyLevel));
       } else {
         const joinX = (busLeft + busRight) / 2;
-        const a = cardBottom(left);
-        const b = cardBottom(right);
-        paths.push(curvePath(a.x, a.y, joinX, busY, family.dashed));
-        paths.push(curvePath(b.x, b.y, joinX, busY, family.dashed));
+        const a = cardBottom(left.node);
+        const b = cardBottom(right.node);
+        paths.push(curvePath(a.x, a.y, joinX, busY, weakerEvidence(personEvidence(left.id), childLevel)));
+        paths.push(curvePath(b.x, b.y, joinX, busY, weakerEvidence(personEvidence(right.id), childLevel)));
       }
     }
 
     if (children.length > 1) {
-      paths.push(linePath(busLeft, busY, busRight, busY, family.dashed));
+      paths.push(linePath(busLeft, busY, busRight, busY, familyLevel));
     }
     for (const child of children) {
-      const top = cardTop(child);
-      paths.push(linePath(top.x, busY, top.x, top.y, family.dashed));
+      const top = cardTop(child.node);
+      paths.push(linePath(top.x, busY, top.x, top.y, weakerEvidence(parentLevel, personEvidence(child.id))));
     }
   }
   return paths;
@@ -312,16 +338,17 @@ function renderTree(): void {
   const branches = familyBranches();
   const cards: string[] = [];
 
-  data.people.forEach((person, index) => {
+  data.people.forEach((person) => {
     const node = layout.nodes.get(person.id)!;
     const dates = datesLine(person);
+    const evidence = statusClass(person);
     cards.push(`
-      <g class="node ${statusClass(person)} ${person.highlight ? "root" : ""} ${person.line === "collateral" || person.line === "sibling" || person.line === "spouse" ? "collateral" : ""}"
-         data-id="${person.id}" transform="translate(${node.x} ${node.y})" style="--delay:${80 + index * 18}ms">
+      <g class="node ${evidence} ${person.highlight ? "root" : ""} ${person.line === "collateral" || person.line === "sibling" || person.line === "spouse" ? "collateral" : ""}"
+         data-id="${person.id}" transform="translate(${node.x} ${node.y})">
         <rect class="card" width="${node.w}" height="${node.h}" rx="12" />
         <clipPath id="clip-${person.id}"><rect width="${node.w}" height="${node.h}" rx="12"/></clipPath>
         <g clip-path="url(#clip-${person.id})">
-        <text class="role" x="10" y="16">${escapeXml(relationLabel(person))}</text>
+        <text class="role" x="10" y="16">${evidenceBadge(evidence)} ${escapeXml(relationLabel(person))}</text>
         <text class="name" x="10" y="36">${escapeXml(person.surname ? `${person.surname}` : person.givenName)}</text>
         <text class="given" x="10" y="52">${escapeXml(person.surname ? `${person.givenName}${person.patronymic ? " " + person.patronymic : ""}` : (person.patronymic ?? person.aliases[0] ?? ""))}</text>
         <text class="dates" x="10" y="66">${escapeXml(dates || person.places[0] || "")}</text>
@@ -396,15 +423,23 @@ function settleTree(): void {
   svg.classList.add("settled");
 }
 
+function prefersSimpleIntro(): boolean {
+  return (
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+    window.matchMedia("(pointer: coarse)").matches ||
+    window.innerWidth < 820 ||
+    (navigator.hardwareConcurrency > 0 && navigator.hardwareConcurrency <= 4)
+  );
+}
+
 function startIntro(): void {
-  if (introFinished) {
+  if (introFinished || prefersSimpleIntro()) {
     settleTree();
     return;
   }
   svg.classList.remove("settled");
-  requestAnimationFrame(() => svg.classList.add("grown"));
-  const lastDelay = 80 + Math.max(0, data.people.length - 1) * 18;
-  introTimer = window.setTimeout(settleTree, lastDelay + 1200 + 80);
+  svg.classList.add("grown");
+  introTimer = window.setTimeout(settleTree, 480);
 }
 
 function escapeXml(value: string): string {
@@ -697,9 +732,9 @@ function initialView(): void {
 function renderLegend(): void {
   const strings = ui();
   document.querySelector("#legend")!.innerHTML = `
-    <span class="lg archive">${strings.confirmed}</span>
-    <span class="lg family">${strings.family}</span>
-    <span class="lg hypothesis">${strings.hypothesis}</span>
+    <span class="lg archive"><b>✓</b> ${strings.confirmed}</span>
+    <span class="lg family"><b>💬</b> ${strings.family}</span>
+    <span class="lg hypothesis"><b>?</b> ${strings.hypothesis}</span>
     <span class="lg collateral">${strings.collateral}</span>
     <span class="updated">${data.meta.datesNote} · ${data.meta.updated}</span>
   `;
@@ -780,10 +815,11 @@ function renderList(): void {
       .map((person) => {
         const dates = datesLine(person);
         const place = person.birth?.place || person.places[0] || "";
+        const evidence = statusClass(person);
         return `
-          <article class="person-card ${statusClass(person)}">
+          <article class="person-card ${evidence}">
             <button type="button" class="person-open" data-goto="${person.id}">
-              <span class="person-rel">${escapeXml(relationLabel(person))}</span>
+              <span class="person-rel"><span class="evidence-badge">${evidenceBadge(evidence)}</span> ${escapeXml(relationLabel(person))}</span>
               <strong>${escapeXml(person.displayName)}</strong>
               ${dates ? `<span>${escapeXml(dates)}</span>` : ""}
               ${place ? `<span>${escapeXml(place)}</span>` : ""}
@@ -1015,6 +1051,7 @@ function bindUi(): void {
     }
   });
   window.addEventListener("resize", () => {
+    settleTree();
     if (!selectedId) initialView();
   });
 }
