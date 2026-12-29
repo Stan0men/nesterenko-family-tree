@@ -7,7 +7,7 @@
     "pdf": "rodovid_nesterenko_full.pdf",
     "pdfLabel": "Завантажити PDF",
     "datesNote": "Дати до 1918 р.: ст. ст. / н. ст.",
-    "footerArchive": "Батьківська лінія — ЦДІАК ф. 127, оп. 1015, спр. 636 (СР 1842, двір №180) та спр. 960 (СР 1859, двори №215–216); ф. 127, оп. 1078, спр. 597 (1875–76), спр. 2833 (1885), спр. 3080 (1910), с. Жидівська Гребля.",
+    "footerArchive": "Батьківська лінія — ЦДІАК ф. 127, оп. 1015, спр. 636 (СР 1842, двір №180) та спр. 960 (СР 1859, двори №215–216); ф. 127, оп. 1078, спр. 597 (1875–76), спр. 2833 (1885), спр. 3080 (1910), с. Жидівська Гребля. Сатиренки — ДАКО, ф. Р-5634, оп. 1, спр. 2915, запис № 32 від 26.03.1940, с. Чапаєвка.",
     "footerMaternal": "Гіпотези 1913 р. — ДАЖО ф. 1, оп. 73, спр. 507 (м. Полонне, Петропавлівська ц.: Мохначі арк. 354, 356–357; Прядко арк. 360; Мельник арк. 376–377). Родинні дані — від Наталії Миколаївни Нестеренко (дів. Мельник).",
     "chronicle": [
       "1782 р. (VIII коліно): Яків Нестеренко — найдавніший знайдений предок, вдівець 60 р. (СР 1842, ЦДІАК ф. 127, оп. 1015, спр. 636, двір №180).",
@@ -730,27 +730,34 @@
       "aliases": [],
       "sex": "m",
       "birth": {
-        "display": "1940",
-        "year": 1940
+        "display": "20.03.1940",
+        "year": 1940,
+        "place": "с. Чапаєвка (нині Калинове)"
       },
       "death": null,
-      "places": [],
+      "places": [
+        "с. Чапаєвка (нині Калинове)"
+      ],
       "notes": [
-        "Брат Лідії Терентіївни"
+        "Брат Лідії Терентіївни",
+        "Народився 20.03.1940 у с. Чапаєвка (нині Калинове). В акті батьки: Сатиренко Терешко Сафронович і Сатиренко Санька Кононівна, обом по 23 роки, члени колгоспу в Чапаєвці."
       ],
       "role": "Брат бабусі Лідії",
       "generationLabel": "III · брат бабусі",
-      "status": "family",
+      "status": "archive",
       "branch": "paternal",
       "line": "collateral",
       "fatherId": "terentii",
-      "motherId": null,
+      "motherId": "oleksandra-datsenko",
       "parentLink": null,
       "spouseIds": [],
       "sourceIds": [
-        "family-account"
+        "dako-1940-satyrenko"
       ],
-      "scanIds": [],
+      "scanIds": [
+        "zags_1940_mykola_satyrenko_front",
+        "zags_1940_mykola_satyrenko_back"
+      ],
       "links": [],
       "living": null,
       "highlight": false,
@@ -759,7 +766,8 @@
       "givenName": "Микола",
       "displayName": "Сатиренко Микола Терентійович",
       "notesEn": [
-        "Brother of Lidiia Terentiivna"
+        "Brother of Lidiia Terentiivna",
+        "Born 20.03.1940 in the village of Chapaievka (now Kalynove). The record names the parents as Satyrenko Tereshko Safronovych and Satyrenko Sanka Kononivna, both aged 23, kolhosp members in Chapaievka."
       ],
       "searchText": "Сатиренко Микола Терентійович Брат бабусі Лідії"
     },
@@ -1787,21 +1795,30 @@
       "patronymic": "Сафронович",
       "maidenName": null,
       "marriedSurname": null,
-      "aliases": [],
+      "aliases": [
+        "Терешко",
+        "Сатир"
+      ],
       "sex": "m",
       "birth": {
-        "display": "1914",
+        "display": "~1914 (за родиною) / ~1916–17 (за актом 1940)",
         "year": 1914,
+        "approx": true,
         "place": "Рокитнянщина / Таращанщина"
       },
       "death": null,
       "places": [
-        "Рокитнянщина / Таращанщина"
+        "Рокитнянщина / Таращанщина",
+        "с. Чапаєвка (нині Калинове)"
       ],
-      "notes": [],
+      "notes": [
+        "У записі 1940 р. — Терешко та Санька. В акті батько записаний як Сатиренко Терешко Сафронович, 23 роки, українець, член колгоспу; на звороті є його підпис.",
+        "Рік народження: родина називає 1914, а в акті 1940 р. йому 23 роки, тобто народження близько 1916–1917.",
+        "Гіпотеза: рідкісне прізвище пов’язане з с. Синява (Рокитнянщина), де в переписі 1897 р. родини записані і як «Сатир», і як «Сатиренко». Сафрона там ще немає, тож зв’язок не доведений."
+      ],
       "role": "Прадід (4-те покоління по батькові)",
       "generationLabel": "Прадід (4-те покоління по батькові)",
-      "status": "family",
+      "status": "archive",
       "branch": "paternal",
       "line": "direct",
       "fatherId": null,
@@ -1811,9 +1828,14 @@
         "oleksandra-datsenko"
       ],
       "sourceIds": [
-        "family-account"
+        "family-account",
+        "dako-1940-satyrenko",
+        "dako-1897-syniava"
       ],
-      "scanIds": [],
+      "scanIds": [
+        "zags_1940_mykola_satyrenko_front",
+        "zags_1940_mykola_satyrenko_back"
+      ],
       "links": [],
       "living": null,
       "highlight": false,
@@ -1821,29 +1843,39 @@
       "surname": "Сатиренко",
       "givenName": "Терентій",
       "displayName": "Сатиренко Терентій Сафронович",
-      "searchText": "Сатиренко Терентій Сафронович Прадід (4-те покоління по батькові)"
+      "notesEn": [
+        "In the 1940 record — Tereshko and Sanka. The father is written as Satyrenko Tereshko Safronovych, age 23, Ukrainian, a kolhosp member; his signature is on the back.",
+        "Birth year: the family gives 1914, but in the 1940 record he is 23, so he was born about 1916–1917.",
+        "Hypothesis: the rare surname is rooted in the village of Syniava (Rokytne area), where the 1897 census wrote families both as Satyr and as Satyrenko. No Safron is there yet, so the link is unproven."
+      ],
+      "searchText": "Сатиренко Терентій Сафронович Терешко Сатир Прадід (4-те покоління по батькові)"
     },
     {
       "patronymic": "Кононівна",
       "maidenName": null,
       "marriedSurname": "Сатиренко",
-      "aliases": [],
+      "aliases": [
+        "Санька"
+      ],
       "sex": "f",
       "birth": {
-        "display": "~1912",
+        "display": "~1912 (за родиною) / ~1916–17 (за актом 1940)",
         "year": 1912,
         "approx": true
       },
       "death": null,
       "places": [
-        "Жидівська Гребля"
+        "Жидівська Гребля",
+        "с. Чапаєвка (нині Калинове)"
       ],
       "notes": [
-        "Даценки — місцеві в Жид. Греблі"
+        "Даценки — місцеві в Жид. Греблі",
+        "У записі 1940 р. — Терешко та Санька. В акті мати записана як Сатиренко Санька Кононівна, 23 роки, українка, член колгоспу в Чапаєвці.",
+        "Рік народження: родина називає близько 1912, а в акті 1940 р. їй 23 роки, тобто народження близько 1916–1917."
       ],
       "role": "Прабабуся (4-те покоління по батькові)",
       "generationLabel": "Прабабуся (4-те покоління по батькові)",
-      "status": "family",
+      "status": "archive",
       "branch": "paternal",
       "line": "direct",
       "fatherId": null,
@@ -1853,9 +1885,13 @@
         "terentii"
       ],
       "sourceIds": [
-        "family-account"
+        "family-account",
+        "dako-1940-satyrenko"
       ],
-      "scanIds": [],
+      "scanIds": [
+        "zags_1940_mykola_satyrenko_front",
+        "zags_1940_mykola_satyrenko_back"
+      ],
       "links": [],
       "living": null,
       "highlight": false,
@@ -1864,9 +1900,11 @@
       "givenName": "Олександра",
       "displayName": "Даценко Олександра Кононівна",
       "notesEn": [
-        "The Datsenko family were local to Zhydivska Hreblia"
+        "The Datsenko family were local to Zhydivska Hreblia",
+        "In the 1940 record — Tereshko and Sanka. The mother is written as Satyrenko Sanka Kononivna, age 23, Ukrainian, a kolhosp member in Chapaievka.",
+        "Birth year: the family gives about 1912, but in the 1940 record she is 23, so she was born about 1916–1917."
       ],
-      "searchText": "Даценко Олександра Кононівна Сатиренко Прабабуся (4-те покоління по батькові)"
+      "searchText": "Даценко Олександра Кононівна Сатиренко Санька Прабабуся (4-те покоління по батькові)"
     },
     {
       "patronymic": null,
@@ -3564,6 +3602,18 @@
       "citation": "Покажчик Покровської парафії, арк. 590 — Мохначів не знайдено (лише контекст пошуку)."
     },
     {
+      "id": "dako-1940-satyrenko",
+      "type": "archive",
+      "label": "ЗАГС 1940, Чапаєвка",
+      "citation": "ДАКО, ф. Р-5634, оп. 1, спр. 2915 (акти про народження, с. Чапаєвка Таращанського р-ну, 1940), арк. 263–263 зв., запис № 32 від 26.03.1940."
+    },
+    {
+      "id": "dako-1897-syniava",
+      "type": "archive",
+      "label": "Перепис 1897, Синява",
+      "citation": "ДАКО ф. 384, оп. 5, спр. 341–344, перепис 1897 р., с. Синява. Гіпотеза щодо походження прізвища Сатиренко; зв’язок не доведений."
+    },
+    {
       "id": "esu-priadko",
       "type": "encyclopedia",
       "label": "ЕСУ",
@@ -3766,6 +3816,30 @@
         "ivan-mokhnach",
         "kseniia",
         "horpyna"
+      ]
+    },
+    {
+      "id": "zags_1940_mykola_satyrenko_front",
+      "file": "scans/zags_1940_mykola_satyrenko_front.jpg",
+      "title": "Народження Миколи Терентійовича Сатиренка, 1940 р.",
+      "citation": "ДАКО, ф. Р-5634, оп. 1, спр. 2915, арк. 263, запис № 32 від 26.03.1940. Микола Сатиренко, нар. 20.03.1940, с. Чапаєвка. Батько Сатиренко Терешко Сафронович, 23 р.; мати Сатиренко Санька Кононівна, 23 р.",
+      "kind": "archive",
+      "personIds": [
+        "mykola-terentiiovych",
+        "terentii",
+        "oleksandra-datsenko"
+      ]
+    },
+    {
+      "id": "zags_1940_mykola_satyrenko_back",
+      "file": "scans/zags_1940_mykola_satyrenko_back.jpg",
+      "title": "Зворот запису про народження Миколи Сатиренка, 1940 р.",
+      "citation": "ДАКО, ф. Р-5634, оп. 1, спр. 2915, арк. 263 зв. Підпис батька: Сатиренко Терешко Сафронович, с. Чапаєвка.",
+      "kind": "archive",
+      "personIds": [
+        "mykola-terentiiovych",
+        "terentii",
+        "oleksandra-datsenko"
       ]
     }
   ]
