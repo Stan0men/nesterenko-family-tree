@@ -83,6 +83,7 @@ const ROWS: { left: string[]; right: string[]; center?: string[] }[] = [
     right: [
       "nataliia",
       "alla",
+      "ihor-babok",
       "dmytro-nevidomskyi",
       "oleksandr-nevidomskyi",
       "ihor-kovalchuk",

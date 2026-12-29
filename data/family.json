@@ -16,7 +16,7 @@
       "Коханівка (Маковійчуки): бабуся Ліна Павлівна нар. 25.09.1937 у с. Коханівка Липовецького р-ну Вінницької обл. (батьки Павло та Олександра).",
       "Гіпотези 1913 р. (пунктир): Андрій Григорович Мельник (18 р., ~1895) і Олексій Тимофійович Прядко (24 р., ~1889) у 1913 р. ще неодружені — узгоджується з роками дітей."
     ],
-    "peopleCount": 78
+    "peopleCount": 79
   },
   "people": [
     {
@@ -306,6 +306,38 @@
       "givenName": "Алла",
       "displayName": "Бабок Алла Миколаївна",
       "searchText": "Бабок Алла Миколаївна Мельник Тітка по матері"
+    },
+    {
+      "patronymic": null,
+      "maidenName": null,
+      "marriedSurname": null,
+      "aliases": [],
+      "sex": "m",
+      "birth": null,
+      "death": null,
+      "places": [],
+      "notes": [],
+      "role": "Батько Катерини та Надії",
+      "generationLabel": "II · батько Катерини та Надії",
+      "status": "family",
+      "branch": "maternal",
+      "line": "collateral",
+      "fatherId": null,
+      "motherId": null,
+      "parentLink": null,
+      "spouseIds": [],
+      "sourceIds": [
+        "oleksandr-2026-12-29"
+      ],
+      "scanIds": [],
+      "links": [],
+      "living": null,
+      "highlight": false,
+      "id": "ihor-babok",
+      "surname": "Бабок",
+      "givenName": "Ігор",
+      "displayName": "Бабок Ігор",
+      "searchText": "Бабок Ігор Батько Катерини та Надії"
     },
     {
       "patronymic": "Григорович",
@@ -1341,7 +1373,7 @@
       "searchText": "Мельник Михайло Вікторович Троюрідний брат по матері"
     },
     {
-      "patronymic": null,
+      "patronymic": "Ігорівна",
       "maidenName": null,
       "marriedSurname": null,
       "aliases": [],
@@ -1355,7 +1387,7 @@
       "status": "family",
       "branch": "maternal",
       "line": "collateral",
-      "fatherId": null,
+      "fatherId": "ihor-babok",
       "motherId": "alla",
       "parentLink": null,
       "spouseIds": [],
@@ -1369,11 +1401,11 @@
       "id": "kateryna-babok",
       "surname": "Бабок",
       "givenName": "Катерина",
-      "displayName": "Катерина Бабок",
-      "searchText": "Катерина Бабок Двоюрідна сестра по матері"
+      "displayName": "Бабок Катерина Ігорівна",
+      "searchText": "Бабок Катерина Ігорівна Двоюрідна сестра по матері"
     },
     {
-      "patronymic": null,
+      "patronymic": "Ігорівна",
       "maidenName": null,
       "marriedSurname": null,
       "aliases": [],
@@ -1387,7 +1419,7 @@
       "status": "family",
       "branch": "maternal",
       "line": "collateral",
-      "fatherId": null,
+      "fatherId": "ihor-babok",
       "motherId": "alla",
       "parentLink": null,
       "spouseIds": [],
@@ -1401,8 +1433,8 @@
       "id": "nadiia-babok",
       "surname": "Бабок",
       "givenName": "Надія",
-      "displayName": "Надія Бабок",
-      "searchText": "Надія Бабок Двоюрідна сестра по матері"
+      "displayName": "Бабок Надія Ігорівна",
+      "searchText": "Бабок Надія Ігорівна Двоюрідна сестра по матері"
     },
     {
       "patronymic": "Тарасович",

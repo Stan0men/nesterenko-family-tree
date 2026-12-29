@@ -170,6 +170,7 @@ const RELATION_EN: Record<string, string> = {
   "Двоюрідний брат по батькові": "Cousin on the father's side",
   "Двоюрідна сестра по батькові": "Cousin on the father's side",
   "Двоюрідна сестра по матері": "Cousin on the mother's side",
+  "Батько Катерини та Надії": "Father of Kateryna and Nadiia",
   "Троюрідний брат по матері": "Second cousin on the mother's side",
   "Троюрідна сестра по матері": "Second cousin on the mother's side",
   "Прадід (4-те покоління по батькові)": "Great-grandfather (4th generation, paternal line)",
@@ -317,7 +318,7 @@ function familyBranches(): string[] {
       const close = sameRow && gap >= -2 && gap < 48;
       if (close) {
         const barY = left.node.y + left.node.h / 2;
-        paths.push(linePath(left.node.x + left.node.w, barY, right.node.x, barY, weakerEvidence(personEvidence(left.id), personEvidence(right.id)), "spouse"));
+        paths.push(linePath(left.node.x + left.node.w, barY, right.node.x, barY, weakerEvidence(personEvidence(left.id), personEvidence(right.id)), "couple"));
         const stemX = (left.node.x + left.node.w + right.node.x) / 2;
         paths.push(linePath(stemX, barY, stemX, busY, familyLevel));
       } else {
@@ -797,7 +798,7 @@ const LIST_GROUPS: { title: string; ids: string[] }[] = [
       "kostiantyn-kovalchuk", "hrysha", "volodymyr-melnyk", "ruslan-melnyk",
       "andrii-andriiovych", "viktor-melnyk", "kateryna-viktorivna", "mykhailo-viktorovych",
       "valentyna-andriivna", "mykola-melnyk",
-      "nataliia", "alla", "kateryna-babok", "nadiia-babok",
+      "nataliia", "alla", "ihor-babok", "kateryna-babok", "nadiia-babok",
     ],
   },
   {

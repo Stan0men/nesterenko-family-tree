@@ -220,7 +220,7 @@ body {
 .branch.archive { stroke: #1a4332; stroke-width: 4; }
 .branch.family { stroke: #1d6f8a; stroke-width: 3; }
 .branch.hypothesis { stroke: #c47a12; stroke-width: 2.8; stroke-dasharray: 10 7; }
-.branch.spouse { stroke-width: 2.4; }
+.branch.couple { stroke-width: 2.4; }
 
 .node { cursor: pointer; opacity: 1; transform-box: fill-box; }
 .node .card {

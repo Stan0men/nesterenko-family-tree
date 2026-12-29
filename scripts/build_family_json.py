@@ -186,6 +186,18 @@ people = [
         motherId="lina",
         sourceIds=["family-account"],
     ),
+    person(
+        id="ihor-babok",
+        surname="Бабок",
+        givenName="Ігор",
+        sex="m",
+        role="Батько Катерини та Надії",
+        generationLabel="II · батько Катерини та Надії",
+        status="family",
+        branch="maternal",
+        line="collateral",
+        sourceIds=["oleksandr-2026-12-29"],
+    ),
     # --- grandparents ---
     person(
         id="vasyl",
@@ -659,12 +671,14 @@ people = [
         id="kateryna-babok",
         surname="Бабок",
         givenName="Катерина",
+        patronymic="Ігорівна",
         sex="f",
         role="Двоюрідна сестра по матері",
         generationLabel="I · двоюрідна сестра по матері",
         status="family",
         branch="maternal",
         line="collateral",
+        fatherId="ihor-babok",
         motherId="alla",
         sourceIds=["oleksandr-2026-12-29"],
     ),
@@ -672,12 +686,14 @@ people = [
         id="nadiia-babok",
         surname="Бабок",
         givenName="Надія",
+        patronymic="Ігорівна",
         sex="f",
         role="Двоюрідна сестра по матері",
         generationLabel="I · двоюрідна сестра по матері",
         status="family",
         branch="maternal",
         line="collateral",
+        fatherId="ihor-babok",
         motherId="alla",
         sourceIds=["oleksandr-2026-12-29"],
     ),
@@ -1514,9 +1530,9 @@ for p in people:
     if p["id"] == "olena-kovalenko":
         p["displayName"] = "Коваленко Олена (Лена) Тарасівна"
     if p["id"] == "kateryna-babok":
-        p["displayName"] = "Катерина Бабок"
+        p["displayName"] = "Бабок Катерина Ігорівна"
     if p["id"] == "nadiia-babok":
-        p["displayName"] = "Надія Бабок"
+        p["displayName"] = "Бабок Надія Ігорівна"
     aliases = list(p.get("aliases") or [])
     p["searchText"] = " ".join(
         x
