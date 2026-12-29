@@ -16,7 +16,7 @@
       "Коханівка (Маковійчуки): бабуся Ліна Павлівна нар. 25.09.1937 у с. Коханівка Липовецького р-ну Вінницької обл. (батьки Павло та Олександра).",
       "Гіпотези 1913 р. (пунктир): Андрій Григорович Мельник (18 р., ~1895) і Олексій Тимофійович Прядко (24 р., ~1889) у 1913 р. ще неодружені — узгоджується з роками дітей."
     ],
-    "peopleCount": 81
+    "peopleCount": 82
   },
   "people": [
     {
@@ -42,7 +42,9 @@
       "fatherId": "mykola-vasylovych",
       "motherId": "nataliia",
       "parentLink": null,
-      "spouseIds": [],
+      "spouseIds": [
+        "svitlana"
+      ],
       "sourceIds": [
         "family-account"
       ],
@@ -57,12 +59,52 @@
       "searchText": "Нестеренко Олександр Миколайович Головна особа"
     },
     {
+      "patronymic": "Михайлівна",
+      "maidenName": "Оніщенко",
+      "marriedSurname": "Нестеренко",
+      "aliases": [],
+      "sex": "f",
+      "birth": {
+        "display": "13.08.1989",
+        "year": 1989
+      },
+      "death": null,
+      "places": [],
+      "notes": [],
+      "role": "Дружина",
+      "generationLabel": "I · дружина",
+      "status": "family",
+      "branch": "self",
+      "line": "spouse",
+      "fatherId": null,
+      "motherId": null,
+      "parentLink": null,
+      "spouseIds": [
+        "oleksandr"
+      ],
+      "sourceIds": [
+        "oleksandr-2026-12-29"
+      ],
+      "scanIds": [],
+      "links": [],
+      "living": null,
+      "highlight": false,
+      "id": "svitlana",
+      "surname": "Нестеренко",
+      "givenName": "Світлана",
+      "displayName": "Нестеренко Світлана Михайлівна (дів. Оніщенко)",
+      "searchText": "Нестеренко Світлана Михайлівна (дів. Оніщенко) Оніщенко Нестеренко Дружина"
+    },
+    {
       "patronymic": "Миколаївна",
       "maidenName": null,
       "marriedSurname": null,
       "aliases": [],
       "sex": "f",
-      "birth": null,
+      "birth": {
+        "display": "12.05.1986",
+        "year": 1986
+      },
       "death": null,
       "places": [],
       "notes": [
@@ -92,7 +134,7 @@
       "searchText": "Нестеренко Оксана Миколаївна Рідна сестра"
     },
     {
-      "patronymic": null,
+      "patronymic": "Сергійович",
       "maidenName": null,
       "marriedSurname": null,
       "aliases": [],
@@ -120,8 +162,8 @@
       "id": "maksym-maslii",
       "surname": "Маслій",
       "givenName": "Максим",
-      "displayName": "Маслій Максим",
-      "searchText": "Маслій Максим Батько Святослава"
+      "displayName": "Маслій Максим Сергійович",
+      "searchText": "Маслій Максим Сергійович Батько Святослава"
     },
     {
       "patronymic": "Максимович",
