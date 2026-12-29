@@ -366,7 +366,7 @@ function renderTree(): void {
         <g clip-path="url(#clip-${person.id})">
         <text class="role" x="10" y="16">${evidenceBadge(evidence)} ${escapeXml(relationLabel(person))}</text>
         <text class="name" x="10" y="36">${escapeXml(person.surname ? `${person.surname}` : person.givenName)}</text>
-        <text class="given" x="10" y="52">${escapeXml(person.surname ? `${person.givenName}${person.aliases[0] ? " (" + person.aliases[0] + ")" : ""}${person.patronymic ? " " + person.patronymic : ""}` : (person.aliases[0] ?? person.patronymic ?? ""))}</text>
+        <text class="given" x="10" y="52">${escapeXml(person.surname ? `${person.givenName}${person.patronymic ? " " + person.patronymic : ""}` : (person.patronymic ?? ""))}</text>
         <text class="dates" x="10" y="66">${escapeXml(dates || person.places[0] || (person.maidenName && person.surname && person.maidenName !== person.surname ? `дів. ${person.maidenName}` : ""))}</text>
         </g>
       </g>
