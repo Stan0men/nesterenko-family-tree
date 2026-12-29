@@ -212,10 +212,17 @@ function relationLabel(person: Person): string {
   return raw;
 }
 
+function deathDate(person: Person): string | null {
+  const display = person.death?.display?.trim();
+  if (!display || !/\d/.test(display)) return null;
+  return display;
+}
+
 function datesLine(person: Person): string {
   const bits: string[] = [];
   if (person.birth?.display) bits.push(person.birth.display);
-  if (person.death?.display) bits.push(person.death.display);
+  const died = deathDate(person);
+  if (died) bits.push(died);
   return bits.join(" — ");
 }
 
@@ -481,7 +488,7 @@ function showTooltip(id: string, x: number, y: number): void {
     <strong>${escapeXml(person.displayName)}</strong>
     <span>${escapeXml(relationLabel(person))}</span>
     ${person.birth ? `<span>${strings.born}: ${escapeXml(person.birth.display)}${person.birth.place ? " · " + escapeXml(person.birth.place) : ""}</span>` : ""}
-    ${person.death ? `<span>${strings.died}: ${escapeXml(person.death.display)}${person.death.place ? " · " + escapeXml(person.death.place) : ""}</span>` : ""}
+    ${deathDate(person) ? `<span>${strings.died}: ${escapeXml(deathDate(person)!)}${person.death?.place ? " · " + escapeXml(person.death.place) : ""}</span>` : ""}
     <span>${escapeXml(sourceLabel(person) || strings.familyAccount)}</span>
   `;
   const pad = 14;
@@ -541,7 +548,7 @@ function openPerson(id: string): void {
       ${person.maidenName ? `<p><b>${strings.maiden}:</b> ${escapeXml(person.maidenName)}</p>` : ""}
       ${person.marriedSurname ? `<p><b>${strings.married}:</b> ${escapeXml(person.marriedSurname)}</p>` : ""}
       ${person.birth ? `<p><b>${strings.born}:</b> ${escapeXml(person.birth.display)}${person.birth.place ? ", " + escapeXml(person.birth.place) : ""}</p>` : ""}
-      ${person.death ? `<p><b>${strings.died}:</b> ${escapeXml(person.death.display)}${person.death.place ? ", " + escapeXml(person.death.place) : ""}</p>` : ""}
+      ${deathDate(person) ? `<p><b>${strings.died}:</b> ${escapeXml(deathDate(person)!)}${person.death?.place ? ", " + escapeXml(person.death.place) : ""}</p>` : ""}
       ${person.places.length ? `<p><b>${strings.places}:</b> ${escapeXml(person.places.join(" · "))}</p>` : ""}
       ${person.parentLink === "hypothesis" ? `<p class="hyp-note">${strings.hypothesisLink}</p>` : ""}
       <div class="walk">

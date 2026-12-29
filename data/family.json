@@ -236,13 +236,9 @@
       "aliases": [],
       "sex": "m",
       "birth": null,
-      "death": {
-        "display": "помер"
-      },
+      "death": null,
       "places": [],
-      "notes": [
-        "Помер"
-      ],
+      "notes": [],
       "role": "Дядько по батькові",
       "generationLabel": "II · дядько по батькові",
       "status": "family",
@@ -1542,9 +1538,7 @@
       "patronymic": "Тарасівна",
       "maidenName": null,
       "marriedSurname": null,
-      "aliases": [
-        "Лена"
-      ],
+      "aliases": [],
       "sex": "f",
       "birth": null,
       "death": null,
@@ -1569,8 +1563,8 @@
       "id": "olena-kovalenko",
       "surname": "Коваленко",
       "givenName": "Олена",
-      "displayName": "Коваленко Олена (Лена) Тарасівна",
-      "searchText": "Коваленко Олена (Лена) Тарасівна Лена Двоюрідна сестра по батькові"
+      "displayName": "Коваленко Олена Тарасівна",
+      "searchText": "Коваленко Олена Тарасівна Двоюрідна сестра по батькові"
     },
     {
       "patronymic": "Климович",

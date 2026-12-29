@@ -152,8 +152,6 @@ people = [
         givenName="Анатолій",
         patronymic="Васильович",
         sex="m",
-        death={"display": "помер"},
-        notes=["Помер"],
         role="Дядько по батькові",
         generationLabel="II · дядько по батькові",
         status="family",
@@ -750,7 +748,6 @@ people = [
         surname="Коваленко",
         givenName="Олена",
         patronymic="Тарасівна",
-        aliases=["Лена"],
         sex="f",
         role="Двоюрідна сестра по батькові",
         generationLabel="I · двоюрідна сестра по батькові",
@@ -1555,7 +1552,7 @@ for p in people:
     if p["id"] == "oleksandr-kovalenko":
         p["displayName"] = "Коваленко Олександр Тарасович"
     if p["id"] == "olena-kovalenko":
-        p["displayName"] = "Коваленко Олена (Лена) Тарасівна"
+        p["displayName"] = "Коваленко Олена Тарасівна"
     if p["id"] == "kateryna-babok":
         p["displayName"] = "Бабок Катерина Ігорівна"
     if p["id"] == "nadiia-babok":
