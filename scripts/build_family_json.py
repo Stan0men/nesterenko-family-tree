@@ -153,7 +153,21 @@ people = [
         line="collateral",
         fatherId="vasyl",
         motherId="lidiia",
+        spouseIds=["taras-kovalenko"],
         sourceIds=["family-account", "oleksandr-2026-12-29"],
+    ),
+    person(
+        id="taras-kovalenko",
+        surname="Коваленко",
+        givenName="Тарас",
+        sex="m",
+        role="Чоловік Валентини Василівни",
+        generationLabel="II · чоловік тітки по батькові",
+        status="family",
+        branch="paternal",
+        line="spouse",
+        spouseIds=["valentyna-vasylivna"],
+        sourceIds=["oleksandr-2026-12-29"],
     ),
     person(
         id="alla",
@@ -671,12 +685,20 @@ people = [
         id="oleksandr-kovalenko",
         surname="Коваленко",
         givenName="Олександр",
+        patronymic="Тарасович",
         sex="m",
+        birth={
+            "display": "01.05.1989",
+            "year": 1989,
+            "place": "с. Веселий Кут, Таращанський р-н, Київська обл.",
+        },
+        places=["с. Веселий Кут, Таращанський р-н, Київська обл."],
         role="Двоюрідний брат по батькові",
         generationLabel="I · двоюрідний брат по батькові",
         status="family",
         branch="paternal",
         line="collateral",
+        fatherId="taras-kovalenko",
         motherId="valentyna-vasylivna",
         sourceIds=["oleksandr-2026-12-29"],
     ),
@@ -684,6 +706,7 @@ people = [
         id="olena-kovalenko",
         surname="Коваленко",
         givenName="Олена",
+        patronymic="Тарасівна",
         aliases=["Лена"],
         sex="f",
         role="Двоюрідна сестра по батькові",
@@ -691,6 +714,7 @@ people = [
         status="family",
         branch="paternal",
         line="collateral",
+        fatherId="taras-kovalenko",
         motherId="valentyna-vasylivna",
         sourceIds=["oleksandr-2026-12-29"],
     ),
@@ -1486,9 +1510,9 @@ for p in people:
     if p["id"] == "valentyna-vasylivna":
         p["displayName"] = "Коваленко Валентина Василівна (дів. Нестеренко)"
     if p["id"] == "oleksandr-kovalenko":
-        p["displayName"] = "Олександр Коваленко"
+        p["displayName"] = "Коваленко Олександр Тарасович"
     if p["id"] == "olena-kovalenko":
-        p["displayName"] = "Олена (Лена) Коваленко"
+        p["displayName"] = "Коваленко Олена (Лена) Тарасівна"
     if p["id"] == "kateryna-babok":
         p["displayName"] = "Катерина Бабок"
     if p["id"] == "nadiia-babok":

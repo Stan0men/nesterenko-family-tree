@@ -79,7 +79,7 @@ const ROWS: { left: string[]; right: string[]; center?: string[] }[] = [
     ],
   },
   {
-    left: ["anatolii", "valentyna-vasylivna", "mykola-vasylovych"],
+    left: ["anatolii", "valentyna-vasylivna", "taras-kovalenko", "mykola-vasylovych"],
     right: [
       "nataliia",
       "alla",
