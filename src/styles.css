@@ -193,6 +193,12 @@ body {
 .updated { margin-left: auto; color: var(--muted); }
 
 .stage-wrap { position: relative; min-height: 0; overflow: hidden; }
+body.page-fullscreen .topbar,
+body.page-fullscreen .legend-bar,
+body.page-fullscreen .hint { display: none; }
+body.page-fullscreen .stage { height: 100vh; min-height: 100vh; }
+:fullscreen .stage,
+:-webkit-full-screen .stage { height: calc(100vh - 168px); }
 .stage {
   position: relative;
   width: 100%;
@@ -351,6 +357,8 @@ body {
   bottom: 18px;
   display: grid;
   gap: 8px;
+  z-index: 6;
+  pointer-events: auto;
 }
 .zoom-controls button {
   width: 42px;
@@ -737,12 +745,13 @@ body.list-mode .legend-bar { display: flex; }
 
 @media (prefers-reduced-motion: reduce) {
   .node .card { filter: none; }
-  .tree, .tree.grown, .tree.settled { animation: none; opacity: 1; }
-  .branch, .node, .trunk, .ambient-trunk, .bloom-limb, .bloom-leaf, .drift { animation: none; }
-  .branch, .node, .bloom-leaf { opacity: 1; transform: none; }
-  .bloom-limb { stroke-dashoffset: 0; }
-  .trunk { opacity: 0.92; transform: none; }
   .drift { display: none; }
+  .tree.grown:not(.settled) .trunk { animation-duration: 0.45s; }
+  .tree.grown:not(.settled) .branch { animation-duration: 0.55s; }
+  .tree.grown:not(.settled) .node { animation-duration: 0.35s; }
+  .ambient.blooming .ambient-trunk { animation-duration: 0.4s; }
+  .ambient.blooming .bloom-limb { animation-duration: 0.45s; }
+  .ambient.blooming .bloom-leaf { animation-duration: 0.3s; }
 }
 
 @media (max-width: 820px), ((max-height: 500px) and (max-width: 960px)) {
