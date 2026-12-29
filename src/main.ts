@@ -95,12 +95,41 @@ app.innerHTML = `
       <div class="stage" id="stage">
         <div class="ambient" aria-hidden="true">
           <svg class="ambient-tree" viewBox="0 0 800 640" preserveAspectRatio="xMidYMax meet">
-            <g class="ambient-canopy">
-              <path d="M400 250 C300 250, 210 190, 230 120 C250 60, 340 40, 400 78 C460 36, 560 58, 575 125 C640 150, 620 230, 540 250 C500 268, 450 262, 400 250 Z"/>
-              <path d="M250 230 C190 210, 150 160, 175 120 C210 150, 230 190, 250 230 Z"/>
-              <path d="M555 235 C620 210, 660 165, 640 125 C600 150, 575 195, 555 235 Z"/>
+            <g class="bloom-tree">
+              <path class="ambient-trunk" d="M378 640 C372 540, 384 450, 392 360 C396 330, 404 330, 408 360 C416 450, 428 540, 422 640 Z"/>
+              <path class="bloom-limb" pathLength="1" style="--limb-delay:420ms" d="M400 390 C340 350, 280 330, 210 300"/>
+              <path class="bloom-limb" pathLength="1" style="--limb-delay:480ms" d="M400 370 C460 330, 530 310, 600 280"/>
+              <path class="bloom-limb" pathLength="1" style="--limb-delay:560ms" d="M400 330 C360 280, 330 230, 300 180"/>
+              <path class="bloom-limb" pathLength="1" style="--limb-delay:620ms" d="M400 320 C450 270, 490 220, 520 160"/>
+              <path class="bloom-limb bloom-limb-extra" pathLength="1" style="--limb-delay:700ms" d="M250 290 C210 260, 180 230, 150 190"/>
+              <path class="bloom-limb bloom-limb-extra" pathLength="1" style="--limb-delay:740ms" d="M560 270 C610 240, 650 210, 690 170"/>
+              <path class="bloom-limb bloom-limb-extra" pathLength="1" style="--limb-delay:780ms" d="M320 210 C290 170, 270 140, 250 100"/>
+              <path class="bloom-limb bloom-limb-extra" pathLength="1" style="--limb-delay:820ms" d="M500 190 C530 150, 555 120, 580 80"/>
+              <g class="bloom-leaf" style="--leaf-delay:1050ms">
+                <ellipse cx="230" cy="250" rx="46" ry="28"/>
+                <ellipse cx="190" cy="230" rx="28" ry="18"/>
+              </g>
+              <g class="bloom-leaf" style="--leaf-delay:1120ms">
+                <ellipse cx="590" cy="230" rx="50" ry="30"/>
+                <ellipse cx="640" cy="210" rx="30" ry="18"/>
+              </g>
+              <g class="bloom-leaf" style="--leaf-delay:1200ms">
+                <ellipse cx="300" cy="150" rx="42" ry="26"/>
+                <ellipse cx="250" cy="120" rx="26" ry="16"/>
+              </g>
+              <g class="bloom-leaf" style="--leaf-delay:1280ms">
+                <ellipse cx="520" cy="130" rx="44" ry="26"/>
+                <ellipse cx="570" cy="100" rx="28" ry="16"/>
+              </g>
+              <g class="bloom-leaf bloom-leaf-extra" style="--leaf-delay:1360ms">
+                <ellipse cx="150" cy="180" rx="32" ry="20"/>
+                <ellipse cx="690" cy="160" rx="34" ry="20"/>
+              </g>
+              <g class="bloom-leaf bloom-leaf-extra" style="--leaf-delay:1440ms">
+                <ellipse cx="400" cy="90" rx="54" ry="32"/>
+                <ellipse cx="400" cy="150" rx="36" ry="22"/>
+              </g>
             </g>
-            <path class="ambient-trunk" d="M378 640 C374 520, 382 400, 392 268 L416 268 C428 400, 438 520, 434 640 Z"/>
           </svg>
           <span class="drift drift-a"></span>
           <span class="drift drift-b"></span>
@@ -561,7 +590,7 @@ function renderTree(): void {
     const dates = datesLine(person);
     const evidence = statusClass(person);
     const fromTrunk = rowYs.length - 1 - rowYs.indexOf(node.y);
-    const delay = 720 + fromTrunk * 90;
+    const delay = (prefersSimpleIntro() ? 280 : 720) + fromTrunk * (prefersSimpleIntro() ? 40 : 90);
     cards.push(`
       <g class="node ${evidence} ${person.highlight ? "root" : ""} ${person.line === "collateral" || person.line === "sibling" || person.line === "spouse" ? "collateral" : ""}"
          data-id="${person.id}" transform="translate(${node.x} ${node.y})" style="--delay:${delay}ms">
@@ -649,22 +678,37 @@ function settleTree(): void {
   svg.classList.add("settled");
 }
 
+function prefersReducedMotion(): boolean {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
 function prefersSimpleIntro(): boolean {
-  return (
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-    window.matchMedia("(pointer: coarse)").matches ||
-    window.innerWidth < 820
-  );
+  return prefersReducedMotion() || window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 820;
+}
+
+function startBloom(): void {
+  const ambient = document.querySelector<HTMLElement>(".ambient");
+  if (!ambient) return;
+  if (prefersReducedMotion()) {
+    ambient.classList.add("bloomed");
+    return;
+  }
+  ambient.classList.add("blooming");
+  const duration = prefersSimpleIntro() ? 1000 : 2000;
+  window.setTimeout(() => {
+    ambient.classList.remove("blooming");
+    ambient.classList.add("bloomed");
+  }, duration);
 }
 
 function startIntro(): void {
-  if (introFinished || prefersSimpleIntro()) {
+  if (introFinished || prefersReducedMotion()) {
     settleTree();
     return;
   }
   svg.classList.remove("settled");
   svg.classList.add("grown");
-  introTimer = window.setTimeout(settleTree, 1900);
+  introTimer = window.setTimeout(settleTree, prefersSimpleIntro() ? 1000 : 1900);
 }
 
 function escapeXml(value: string): string {
@@ -1487,6 +1531,7 @@ function bindUi(): void {
 }
 
 renderChrome();
+startBloom();
 renderTree();
 bindStage();
 bindUi();
