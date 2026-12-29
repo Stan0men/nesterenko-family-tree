@@ -148,6 +148,8 @@ function evidenceBadge(level: Evidence): string {
 const RELATION_EN: Record<string, string> = {
   "Головна особа": "Main person",
   "Рідна сестра": "Sister",
+  "Племінник": "Nephew",
+  "Батько Святослава": "Father of Sviatoslav",
   "Батько": "Father",
   "Мати": "Mother",
   "Дядько по батькові": "Uncle on the father's side",
@@ -781,6 +783,7 @@ const LIST_GROUPS: { title: string; ids: string[] }[] = [
       "halyna-hryhorivna", "mariia-hryhorivna", "tetiana-hryhorivna",
       "mykola-vasylovych", "anatolii", "valentyna-vasylivna", "taras-kovalenko",
       "oleksandr-kovalenko", "olena-kovalenko", "oleksandr", "oksana",
+      "maksym-maslii", "sviatoslav",
     ],
   },
   {

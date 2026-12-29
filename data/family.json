@@ -16,7 +16,7 @@
       "Коханівка (Маковійчуки): бабуся Ліна Павлівна нар. 25.09.1937 у с. Коханівка Липовецького р-ну Вінницької обл. (батьки Павло та Олександра).",
       "Гіпотези 1913 р. (пунктир): Андрій Григорович Мельник (18 р., ~1895) і Олексій Тимофійович Прядко (24 р., ~1889) у 1913 р. ще неодружені — узгоджується з роками дітей."
     ],
-    "peopleCount": 79
+    "peopleCount": 81
   },
   "people": [
     {
@@ -90,6 +90,70 @@
       "givenName": "Оксана",
       "displayName": "Нестеренко Оксана Миколаївна",
       "searchText": "Нестеренко Оксана Миколаївна Рідна сестра"
+    },
+    {
+      "patronymic": null,
+      "maidenName": null,
+      "marriedSurname": null,
+      "aliases": [],
+      "sex": "m",
+      "birth": null,
+      "death": null,
+      "places": [],
+      "notes": [],
+      "role": "Батько Святослава",
+      "generationLabel": "I · батько Святослава",
+      "status": "family",
+      "branch": "self",
+      "line": "collateral",
+      "fatherId": null,
+      "motherId": null,
+      "parentLink": null,
+      "spouseIds": [],
+      "sourceIds": [
+        "oleksandr-2026-12-29"
+      ],
+      "scanIds": [],
+      "links": [],
+      "living": null,
+      "highlight": false,
+      "id": "maksym-maslii",
+      "surname": "Маслій",
+      "givenName": "Максим",
+      "displayName": "Маслій Максим",
+      "searchText": "Маслій Максим Батько Святослава"
+    },
+    {
+      "patronymic": "Максимович",
+      "maidenName": null,
+      "marriedSurname": null,
+      "aliases": [],
+      "sex": "m",
+      "birth": null,
+      "death": null,
+      "places": [],
+      "notes": [],
+      "role": "Племінник",
+      "generationLabel": "племінник",
+      "status": "family",
+      "branch": "self",
+      "line": "collateral",
+      "fatherId": "maksym-maslii",
+      "motherId": "oksana",
+      "parentLink": null,
+      "spouseIds": [],
+      "sourceIds": [
+        "oleksandr-2026-12-29"
+      ],
+      "scanIds": [],
+      "links": [],
+      "living": null,
+      "highlight": false,
+      "id": "sviatoslav",
+      "surname": "Маслій",
+      "givenName": "Святослав",
+      "displayName": "Маслій Святослав Максимович",
+      "searchText": "Маслій Святослав Максимович Племінник"
     },
     {
       "patronymic": "Васильович",
