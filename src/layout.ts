@@ -1,6 +1,6 @@
 import type { LayoutNode, Person } from "./types";
 
-const CARD_W = 158;
+const CARD_W = 196;
 const CARD_H = 72;
 const GAP_X = 10;
 const SIDE_GAP = 56;
@@ -97,7 +97,7 @@ const ROWS: { left: string[]; right: string[]; center?: string[] }[] = [
   {
     left: ["oleksandr-kovalenko", "olena-kovalenko"],
     right: ["kateryna-babok", "nadiia-babok", "kateryna-viktorivna", "mykhailo-viktorovych"],
-    center: ["oleksandr", "oksana", "maksym-maslii"],
+    center: ["oleksandr", "svitlana", "oksana", "maksym-maslii"],
   },
   { left: [], right: [], center: ["sviatoslav"] },
 ];

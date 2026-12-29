@@ -61,8 +61,26 @@ people = [
         line="direct",
         fatherId="mykola-vasylovych",
         motherId="nataliia",
+        spouseIds=["svitlana"],
         sourceIds=["family-account"],
         highlight=True,
+    ),
+    person(
+        id="svitlana",
+        surname="Нестеренко",
+        givenName="Світлана",
+        patronymic="Михайлівна",
+        maidenName="Оніщенко",
+        marriedSurname="Нестеренко",
+        sex="f",
+        birth={"display": "13.08.1989", "year": 1989},
+        role="Дружина",
+        generationLabel="I · дружина",
+        status="family",
+        branch="self",
+        line="spouse",
+        spouseIds=["oleksandr"],
+        sourceIds=["oleksandr-2026-12-29"],
     ),
     person(
         id="oksana",
@@ -70,6 +88,7 @@ people = [
         givenName="Оксана",
         patronymic="Миколаївна",
         sex="f",
+        birth={"display": "12.05.1986", "year": 1986},
         notes=["Рідна сестра Олександра", "Дочка Миколи Васильовича та Наталії Миколаївни"],
         role="Рідна сестра",
         generationLabel="I · рідна сестра",
@@ -84,6 +103,7 @@ people = [
         id="maksym-maslii",
         surname="Маслій",
         givenName="Максим",
+        patronymic="Сергійович",
         sex="m",
         role="Батько Святослава",
         generationLabel="I · батько Святослава",
@@ -1550,6 +1570,8 @@ for p in people:
     p["displayName"] = display_name(p)
     if p["id"] == "valentyna-vasylivna":
         p["displayName"] = "Коваленко Валентина Василівна (дів. Нестеренко)"
+    if p["id"] == "svitlana":
+        p["displayName"] = "Нестеренко Світлана Михайлівна (дів. Оніщенко)"
     if p["id"] == "oleksandr-kovalenko":
         p["displayName"] = "Коваленко Олександр Тарасович"
     if p["id"] == "olena-kovalenko":
