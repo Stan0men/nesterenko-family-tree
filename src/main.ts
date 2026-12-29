@@ -1,6 +1,19 @@
 import familyJson from "../data/family.json";
 import "./styles.css";
 import { t, type Lang } from "./i18n";
+import {
+  localizeCitation,
+  localizeDate,
+  localizePlace,
+  nameExplanation,
+  nameSubtitle,
+  personName,
+  personNotes,
+  scanTitle,
+  searchHaystack,
+  sourceLabel as localizedSourceLabel,
+} from "./localize";
+import { transliterate } from "./translit";
 import { buildLayout, nodeCenter, type TreeLayout } from "./layout";
 import type { FamilyData, LayoutNode, Person, Scan } from "./types";
 
@@ -21,7 +34,8 @@ for (const person of data.people) {
   }
 }
 
-let lang: Lang = "uk";
+const LANG_KEY = "nesterenko-lang";
+let lang: Lang = localStorage.getItem(LANG_KEY) === "en" ? "en" : "uk";
 let selectedId: string | null = null;
 let hoverId: string | null = null;
 let scale = 1;
@@ -38,22 +52,33 @@ app.innerHTML = `
   <div class="page">
     <header class="topbar">
       <div class="brand">
-        <p class="eyebrow">Родовід</p>
+        <p class="eyebrow" data-i18n="eyebrow"></p>
         <h1></h1>
+        <p class="short-title"></p>
         <div class="line-labels">
           <p class="line-label paternal"></p>
           <p class="line-label maternal"></p>
         </div>
       </div>
       <div class="toolbar">
+        <button class="btn ghost icon-only" id="search-toggle" type="button" aria-label="Search">⌕</button>
         <label class="search">
           <span class="sr-only" data-i18n="search"></span>
           <input id="search" type="search" autocomplete="off" />
           <ul id="search-results" class="search-results" hidden></ul>
         </label>
-        <a class="btn pdf" id="pdf-link" download></a>
-        <button class="btn ghost" id="lang-toggle" type="button"></button>
-        <div class="mode-toggle" role="group" aria-label="Дерево / Список">
+        <div class="desktop-actions">
+          <a class="btn pdf" id="pdf-link" download></a>
+          <button class="btn ghost" id="lang-toggle" type="button"></button>
+        </div>
+        <div class="more-wrap">
+          <button class="btn ghost icon-only" id="more-toggle" type="button" aria-expanded="false">⋮</button>
+          <div class="more-menu" id="more-menu" hidden>
+            <a class="btn pdf" id="pdf-link-mobile" download></a>
+            <button class="btn ghost" id="lang-toggle-mobile" type="button"></button>
+          </div>
+        </div>
+        <div class="mode-toggle" role="group" aria-label="Tree / List">
           <button class="btn ghost" id="mode-tree" type="button" data-i18n="treeMode"></button>
           <button class="btn ghost" id="mode-list" type="button" data-i18n="listMode"></button>
         </div>
@@ -61,6 +86,8 @@ app.innerHTML = `
     </header>
 
     <section class="legend-bar" id="legend"></section>
+    <button class="legend-toggle" id="legend-toggle" type="button"></button>
+    <div class="legend-sheet" id="legend-sheet" hidden></div>
 
     <main class="list-wrap" id="list-wrap" hidden></main>
 
@@ -117,7 +144,7 @@ type ViewMode = "tree" | "list";
 const MODE_KEY = "nesterenko-view";
 
 function isPhoneLayout(): boolean {
-  return window.matchMedia("(max-width: 820px), (pointer: coarse)").matches;
+  return window.matchMedia("(max-width: 820px), (pointer: coarse), ((max-height: 500px) and (max-width: 960px))").matches;
 }
 
 function readMode(): ViewMode {
@@ -229,6 +256,67 @@ function relationLabel(person: Person): string {
   return raw;
 }
 
+const CARD_RELATION_UK: Record<string, string> = {
+  "Прадід (4-те покоління по батькові)": "прадід · 4 пок. (бат.)",
+  "Прабабуся (4-те покоління по батькові)": "прабабуся · 4 пок. (бат.)",
+  "Прадід (4-те покоління по матері)": "прадід · 4 пок. (мат.)",
+  "Прабабуся (4-те покоління по матері)": "прабабуся · 4 пок. (мат.)",
+  "Прапрадід (5-те покоління по батькові)": "прапрадід · 5 пок. (бат.)",
+  "Прапрабабуся (5-те покоління по батькові)": "прапрабабуся · 5 пок. (бат.)",
+  "Прапрадід (5-те покоління по матері)": "прапрадід · 5 пок. (мат.)",
+  "пра3дід (6-те покоління по батькові)": "пра3дід · 6 пок. (бат.)",
+  "пра3бабуся (6-те покоління по батькові)": "пра3бабуся · 6 пок. (бат.)",
+  "пра4дід (7-ме покоління по батькові)": "пра4дід · 7 пок. (бат.)",
+  "пра4бабуся (7-ме покоління по батькові)": "пра4бабуся · 7 пок. (бат.)",
+  "пра5дід (8-ме покоління по батькові)": "пра5дід · 8 пок. (бат.)",
+  "Батько Ксенії, Горпини та матері Прядка": "батько Ксенії",
+  "Гіпотетичний батько Олексія Прядка": "гіпот. батько Олексія",
+  "Гіпотетичний батько Андрія Мельника": "гіпот. батько Андрія",
+  "Гіпотетична мати Андрія Мельника": "гіпот. мати Андрія",
+  "Сестра Ксенії, мати М. О. Прядка": "сестра Ксенії",
+  "Син Тимофія Прядка (гіпотеза)": "син Тимофія",
+};
+
+const CARD_RELATION_EN: Record<string, string> = {
+  "Прадід (4-те покоління по батькові)": "great-grandfather · gen 4 (pat.)",
+  "Прабабуся (4-те покоління по батькові)": "great-grandmother · gen 4 (pat.)",
+  "Прадід (4-те покоління по матері)": "great-grandfather · gen 4 (mat.)",
+  "Прабабуся (4-те покоління по матері)": "great-grandmother · gen 4 (mat.)",
+  "Прапрадід (5-те покоління по батькові)": "2× great-grandfather · gen 5 (pat.)",
+  "Прапрабабуся (5-те покоління по батькові)": "2× great-grandmother · gen 5 (pat.)",
+  "Прапрадід (5-те покоління по матері)": "2× great-grandfather · gen 5 (mat.)",
+  "пра3дід (6-те покоління по батькові)": "3× great-grandfather · gen 6 (pat.)",
+  "пра3бабуся (6-те покоління по батькові)": "3× great-grandmother · gen 6 (pat.)",
+  "пра4дід (7-ме покоління по батькові)": "4× great-grandfather · gen 7 (pat.)",
+  "пра4бабуся (7-ме покоління по батькові)": "4× great-grandmother · gen 7 (pat.)",
+  "пра5дід (8-ме покоління по батькові)": "5× great-grandfather · gen 8 (pat.)",
+  "Батько Ксенії, Горпини та матері Прядка": "father of Kseniia",
+  "Гіпотетичний батько Олексія Прядка": "hyp. father of Oleksii",
+  "Гіпотетичний батько Андрія Мельника": "hyp. father of Andrii",
+  "Гіпотетична мати Андрія Мельника": "hyp. mother of Andrii",
+  "Сестра Ксенії, мати М. О. Прядка": "sister of Kseniia",
+  "Син Тимофія Прядка (гіпотеза)": "son of Tymofii",
+};
+
+function cardRelationLabel(person: Person): string {
+  const raw = person.role || person.generationLabel || "";
+  if (lang === "en") return CARD_RELATION_EN[raw] ?? relationLabel(person);
+  return CARD_RELATION_UK[raw] ?? relationLabel(person);
+}
+
+function fitCardLabels(): void {
+  svg.querySelectorAll<SVGTextElement>(".node .role").forEach((text) => {
+    const width = Number(text.closest(".node")?.querySelector(".card")?.getAttribute("width") ?? 196);
+    const max = width - 14;
+    let size = 8.5;
+    text.style.fontSize = `${size}px`;
+    while (text.getComputedTextLength() > max && size > 6.25) {
+      size -= 0.25;
+      text.style.fontSize = `${size}px`;
+    }
+  });
+}
+
 function deathDate(person: Person): string | null {
   const display = person.death?.display?.trim();
   if (!display || !/\d/.test(display)) return null;
@@ -237,9 +325,9 @@ function deathDate(person: Person): string | null {
 
 function datesLine(person: Person): string {
   const bits: string[] = [];
-  if (person.birth?.display) bits.push(person.birth.display);
+  if (person.birth?.display) bits.push(localizeDate(person.birth.display, lang));
   const died = deathDate(person);
-  if (died) bits.push(died);
+  if (died) bits.push(localizeDate(died, lang));
   return bits.join(" — ");
 }
 
@@ -247,7 +335,7 @@ function sourceLabel(person: Person): string {
   const labels = person.sourceIds
     .map((id) => sourcesById.get(id))
     .filter(Boolean)
-    .map((s) => (s!.type === "family" ? ui().familyAccount : s!.label));
+    .map((s) => (s!.type === "family" ? ui().familyAccount : localizedSourceLabel(s!, lang)));
   return labels.join(" · ");
 }
 
@@ -290,8 +378,57 @@ function branchClass(level: Evidence, extra = ""): string {
   return `branch ${level}${extra ? ` ${extra}` : ""}`;
 }
 
-function linePath(x1: number, y1: number, x2: number, y2: number, level: Evidence, extra = ""): string {
-  return `<path class="${branchClass(level, extra)}" d="M ${x1} ${y1} L ${x2} ${y2}" />`;
+function linePath(x1: number, y1: number, x2: number, y2: number, level: Evidence, extra = "", attrs = ""): string {
+  return `<path class="${branchClass(level, extra)}" ${attrs} d="M ${x1} ${y1} L ${x2} ${y2}" />`;
+}
+
+function maidenNote(person: Person): string {
+  if (!person.maidenName) return "";
+  if (person.surname && person.maidenName === person.surname) return "";
+  return lang === "en" ? `née ${transliterate(person.maidenName)}` : `дів. ${person.maidenName}`;
+}
+
+function genitiveWord(word: string, sex: Person["sex"]): string {
+  if (!word || word.startsWith("[") || word.includes("?")) return word;
+  if (word.includes(" / ")) return word.split(" / ").map((part) => genitiveWord(part, sex)).join(" / ");
+  if (/(івна|ївна|овна|ична)$/u.test(word)) return word.replace(/а$/u, "и");
+  if (/(ович|евич|йович|ич)$/u.test(word)) return `${word}а`;
+  if (sex === "f" || /[ая]$/u.test(word)) {
+    if (word.endsWith("ія")) return `${word.slice(0, -1)}ї`;
+    if (word.endsWith("я")) return `${word.slice(0, -1)}і`;
+    if (word.endsWith("а")) return `${word.slice(0, -1)}и`;
+    return word;
+  }
+  if (word.endsWith("ій")) return `${word.slice(0, -1)}я`;
+  if (word.endsWith("ь")) return `${word.slice(0, -1)}я`;
+  if (word.endsWith("о")) return `${word.slice(0, -1)}а`;
+  if (word === "Яків") return "Якова";
+  return `${word}а`;
+}
+
+function parentName(person: Person): string {
+  if (lang === "en") return [transliterate(person.id === "mariia-maryna" ? "Марія" : person.givenName), person.patronymic ? transliterate(person.patronymic) : ""].filter(Boolean).join(" ");
+  const given = genitiveWord(person.givenName, person.sex);
+  const patronymic = person.patronymic ? genitiveWord(person.patronymic, person.sex) : "";
+  return [given, patronymic].filter(Boolean).join(" ");
+}
+
+function parentageLine(person: Person): string {
+  const parents = [person.fatherId, person.motherId]
+    .map((id) => (id ? peopleById.get(id) : undefined))
+    .filter((item): item is Person => Boolean(item));
+  if (!parents.length) return "";
+  const names = parents.map(parentName).join(lang === "en" ? " and " : " та ");
+  const lead = person.sex === "f" ? ui().daughterOf : ui().sonOf;
+  return `${lead} ${names}`;
+}
+
+function spouseLine(person: Person): string {
+  const spouseId = person.spouseIds[0];
+  const spouse = spouseId ? peopleById.get(spouseId) : undefined;
+  if (!spouse) return "";
+  const label = spouse.sex === "f" ? ui().wifeLabel : ui().husbandLabel;
+  return `${label}: ${personName(spouse, lang)}`;
 }
 
 function familyBranches(): string[] {
@@ -325,6 +462,8 @@ function familyBranches(): string[] {
     const parentBottom = Math.max(...parents.map((p) => p.node.y + p.node.h));
     const busY = Math.max(childTopY - 18, parentBottom + 14);
     const childXs = children.map((c) => cardTop(c.node).x);
+    const childAttr = `data-parents-of="${children.map((child) => child.id).join(" ")}"`;
+    const dropAttr = (id: string) => `data-parent-of="${id}"`;
 
     let stemX: number;
     let stemStartY: number;
@@ -342,35 +481,36 @@ function familyBranches(): string[] {
         const barY = left.node.y + left.node.h / 2;
         const leftEdge = left.node.x + left.node.w;
         const rightEdge = right.node.x;
-        paths.push(linePath(leftEdge, barY, rightEdge, barY, weakerEvidence(personEvidence(left.id), personEvidence(right.id)), "couple"));
+        paths.push(linePath(leftEdge, barY, rightEdge, barY, weakerEvidence(personEvidence(left.id), personEvidence(right.id)), "couple", childAttr));
+        paths.push(`<circle class="couple-ring ${familyLevel}" ${childAttr} cx="${(leftEdge + rightEdge) / 2}" cy="${barY}" r="5" />`);
         stemX = (leftEdge + rightEdge) / 2;
         stemStartY = barY;
-        paths.push(linePath(stemX, stemStartY, stemX, busY, familyLevel));
+        paths.push(linePath(stemX, stemStartY, stemX, busY, familyLevel, "", childAttr));
       } else {
         stemX = (Math.min(...childXs) + Math.max(...childXs)) / 2;
         stemStartY = busY;
         for (const parent of parents) {
           const start = cardBottom(parent.node);
-          paths.push(linePath(start.x, start.y, start.x, busY, weakerEvidence(personEvidence(parent.id), childLevel)));
+          paths.push(linePath(start.x, start.y, start.x, busY, weakerEvidence(personEvidence(parent.id), childLevel), "", childAttr));
         }
         const parentXs = parents.map((parent) => cardBottom(parent.node).x);
         const joinLeft = Math.min(stemX, ...parentXs);
         const joinRight = Math.max(stemX, ...parentXs);
-        paths.push(linePath(joinLeft, busY, joinRight, busY, familyLevel));
+        paths.push(linePath(joinLeft, busY, joinRight, busY, familyLevel, "", childAttr));
       }
     }
     if (parents.length === 1) {
-      paths.push(linePath(stemX, stemStartY, stemX, busY, weakerEvidence(personEvidence(parents[0].id), childLevel)));
+      paths.push(linePath(stemX, stemStartY, stemX, busY, weakerEvidence(personEvidence(parents[0].id), childLevel), "", childAttr));
     }
 
     const spanLeft = Math.min(stemX, ...childXs);
     const spanRight = Math.max(stemX, ...childXs);
     if (spanRight - spanLeft > 0.5) {
-      paths.push(linePath(spanLeft, busY, spanRight, busY, familyLevel));
+      paths.push(linePath(spanLeft, busY, spanRight, busY, familyLevel, "", childAttr));
     }
     for (const child of children) {
       const top = cardTop(child.node);
-      paths.push(linePath(top.x, busY, top.x, top.y, weakerEvidence(parentLevel, personEvidence(child.id))));
+      paths.push(linePath(top.x, busY, top.x, top.y, weakerEvidence(parentLevel, personEvidence(child.id)), "", dropAttr(child.id)));
     }
   }
   return paths;
@@ -397,14 +537,17 @@ function spouseLinks(): string[] {
       const y = left.y + left.h / 2;
       const level = weakerEvidence(personEvidence(person.id), personEvidence(spouseId));
       paths.push(linePath(left.x + left.w, y, right.x, y, level, "couple"));
+      paths.push(`<circle class="couple-ring ${level}" cx="${(left.x + left.w + right.x) / 2}" cy="${y}" r="5" />`);
     }
   }
   return paths;
 }
 
 function initials(person: Person): string {
-  const first = person.givenName.trim().charAt(0);
-  const second = (person.surname || person.patronymic || person.givenName.trim().charAt(1) || "").charAt(0);
+  const shown = lang === "en" ? transliterate(person.givenName) : person.givenName;
+  const first = shown.trim().charAt(0);
+  const secondSource = lang === "en" ? transliterate(person.surname || person.patronymic || person.givenName) : (person.surname || person.patronymic || person.givenName);
+  const second = (secondSource.trim().charAt(0) || shown.trim().charAt(1) || "").charAt(0);
   return `${first}${second}`.toUpperCase();
 }
 
@@ -425,13 +568,14 @@ function renderTree(): void {
         <rect class="card" width="${node.w}" height="${node.h}" rx="18" />
         <circle class="medal" cx="24" cy="${node.h / 2}" r="15" />
         <text class="mono" x="24" y="${node.h / 2 + 4}">${escapeXml(initials(person))}</text>
-        <path class="leaf" d="M ${node.w - 18} 12 C ${node.w - 8} 8, ${node.w - 6} 18, ${node.w - 16} 22 C ${node.w - 22} 16, ${node.w - 24} 10, ${node.w - 18} 12 Z" />
+        <path class="leaf" d="M ${node.w - 18} ${node.h - 16} C ${node.w - 8} ${node.h - 20}, ${node.w - 6} ${node.h - 10}, ${node.w - 16} ${node.h - 6} C ${node.w - 22} ${node.h - 12}, ${node.w - 24} ${node.h - 18}, ${node.w - 18} ${node.h - 16} Z" />
         <clipPath id="clip-${person.id}"><rect width="${node.w}" height="${node.h}" rx="18"/></clipPath>
         <g clip-path="url(#clip-${person.id})">
-        <text class="role" x="46" y="16">${evidenceBadge(evidence)} ${escapeXml(relationLabel(person))}</text>
-        <text class="name" x="46" y="34">${escapeXml(person.surname ? `${person.surname}` : person.givenName)}</text>
-        <text class="given" x="46" y="50">${escapeXml(person.surname ? `${person.givenName}${person.patronymic ? " " + person.patronymic : ""}` : (person.patronymic ?? ""))}</text>
-        <text class="dates" x="46" y="64">${escapeXml(dates || person.places[0] || (person.maidenName && person.surname && person.maidenName !== person.surname ? `дів. ${person.maidenName}` : ""))}</text>
+        <text class="role" x="8" y="15">${evidenceBadge(evidence)} ${escapeXml(cardRelationLabel(person))}</text>
+        <text class="name" x="46" y="34">${escapeXml(lang === "en" ? transliterate(person.surname || (person.id === "mariia-maryna" ? "Марія" : person.givenName)) : (person.surname || (person.id === "mariia-maryna" ? "Марія" : person.givenName)))}</text>
+        <text class="given" x="46" y="50">${escapeXml(person.surname ? (lang === "en" ? transliterate(`${person.id === "mariia-maryna" ? "Марія" : person.givenName}${person.patronymic ? " " + person.patronymic : ""}`) : `${person.id === "mariia-maryna" ? "Марія" : person.givenName}${person.patronymic ? " " + person.patronymic : ""}`) : (person.patronymic ? (lang === "en" ? transliterate(person.patronymic) : person.patronymic) : ""))}</text>
+        <text class="dates" x="46" y="64">${escapeXml(dates || (person.places[0] ? localizePlace(person.places[0], lang) : "") || nameSubtitle(person, lang))}</text>
+        ${maidenNote(person) ? `<text class="maiden" x="46" y="78">${escapeXml(maidenNote(person))}</text>` : ""}
         </g>
       </g>
     `);
@@ -460,14 +604,15 @@ function renderTree(): void {
     </g>
     <g class="trunk-group">
       <path class="trunk" d="M ${layout.nodes.get("oleksandr")!.x + 70} ${layout.height - 8}
-        C ${layout.nodes.get("oleksandr")!.x + 68} ${layout.height - 40}, ${layout.nodes.get("oleksandr")!.x + 74} ${layout.nodes.get("oleksandr")!.y + 78}, ${layout.nodes.get("oleksandr")!.x + 79} ${layout.nodes.get("oleksandr")!.y + 72}
-        L ${layout.nodes.get("oleksandr")!.x + 97} ${layout.nodes.get("oleksandr")!.y + 72}
-        C ${layout.nodes.get("oleksandr")!.x + 92} ${layout.nodes.get("oleksandr")!.y + 78}, ${layout.nodes.get("oleksandr")!.x + 100} ${layout.height - 40}, ${layout.nodes.get("oleksandr")!.x + 98} ${layout.height - 8} Z"/>
+        C ${layout.nodes.get("oleksandr")!.x + 68} ${layout.height - 40}, ${layout.nodes.get("oleksandr")!.x + 74} ${layout.nodes.get("oleksandr")!.y + 94}, ${layout.nodes.get("oleksandr")!.x + 79} ${layout.nodes.get("oleksandr")!.y + 88}
+        L ${layout.nodes.get("oleksandr")!.x + 97} ${layout.nodes.get("oleksandr")!.y + 88}
+        C ${layout.nodes.get("oleksandr")!.x + 92} ${layout.nodes.get("oleksandr")!.y + 94}, ${layout.nodes.get("oleksandr")!.x + 100} ${layout.height - 40}, ${layout.nodes.get("oleksandr")!.x + 98} ${layout.height - 8} Z"/>
     </g>
     <g class="branches">${branches.join("")}</g>
     <g class="nodes">${cards.join("")}</g>
     </g>
   `;
+  fitCardLabels();
   applyTransformNow();
 
   svg.querySelectorAll<SVGGElement>(".node").forEach((el) => {
@@ -539,8 +684,11 @@ function applyHighlight(): void {
     el.classList.toggle("related", Boolean(related?.has(id)));
     el.classList.toggle("dim", Boolean(related && !related.has(id)));
   });
-  svg.querySelectorAll<SVGPathElement>(".branch").forEach((path) => {
-    path.classList.toggle("dim", Boolean(related));
+  svg.querySelectorAll<SVGElement>(".branch, .couple-ring").forEach((path) => {
+    const owners = `${path.getAttribute("data-parent-of") ?? ""} ${path.getAttribute("data-parents-of") ?? ""}`.trim().split(/\s+/).filter(Boolean);
+    const parentFocus = Boolean(focus && owners.includes(focus));
+    path.classList.toggle("parent-focus", parentFocus);
+    path.classList.toggle("dim", Boolean(related) && !parentFocus);
   });
 }
 
@@ -549,10 +697,10 @@ function showTooltip(id: string, x: number, y: number): void {
   const strings = ui();
   tooltip.hidden = false;
   tooltip.innerHTML = `
-    <strong>${escapeXml(person.displayName)}</strong>
+    <strong>${escapeXml(personName(person, lang))}</strong>
     <span>${escapeXml(relationLabel(person))}</span>
-    ${person.birth ? `<span>${strings.born}: ${escapeXml(person.birth.display)}${person.birth.place ? " · " + escapeXml(person.birth.place) : ""}</span>` : ""}
-    ${deathDate(person) ? `<span>${strings.died}: ${escapeXml(deathDate(person)!)}${person.death?.place ? " · " + escapeXml(person.death.place) : ""}</span>` : ""}
+    ${person.birth ? `<span>${strings.born}: ${escapeXml(localizeDate(person.birth.display, lang))}${person.birth.place ? " · " + escapeXml(localizePlace(person.birth.place, lang)) : ""}</span>` : ""}
+    ${deathDate(person) ? `<span>${strings.died}: ${escapeXml(localizeDate(deathDate(person)!, lang))}${person.death?.place ? " · " + escapeXml(localizePlace(person.death.place, lang)) : ""}</span>` : ""}
     <span>${escapeXml(sourceLabel(person) || strings.familyAccount)}</span>
   `;
   const pad = 14;
@@ -573,7 +721,7 @@ function personLink(id: string | null): string {
   if (!id) return "";
   const p = peopleById.get(id);
   if (!p) return "";
-  return `<button type="button" class="chip" data-goto="${id}">${escapeXml(p.displayName)}</button>`;
+  return `<button type="button" class="chip" data-goto="${id}">${escapeXml(personName(p, lang))}</button>`;
 }
 
 function sourceBadge(person: Person): string {
@@ -581,6 +729,38 @@ function sourceBadge(person: Person): string {
   if (person.status === "hypothesis" || person.parentLink === "hypothesis") return strings.sourceBadgeHypothesis;
   if (person.status === "archive") return strings.sourceBadgeArchive;
   return strings.sourceBadgeFamily;
+}
+
+function scanFigure(scan: Scan, personId: string): string {
+  const strings = ui();
+  const others = scan.personIds
+    .filter((pid) => pid !== personId)
+                  .map((pid) => { const other = peopleById.get(pid); return other ? personName(other, lang) : ""; })
+    .filter(Boolean);
+  return `
+    <figure class="scan">
+      <button type="button" class="scan-btn" data-scan="${scan.id}">
+        <img src="${asset(scan.file)}" alt="${escapeXml(scanTitle(scan, lang))}" loading="lazy" />
+      </button>
+      <figcaption>${escapeXml(localizeCitation(scan.citation, lang))}</figcaption>
+      <span class="sr-only">${escapeXml(scanTitle(scan, lang))}</span>
+      ${others.length ? `<p class="shared-scan">${strings.sharedScan}: ${escapeXml(others.join(", "))}</p>` : ""}
+    </figure>`;
+}
+
+function searchNote(personId: string): string {
+  const uk: Record<string, string> = {
+    "ivan-mokhnach": "Сторінки сповідних розписів Полонного 1913 р. з дворами Мохначів: тут шукали Ксенію та Горпину — не знайдено. Іван відомий лише з по батькові Ксенії.",
+    kseniia: "Сторінки сповідних розписів Полонного 1913 р. з дворами Мохначів і покажчик Покровської парафії: Ксенію тут шукали — не знайдено.",
+    horpyna: "Сторінки сповідних розписів Полонного 1913 р. з дворами Мохначів і покажчик Покровської парафії: Горпину тут шукали — не знайдено.",
+  };
+  const en: Record<string, string> = {
+    "ivan-mokhnach": "Pages of the 1913 Polonne confession lists for the Mokhnach households: Kseniia and Horpyna were searched for here and not found. Ivan is known only from Kseniia's patronymic.",
+    kseniia: "Pages of the 1913 Polonne confession lists for the Mokhnach households, and the Pokrovska parish index: Kseniia was searched for here and not found.",
+    horpyna: "Pages of the 1913 Polonne confession lists for the Mokhnach households, and the Pokrovska parish index: Horpyna was searched for here and not found.",
+  };
+  const table = lang === "en" ? en : uk;
+  return table[personId] ?? (lang === "en" ? "These pages were searched, and this person was not found there." : "Ці сторінки переглядали, але цієї людини там не знайдено.");
 }
 
 function openPerson(id: string): void {
@@ -591,7 +771,9 @@ function openPerson(id: string): void {
   const strings = ui();
   const children = childrenOf.get(id) ?? [];
   const scans = person.scanIds.map((sid) => scansById.get(sid)).filter((s): s is Scan => Boolean(s));
-  const familyOnly = person.sourceIds.every((sid) => sourcesById.get(sid)?.type === "family") && scans.length === 0;
+  const confirmedScans = scans.filter((scan) => scan.kind !== "searched-not-found");
+  const searchedScans = scans.filter((scan) => scan.kind === "searched-not-found");
+  const familyOnly = person.sourceIds.every((sid) => sourcesById.get(sid)?.type === "family") && confirmedScans.length === 0;
   const onlineLinks = [
     ...person.links,
     ...person.sourceIds.map((sid) => sourcesById.get(sid)).filter((s) => s?.href).map((s) => ({ label: s!.label, href: s!.href! })),
@@ -603,18 +785,23 @@ function openPerson(id: string): void {
     <div class="panel-head">
       <div>
         <p class="role-line">${escapeXml(relationLabel(person))}</p>
-        <p class="crumb">${ancestorPath(person.id).map((pid) => escapeXml(peopleById.get(pid)?.givenName ?? pid)).join(" → ")}</p>
-        <h2>${escapeXml(person.displayName)}</h2>
+        <p class="crumb">${ancestorPath(person.id).map((pid) => { const item = peopleById.get(pid); return escapeXml(item ? (lang === "en" ? transliterate(item.id === "mariia-maryna" ? "Марія" : item.givenName) : (item.id === "mariia-maryna" ? "Марія" : item.givenName)) : pid); }).join(" → ")}</p>
+        <h2>${escapeXml(personName(person, lang))}</h2>
+        ${nameSubtitle(person, lang) ? `<p class="name-variant">${escapeXml(nameSubtitle(person, lang))}</p>` : ""}
+        ${nameExplanation(person, lang) ? `<p class="name-note">${escapeXml(nameExplanation(person, lang))}</p>` : ""}
+        ${maidenNote(person) && !personName(person, lang).includes(lang === "en" ? transliterate(person.maidenName ?? "") : (person.maidenName ?? "")) ? `<p class="maiden-line">${escapeXml(maidenNote(person))}</p>` : ""}
+        ${parentageLine(person) ? `<p class="parentage">${escapeXml(parentageLine(person))}</p>` : ""}
+        ${spouseLine(person) ? `<p class="spouse-line">${escapeXml(spouseLine(person))}</p>` : ""}
         <p class="status-pill ${statusClass(person)}">${escapeXml(sourceBadge(person))}</p>
       </div>
       <button type="button" class="icon-btn" id="panel-close" aria-label="${strings.close}">×</button>
     </div>
     <div class="panel-body">
-      ${person.maidenName ? `<p><b>${strings.maiden}:</b> ${escapeXml(person.maidenName)}</p>` : ""}
-      ${person.marriedSurname ? `<p><b>${strings.married}:</b> ${escapeXml(person.marriedSurname)}</p>` : ""}
-      ${person.birth ? `<p><b>${strings.born}:</b> ${escapeXml(person.birth.display)}${person.birth.place ? ", " + escapeXml(person.birth.place) : ""}</p>` : ""}
-      ${deathDate(person) ? `<p><b>${strings.died}:</b> ${escapeXml(deathDate(person)!)}${person.death?.place ? ", " + escapeXml(person.death.place) : ""}</p>` : ""}
-      ${person.places.length ? `<p><b>${strings.places}:</b> ${escapeXml(person.places.join(" · "))}</p>` : ""}
+      ${person.maidenName ? `<p><b>${strings.maiden}:</b> ${escapeXml(lang === "en" ? transliterate(person.maidenName) : person.maidenName)}</p>` : ""}
+      ${person.marriedSurname ? `<p><b>${strings.married}:</b> ${escapeXml(lang === "en" ? transliterate(person.marriedSurname) : person.marriedSurname)}</p>` : ""}
+      ${person.birth ? `<p><b>${strings.born}:</b> ${escapeXml(localizeDate(person.birth.display, lang))}${person.birth.place ? ", " + escapeXml(localizePlace(person.birth.place, lang)) : ""}</p>` : ""}
+      ${deathDate(person) ? `<p><b>${strings.died}:</b> ${escapeXml(localizeDate(deathDate(person)!, lang))}${person.death?.place ? ", " + escapeXml(localizePlace(person.death.place, lang)) : ""}</p>` : ""}
+      ${person.places.length ? `<p><b>${strings.places}:</b> ${escapeXml(person.places.map((place) => localizePlace(place, lang)).join(" · "))}</p>` : ""}
       ${person.parentLink === "hypothesis" ? `<p class="hyp-note">${strings.hypothesisLink}</p>` : ""}
       <div class="walk">
         <div>
@@ -630,41 +817,26 @@ function openPerson(id: string): void {
           <div class="walk-row">${children.length ? children.map(personLink).join("") : "<span>—</span>"}</div>
         </div>
       </div>
-      ${person.notes.length ? `<h3>${strings.notes}</h3><ul>${person.notes.map((n) => `<li>${escapeXml(n)}</li>`).join("")}</ul>` : ""}
+      ${personNotes(person, lang).length ? `<h3>${strings.notes}</h3><ul>${personNotes(person, lang).map((n) => `<li>${escapeXml(n)}</li>`).join("")}</ul>` : ""}
       <h3>${strings.sources}</h3>
       ${familyOnly ? `<p class="family-only">${strings.familyOnly}</p>` : ""}
       <ul>${person.sourceIds
         .map((sid) => sourcesById.get(sid))
         .filter(Boolean)
-        .map((s) => `<li><span class="status-pill ${s!.type === "family" ? "family" : s!.type === "archive" ? "archive" : "hypothesis"}">${escapeXml(s!.type === "family" ? strings.sourceBadgeFamily : s!.label)}</span> ${escapeXml(s!.citation)}</li>`)
+        .map((s) => `<li><span class="status-pill ${s!.type === "family" ? "family" : s!.type === "archive" ? "archive" : "hypothesis"}">${escapeXml(s!.type === "family" ? strings.sourceBadgeFamily : localizedSourceLabel(s!, lang))}</span> ${escapeXml(localizeCitation(s!.citation, lang))}</li>`)
         .join("")}</ul>
       ${
         onlineLinks.length
-          ? onlineLinks.map((l) => `<p><a href="${l.href}" target="_blank" rel="noreferrer">${escapeXml(l.label)}</a></p>`).join("")
+          ? onlineLinks.map((l) => `<p><a href="${l.href}" target="_blank" rel="noreferrer">${escapeXml(localizeCitation(l.label, lang))}</a></p>`).join("")
           : scans.length
             ? `<p class="muted">${strings.noOnlineLink}</p>`
             : ""
       }
+      ${confirmedScans.length ? `<h3>${strings.scans}</h3>${confirmedScans.map((scan) => scanFigure(scan, person.id)).join("")}` : ""}
       ${
-        scans.length
-          ? `<h3>${strings.scans}</h3>${scans
-              .map((scan) => {
-                const others = scan.personIds
-                  .filter((pid) => pid !== person.id)
-                  .map((pid) => peopleById.get(pid)?.displayName)
-                  .filter(Boolean);
-                return `
-            <figure class="scan">
-              ${scan.kind === "searched-not-found" ? `<figcaption class="search-flag">${strings.searchedNotFound}</figcaption>` : ""}
-              <button type="button" class="scan-btn" data-scan="${scan.id}">
-                <img src="${asset(scan.file)}" alt="${escapeXml(scan.title)}" loading="lazy" />
-              </button>
-              <figcaption>${escapeXml(scan.citation)}</figcaption>
-              ${others.length ? `<p class="shared-scan">${strings.sharedScan}: ${escapeXml(others.join(", "))}</p>` : ""}
-            </figure>`;
-              })
-              .join("")}`
-          : familyOnly
+        searchedScans.length
+          ? `<section class="scan-search"><h3>${strings.searchedScans}</h3><p class="scan-search-note">${escapeXml(searchNote(person.id))}</p>${searchedScans.map((scan) => scanFigure(scan, person.id)).join("")}</section>`
+          : confirmedScans.length || familyOnly
             ? ""
             : `<p class="family-only">${strings.familyOnly}</p>`
       }
@@ -700,13 +872,13 @@ function openLightbox(scanId: string): void {
   lightbox.hidden = false;
   lightbox.innerHTML = `
     <div class="lightbox-bar">
-      <p>${escapeXml(scan.title)}</p>
+      <p>${escapeXml(scanTitle(scan, lang))}</p>
       <button type="button" id="lb-close">${ui().close}</button>
     </div>
     <div class="lightbox-stage" id="lb-stage">
-      <img id="lb-img" src="${asset(scan.file)}" alt="${escapeXml(scan.title)}" />
+      <img id="lb-img" src="${asset(scan.file)}" alt="${escapeXml(scanTitle(scan, lang))}" />
     </div>
-    <p class="lightbox-cite">${escapeXml(scan.citation)}</p>
+    <p class="lightbox-cite">${escapeXml(localizeCitation(scan.citation, lang))}</p>
   `;
   const img = lightbox.querySelector<HTMLImageElement>("#lb-img")!;
   const lbStage = lightbox.querySelector<HTMLElement>("#lb-stage")!;
@@ -817,8 +989,8 @@ function focusPerson(id: string, preferredScale?: number): void {
 }
 
 function initialView(): void {
-  if (window.innerWidth < 820) {
-    focusPerson(data.meta.rootId, 1.08);
+  if (isPhoneLayout()) {
+    focusPerson(data.meta.rootId, 1.2);
     return;
   }
   fitTree();
@@ -826,25 +998,36 @@ function initialView(): void {
 
 function renderLegend(): void {
   const strings = ui();
-  document.querySelector("#legend")!.innerHTML = `
+  const legendHtml = `
     <span class="lg archive"><b>✓</b> ${strings.confirmed}</span>
     <span class="lg family"><b>💬</b> ${strings.family}</span>
     <span class="lg hypothesis"><b>?</b> ${strings.hypothesis}</span>
     <span class="lg collateral">${strings.collateral}</span>
-    <span class="updated">${data.meta.datesNote} · ${data.meta.updated}</span>
+    <span class="updated">${ui().datesNote} · ${data.meta.updated}</span>
   `;
+  document.querySelector("#legend")!.innerHTML = legendHtml;
+  document.querySelector("#legend-sheet")!.innerHTML = legendHtml;
 }
 
 function renderChrome(): void {
   const strings = ui();
-  document.querySelector("h1")!.textContent = data.meta.title;
+  document.querySelector("h1")!.textContent = strings.siteTitle;
+  document.querySelector(".short-title")!.textContent = strings.shortTitle;
+  document.querySelector("#legend-toggle")!.textContent = strings.legendButton;
+  document.querySelector("#more-toggle")!.setAttribute("aria-label", strings.moreMenu);
+  document.querySelector("#search-toggle")!.setAttribute("aria-label", strings.search);
+  document.documentElement.lang = lang;
+  document.title = lang === "en" ? "Nesterenko family tree" : "Родовід Нестеренків";
   document.querySelector(".line-label.paternal")!.textContent = strings.paternalLine;
   document.querySelector(".line-label.maternal")!.textContent = strings.maternalLine;
   searchInput.placeholder = strings.searchPlaceholder;
-  const pdf = document.querySelector<HTMLAnchorElement>("#pdf-link")!;
-  pdf.href = asset(data.meta.pdf);
-  pdf.textContent = strings.downloadPdf;
+  for (const id of ["#pdf-link", "#pdf-link-mobile"]) {
+    const pdf = document.querySelector<HTMLAnchorElement>(id)!;
+    pdf.href = asset(data.meta.pdf);
+    pdf.textContent = strings.downloadPdf;
+  }
   document.querySelector("#lang-toggle")!.textContent = strings.lang;
+  document.querySelector("#lang-toggle-mobile")!.textContent = strings.lang;
   document.querySelector("#mode-tree")!.textContent = strings.treeMode;
   document.querySelector("#mode-list")!.textContent = strings.listMode;
   document.querySelectorAll<HTMLElement>("[data-i18n]").forEach((el) => {
@@ -935,7 +1118,8 @@ function partnerMarkup(person: Person): string {
     .map((partner) => {
       const married = person.spouseIds.includes(partner.id);
       const prefix = married ? (partner.sex === "f" ? strings.andWife : strings.andHusband) : "•";
-      return `<button type="button" class="partner-link" data-goto="${partner.id}">${escapeXml(prefix)} ${escapeXml(partner.displayName)}</button>`;
+      const maiden = maidenNote(partner) ? ` (${maidenNote(partner)})` : "";
+      return `<button type="button" class="partner-link" data-goto="${partner.id}">${escapeXml(prefix)} ${escapeXml(personName(partner, lang))}${escapeXml(maiden)}</button>`;
     })
     .join("");
 }
@@ -982,7 +1166,9 @@ function renderOutlineNode(id: string, skip: Set<string>, walkUp = true): string
         <button type="button" class="outline-open" data-goto="${id}">
           <span class="gen-badge">${generationNumber(id)} ${strings.generationShort}</span>
           <span class="evidence-badge">${evidenceBadge(evidence)}</span>
-          <strong>${escapeXml(person.displayName)}</strong>
+          <strong>${escapeXml(personName(person, lang))}</strong>
+          ${nameSubtitle(person, lang) ? `<span class="outline-maiden">${escapeXml(nameSubtitle(person, lang))}</span>` : ""}
+          ${maidenNote(person) ? `<span class="outline-maiden">${escapeXml(maidenNote(person))}</span>` : ""}
           <span class="outline-rel">${escapeXml(relationLabel(person))}</span>
           ${dates ? `<span class="outline-dates">${escapeXml(dates)}</span>` : ""}
         </button>
@@ -1022,7 +1208,8 @@ function renderList(): void {
         <button type="button" class="outline-open" data-goto="${root.id}">
           <span class="gen-badge">1 ${strings.generationShort}</span>
           <span class="evidence-badge">${evidenceBadge(statusClass(root))}</span>
-          <strong>${escapeXml(root.displayName)}</strong>
+          <strong>${escapeXml(personName(root, lang))}</strong>
+          ${maidenNote(root) ? `<span class="outline-maiden">${escapeXml(maidenNote(root))}</span>` : ""}
           <span class="outline-rel">${escapeXml(relationLabel(root))}</span>
           ${dates ? `<span class="outline-dates">${escapeXml(dates)}</span>` : ""}
         </button>
@@ -1077,7 +1264,7 @@ function setMode(mode: ViewMode, persist = true): void {
 function searchPeople(query: string): Person[] {
   const q = query.trim().toLowerCase();
   if (!q) return [];
-  return data.people.filter((p) => p.searchText.toLowerCase().includes(q)).slice(0, 8);
+  return data.people.filter((p) => searchHaystack(p).includes(q)).slice(0, 8);
 }
 
 function zoomAt(clientX: number, clientY: number, nextScale: number): void {
@@ -1234,14 +1421,31 @@ function bindUi(): void {
   });
   document.querySelector("#zoom-fit")!.addEventListener("click", fitTree);
   document.querySelector("#zoom-root")!.addEventListener("click", () => focusPerson(data.meta.rootId));
-  document.querySelector("#lang-toggle")!.addEventListener("click", () => {
+  const toggleLang = () => {
     lang = lang === "uk" ? "en" : "uk";
+    localStorage.setItem(LANG_KEY, lang);
     renderChrome();
     renderTree();
     if (viewMode === "tree") initialView();
     settleTree();
     if (selectedId) openPerson(selectedId);
     if (viewMode === "list") renderList();
+    document.querySelector<HTMLElement>("#more-menu")!.hidden = true;
+  };
+  document.querySelector("#lang-toggle")!.addEventListener("click", toggleLang);
+  document.querySelector("#lang-toggle-mobile")!.addEventListener("click", toggleLang);
+  document.querySelector("#search-toggle")!.addEventListener("click", () => {
+    document.querySelector(".topbar")!.classList.toggle("search-open");
+    if (document.querySelector(".topbar")!.classList.contains("search-open")) searchInput.focus();
+  });
+  document.querySelector("#more-toggle")!.addEventListener("click", () => {
+    const menu = document.querySelector<HTMLElement>("#more-menu")!;
+    menu.hidden = !menu.hidden;
+    document.querySelector("#more-toggle")!.setAttribute("aria-expanded", String(!menu.hidden));
+  });
+  document.querySelector("#legend-toggle")!.addEventListener("click", () => {
+    const sheet = document.querySelector<HTMLElement>("#legend-sheet")!;
+    sheet.hidden = !sheet.hidden;
   });
   document.querySelector("#mode-tree")!.addEventListener("click", () => setMode("tree"));
   document.querySelector("#mode-list")!.addEventListener("click", () => setMode("list"));
@@ -1255,7 +1459,7 @@ function bindUi(): void {
     searchResults.hidden = false;
     searchResults.innerHTML = hits.length
       ? hits
-          .map((p) => `<li><button type="button" data-goto="${p.id}">${escapeXml(p.displayName)}</button></li>`)
+          .map((p) => `<li><button type="button" data-goto="${p.id}">${escapeXml(personName(p, lang))}</button></li>`)
           .join("")
       : `<li class="empty">${ui().noResults}</li>`;
     searchResults.querySelectorAll<HTMLButtonElement>("[data-goto]").forEach((btn) => {

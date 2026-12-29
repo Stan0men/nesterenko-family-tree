@@ -56,6 +56,9 @@
       "surname": "Нестеренко",
       "givenName": "Олександр",
       "displayName": "Нестеренко Олександр Миколайович",
+      "notesEn": [
+        "8 confirmed generations on the father's side (1782–1990)"
+      ],
       "searchText": "Нестеренко Олександр Миколайович Головна особа"
     },
     {
@@ -131,6 +134,10 @@
       "surname": "Нестеренко",
       "givenName": "Оксана",
       "displayName": "Нестеренко Оксана Миколаївна",
+      "notesEn": [
+        "Oleksandr's sister",
+        "Daughter of Mykola Vasylovych and Nataliia Mykolaivna"
+      ],
       "searchText": "Нестеренко Оксана Миколаївна Рідна сестра"
     },
     {
@@ -232,6 +239,10 @@
       "surname": "Нестеренко",
       "givenName": "Микола",
       "displayName": "Нестеренко Микола Васильович",
+      "notesEn": [
+        "Son of Vasyl Hryhorovych and Lidiia Terentiivna",
+        "Continues the Nesterenko line from the village of Zhydivska Hreblia"
+      ],
       "searchText": "Нестеренко Микола Васильович Батько"
     },
     {
@@ -269,6 +280,10 @@
       "surname": "Нестеренко",
       "givenName": "Наталія",
       "displayName": "Нестеренко Наталія Миколаївна",
+      "notesEn": [
+        "Maiden name: Melnyk",
+        "Daughter of Mykola Andriiovych and Lina Pavlivna"
+      ],
       "searchText": "Нестеренко Наталія Миколаївна Мельник Мати"
     },
     {
@@ -338,6 +353,9 @@
       "surname": "Коваленко",
       "givenName": "Валентина",
       "displayName": "Коваленко Валентина Василівна (дів. Нестеренко)",
+      "notesEn": [
+        "Maiden name: Nesterenko"
+      ],
       "searchText": "Коваленко Валентина Василівна (дів. Нестеренко) Нестеренко Коваленко Тітка по батькові"
     },
     {
@@ -407,6 +425,10 @@
       "surname": "Бабок",
       "givenName": "Алла",
       "displayName": "Бабок Алла Миколаївна",
+      "notesEn": [
+        "Mother's sister (maiden name: Melnyk)",
+        "Daughter of Mykola Andriiovych and Lina Pavlivna"
+      ],
       "searchText": "Бабок Алла Миколаївна Мельник Тітка по матері"
     },
     {
@@ -483,6 +505,9 @@
       "surname": "Нестеренко",
       "givenName": "Василь",
       "displayName": "Нестеренко Василь Григорович",
+      "notesEn": [
+        "1936, village of Chapaievka (now Kalynove) — 27.12.2021"
+      ],
       "searchText": "Нестеренко Василь Григорович Дідусь по батькові"
     },
     {
@@ -519,6 +544,9 @@
       "surname": "Нестеренко",
       "givenName": "Лідія",
       "displayName": "Нестеренко Лідія Терентіївна",
+      "notesEn": [
+        "Maiden name: Satyrenko"
+      ],
       "searchText": "Нестеренко Лідія Терентіївна Сатиренко Бабуся по батькові"
     },
     {
@@ -561,6 +589,10 @@
       "surname": "Вітренко",
       "givenName": "Ганна",
       "displayName": "Вітренко Ганна Григорівна",
+      "notesEn": [
+        "Sister of Vasyl Hryhorovych",
+        "All the sisters are from Chapaievka; surnames are the married surnames"
+      ],
       "searchText": "Вітренко Ганна Григорівна Нестеренко Сестра діда Василя"
     },
     {
@@ -601,6 +633,9 @@
       "surname": "Жвава",
       "givenName": "Галина",
       "displayName": "Жвава Галина Григорівна",
+      "notesEn": [
+        "Sister of Vasyl Hryhorovych"
+      ],
       "searchText": "Жвава Галина Григорівна Нестеренко Сестра діда Василя"
     },
     {
@@ -641,6 +676,9 @@
       "surname": "Третяк",
       "givenName": "Марія",
       "displayName": "Третяк Марія Григорівна",
+      "notesEn": [
+        "Sister of Vasyl Hryhorovych"
+      ],
       "searchText": "Третяк Марія Григорівна Нестеренко Сестра діда Василя"
     },
     {
@@ -680,6 +718,9 @@
       "surname": "Лещенко",
       "givenName": "Тетяна",
       "displayName": "Лещенко Тетяна Григорівна",
+      "notesEn": [
+        "Sister of Vasyl Hryhorovych"
+      ],
       "searchText": "Лещенко Тетяна Григорівна Нестеренко Сестра діда Василя"
     },
     {
@@ -717,6 +758,9 @@
       "surname": "Сатиренко",
       "givenName": "Микола",
       "displayName": "Сатиренко Микола Терентійович",
+      "notesEn": [
+        "Brother of Lidiia Terentiivna"
+      ],
       "searchText": "Сатиренко Микола Терентійович Брат бабусі Лідії"
     },
     {
@@ -754,6 +798,9 @@
       "surname": "Сатиренко",
       "givenName": "Євгенія",
       "displayName": "Сатиренко Євгенія Терентіївна",
+      "notesEn": [
+        "Sister of Lidiia Terentiivna"
+      ],
       "searchText": "Сатиренко Євгенія Терентіївна Сестра бабусі Лідії"
     },
     {
@@ -794,6 +841,10 @@
       "surname": "Сатиренко",
       "givenName": "Любов",
       "displayName": "Сатиренко Любов Терентіївна",
+      "notesEn": [
+        "Liubov Terentiivna (Berehova?, 1948)",
+        "The married surname is marked with a question in the source"
+      ],
       "searchText": "Сатиренко Любов Терентіївна Берегова Люба Сестра бабусі Лідії"
     },
     {
@@ -842,6 +893,10 @@
       "surname": "Мельник",
       "givenName": "Микола",
       "displayName": "Мельник Микола Андрійович",
+      "notesEn": [
+        "From 1961 — Borshchiv sugar plant",
+        "Youngest of the 5 children of Andrii and Kseniia"
+      ],
       "searchText": "Мельник Микола Андрійович Дідусь по матері"
     },
     {
@@ -889,6 +944,9 @@
       "surname": "Мельник",
       "givenName": "Ліна",
       "displayName": "Мельник Ліна Павлівна",
+      "notesEn": [
+        "Maiden name: Makoviichuk"
+      ],
       "searchText": "Мельник Ліна Павлівна Маковійчук Бабуся по матері"
     },
     {
@@ -937,6 +995,11 @@
       "surname": "Прядко",
       "givenName": "Микола",
       "displayName": "Прядко Микола Олексійович",
+      "notesEn": [
+        "Doctor of technical sciences, professor at NUFT",
+        "Cousin of grandfather Mykola through the Mokhnach family",
+        "Related through the Mokhnach family"
+      ],
       "searchText": "Прядко Микола Олексійович Двоюрідний брат діда"
     },
     {
@@ -978,6 +1041,9 @@
       "surname": "Мельник",
       "givenName": "Євгенія",
       "displayName": "Мельник Євгенія Андріївна",
+      "notesEn": [
+        "Husband: Ivan Nevidomskyi"
+      ],
       "searchText": "Мельник Євгенія Андріївна Женя Сестра діда Миколи"
     },
     {
@@ -990,7 +1056,7 @@
       "death": null,
       "places": [],
       "notes": [
-        "Чоловік Євгенії (Жені) Андріївни"
+        "Чоловік Євгенії Андріївни"
       ],
       "role": "Чоловік Євгенії Андріївни",
       "generationLabel": "III · чоловік сестри діда",
@@ -1014,6 +1080,9 @@
       "surname": "Невідомський",
       "givenName": "Іван",
       "displayName": "Невідомський Іван",
+      "notesEn": [
+        "Husband of Yevheniia Andriivna"
+      ],
       "searchText": "Невідомський Іван Чоловік Євгенії Андріївни"
     },
     {
@@ -1053,6 +1122,9 @@
       "surname": "Мельник",
       "givenName": "Марія",
       "displayName": "Мельник Марія Андріївна",
+      "notesEn": [
+        "Married surname: Kovalchuk"
+      ],
       "searchText": "Мельник Марія Андріївна Ковальчук Маруся Сестра діда Миколи"
     },
     {
@@ -1211,7 +1283,7 @@
       "death": null,
       "places": [],
       "notes": [
-        "Син Марії (Марусі) Андріївни"
+        "Син Марії Андріївни"
       ],
       "role": "Двоюрідний брат матері",
       "generationLabel": "II · двоюрідний брат матері",
@@ -1233,6 +1305,9 @@
       "surname": "Ковальчук",
       "givenName": "Ігор",
       "displayName": "Ковальчук Ігор Олександрович",
+      "notesEn": [
+        "Son of Mariia Andriivna"
+      ],
       "searchText": "Ковальчук Ігор Олександрович Двоюрідний брат матері"
     },
     {
@@ -1248,7 +1323,7 @@
       "death": null,
       "places": [],
       "notes": [
-        "Син Марії (Марусі) Андріївни"
+        "Син Марії Андріївни"
       ],
       "role": "Двоюрідний брат матері",
       "generationLabel": "II · двоюрідний брат матері",
@@ -1270,6 +1345,9 @@
       "surname": "Ковальчук",
       "givenName": "Костянтин",
       "displayName": "Ковальчук Костянтин Олександрович",
+      "notesEn": [
+        "Son of Mariia Andriivna"
+      ],
       "searchText": "Ковальчук Костянтин Олександрович Двоюрідний брат матері"
     },
     {
@@ -1656,6 +1734,9 @@
       "surname": "Нестеренко",
       "givenName": "Григорій",
       "displayName": "Нестеренко Григорій Климович",
+      "notesEn": [
+        "Hryhorii's godmother (1910): Zina (Zinoviia), married surname Kyzyma"
+      ],
       "searchText": "Нестеренко Григорій Климович Прадід (4-те покоління по батькові)"
     },
     {
@@ -1697,6 +1778,9 @@
       "id": "maryna-pylypivna",
       "givenName": "Марина",
       "displayName": "Марина Пилипівна",
+      "notesEn": [
+        "Maryna Pylypivna's maiden name is still unknown"
+      ],
       "searchText": "Марина Пилипівна Нестеренко Прабабуся (4-те покоління по батькові)"
     },
     {
@@ -1779,6 +1863,9 @@
       "surname": "Даценко",
       "givenName": "Олександра",
       "displayName": "Даценко Олександра Кононівна",
+      "notesEn": [
+        "The Datsenko family were local to Zhydivska Hreblia"
+      ],
       "searchText": "Даценко Олександра Кононівна Сатиренко Прабабуся (4-те покоління по батькові)"
     },
     {
@@ -1824,6 +1911,11 @@
       "surname": "Мельник",
       "givenName": "Андрій",
       "displayName": "Мельник Андрій",
+      "notesEn": [
+        "They lived at Hamarnia (opposite the DOSAAF driving school)",
+        "Children (1922–34): Yevheniia, Mariia, Hryhorii, Andrii, Mykola",
+        "Hypothesis, 1913: Andrii Hryhorovych Melnyk (age 18, ~1895) was still unmarried in 1913, which fits the children's years. Needs checking."
+      ],
       "searchText": "Мельник Андрій Прадід (4-те покоління по матері)"
     },
     {
@@ -1876,6 +1968,10 @@
       "surname": "Мохнач",
       "givenName": "Ксенія",
       "displayName": "Мохнач Ксенія Іванівна",
+      "notesEn": [
+        "Sisters: Horpyna and Priadko's mother",
+        "In the 1913 confession list the Mokhnach households were searched on folios 354–358; Kseniia and Horpyna were not found there."
+      ],
       "searchText": "Мохнач Ксенія Іванівна Мельник баба Сянька Сянька Прабабуся (4-те покоління по матері)"
     },
     {
@@ -1914,6 +2010,9 @@
       "surname": "Маковійчук",
       "givenName": "Павло",
       "displayName": "Маковійчук Павло",
+      "notesEn": [
+        "Father of Lina Pavlivna Melnyk (25.09.1937)"
+      ],
       "searchText": "Маковійчук Павло Прадід (4-те покоління по матері)"
     },
     {
@@ -1954,6 +2053,9 @@
       "id": "oleksandra-makoviichuk",
       "givenName": "Олександра",
       "displayName": "Олександра",
+      "notesEn": [
+        "Mother of Lina Pavlivna Melnyk (25.09.1937)"
+      ],
       "searchText": "Олександра Маковійчук бабуся Шура Шура Прабабуся (4-те покоління по матері)"
     },
     {
@@ -1997,6 +2099,11 @@
       "surname": "Прядко",
       "givenName": "Олексій",
       "displayName": "Прядко Олексій",
+      "notesEn": [
+        "Father of Mykola Oleksiiovych Priadko",
+        "Wife — full sister of Kseniia Ivanivna Mokhnach (name unknown)",
+        "Hypothesis: in the 1913 confession list, household No. 73, son Oleksii (age 24, ~1889) of Tymofii Romanovych Priadko was still unmarried in 1913. Needs checking."
+      ],
       "searchText": "Прядко Олексій Батько Миколи Прядка"
     },
     {
@@ -2036,6 +2143,10 @@
       "surname": "Мохнач",
       "givenName": "[ім’я невідоме]",
       "displayName": "Мохнач [ім’я невідоме]",
+      "notesEn": [
+        "Wife of Oleksii Priadko — full sister of Kseniia Ivanivna Mokhnach (name unknown)",
+        "Mother of Mykola Oleksiiovych Priadko"
+      ],
       "searchText": "Мохнач [ім’я невідоме] Прядко Сестра Ксенії, мати М. О. Прядка"
     },
     {
@@ -2082,6 +2193,10 @@
       "surname": "Мохнач",
       "givenName": "Горпина",
       "displayName": "Мохнач Горпина Іванівна",
+      "notesEn": [
+        "Full sister of Kseniia and of M. O. Priadko's mother",
+        "In the 1913 confession list the Mokhnach households were searched on folios 354–358; Kseniia and Horpyna were not found there."
+      ],
       "searchText": "Мохнач Горпина Іванівна Сестра Ксенії"
     },
     {
@@ -2133,6 +2248,10 @@
       "surname": "Нестеренко",
       "givenName": "Климент",
       "displayName": "Нестеренко Климент Маркіянович",
+      "notesEn": [
+        "Marriage about 1900–1909",
+        "Klyment's godparents: Yefym Kucher, Nataliia Borysenko"
+      ],
       "searchText": "Нестеренко Климент Маркіянович Клим Прапрадід (5-те покоління по батькові)"
     },
     {
@@ -2145,7 +2264,7 @@
       "death": null,
       "places": [],
       "notes": [
-        "Дружина Климента (Клима) Маркіяновича",
+        "Дружина Климента Маркіяновича",
         "Мати Григорія Климовича"
       ],
       "role": "Прапрабабуся (5-те покоління по батькові)",
@@ -2171,6 +2290,10 @@
       "id": "ahrypyna",
       "givenName": "Агрипина",
       "displayName": "Агрипина Федорівна",
+      "notesEn": [
+        "Wife of Klyment Markiianovych",
+        "Mother of Hryhorii Klymovych"
+      ],
       "searchText": "Агрипина Федорівна Нестеренко Прапрабабуся (5-те покоління по батькові)"
     },
     {
@@ -2212,6 +2335,9 @@
       "surname": "Нестеренко",
       "givenName": "Сила",
       "displayName": "Нестеренко Сила Маркіянович",
+      "notesEn": [
+        "sprava 597, folio 224"
+      ],
       "searchText": "Нестеренко Сила Маркіянович Брат Климента"
     },
     {
@@ -2258,6 +2384,11 @@
       "surname": "Нестеренко",
       "givenName": "Зіновія",
       "displayName": "Нестеренко Зіновія Маркіянівна",
+      "notesEn": [
+        "sprava 2833",
+        "married surname Kyzyma",
+        "godmother of Hryhorii (1910)"
+      ],
       "searchText": "Нестеренко Зіновія Маркіянівна Кизима Зіна Сестра Климента"
     },
     {
@@ -2272,7 +2403,7 @@
         "м. Полонне"
       ],
       "notes": [
-        "Батько Ксенії («баби Сяньки»), Горпини та сестри — матері М. О. Прядка",
+        "Батько Ксенії, Горпини та сестри — матері М. О. Прядка",
         "У СР 1913 р. Петропавл. ц. — 4 двори Мохначів",
         "Пошук Ксенії та Горпини серед дворів Мохначів 1913 р. (арк. 354–358) і в покажчику Покровської парафії (арк. 590): не знайдено."
       ],
@@ -2305,6 +2436,11 @@
       "surname": "Мохнач",
       "givenName": "Іван",
       "displayName": "Мохнач Іван",
+      "notesEn": [
+        "Father of Kseniia, Horpyna, and the sister who was M. O. Priadko's mother",
+        "In the 1913 confession list of the Peter and Paul church — 4 Mokhnach households",
+        "Search for Kseniia and Horpyna among the Mokhnach households of 1913 (folios 354–358) and in the Pokrovska parish index (folio 590): not found."
+      ],
       "searchText": "Мохнач Іван Батько Ксенії, Горпини та матері Прядка"
     },
     {
@@ -2350,6 +2486,11 @@
       "surname": "Прядко",
       "givenName": "Тимофій",
       "displayName": "Прядко Тимофій Романович",
+      "notesEn": [
+        "Age 55, household No. 73, Polonne (1913 confession list)",
+        "Son Oleksii (age 24, ~1889, still unmarried in 1913), Vasyl (18), Avksentii (14)",
+        "Needs checking"
+      ],
       "searchText": "Прядко Тимофій Романович Гіпотетичний батько Олексія Прядка"
     },
     {
@@ -2387,6 +2528,10 @@
       "surname": "Прядко",
       "givenName": "Василь",
       "displayName": "Прядко Василь",
+      "notesEn": [
+        "Vasyl (18) — son of Tymofii Romanovych in the 1913 confession list, household No. 73",
+        "Needs checking"
+      ],
       "searchText": "Прядко Василь Син Тимофія Прядка (гіпотеза)"
     },
     {
@@ -2424,6 +2569,10 @@
       "surname": "Прядко",
       "givenName": "Авксентій",
       "displayName": "Прядко Авксентій",
+      "notesEn": [
+        "Avksentii (14) — son of Tymofii Romanovych in the 1913 confession list, household No. 73",
+        "Needs checking"
+      ],
       "searchText": "Прядко Авксентій Син Тимофія Прядка (гіпотеза)"
     },
     {
@@ -2472,6 +2621,11 @@
       "surname": "Мельник",
       "givenName": "Григорій",
       "displayName": "Мельник Григорій Осипович(?)",
+      "notesEn": [
+        "Age 59, household No. 160, Polonne (1913 confession list)",
+        "Patronymic in the source: Osypovych(?)",
+        "Son Andrii (age 18, ~1895, unmarried in 1913) — children 1922–1934: plausible"
+      ],
       "searchText": "Мельник Григорій Осипович(?) Гіпотетичний батько Андрія Мельника"
     },
     {
@@ -2518,6 +2672,10 @@
       "id": "akylyna",
       "givenName": "Акилина",
       "displayName": "Акилина Семенівна",
+      "notesEn": [
+        "Age 57, household No. 160, Polonne (1913 confession list)",
+        "Wife of Hryhorii Osypovych(?)"
+      ],
       "searchText": "Акилина Семенівна Мельник Гіпотетична мати Андрія Мельника"
     },
     {
@@ -2569,6 +2727,10 @@
       "surname": "Нестеренко",
       "givenName": "Маркіян",
       "displayName": "Нестеренко Маркіян Андрійович",
+      "notesEn": [
+        "Age 2 in 1842, age 19 in 1859",
+        "Children (metric books): Klyment (1875), Syla (1876), Zina / Zinoviia (1885)"
+      ],
       "searchText": "Нестеренко Маркіян Андрійович пра3дід (6-те покоління по батькові)"
     },
     {
@@ -2609,6 +2771,9 @@
       "id": "mariia-ihnativna",
       "givenName": "Марія",
       "displayName": "Марія Ігнатівна",
+      "notesEn": [
+        "Wife of Markiian Andriiovych"
+      ],
       "searchText": "Марія Ігнатівна Нестеренко пра3бабуся (6-те покоління по батькові)"
     },
     {
@@ -2655,6 +2820,11 @@
       "surname": "Нестеренко",
       "givenName": "Михайло",
       "displayName": "Нестеренко Михайло Андрійович",
+      "notesEn": [
+        "Age 11 in 1859",
+        "Wife Varvara Dmytrivna",
+        "Daughter Paraskeva (born 16.10.1885 O.S.)"
+      ],
       "searchText": "Нестеренко Михайло Андрійович Брат Маркіяна"
     },
     {
@@ -2690,6 +2860,9 @@
       "id": "varvara-dmytrivna",
       "givenName": "Варвара",
       "displayName": "Варвара Дмитрівна",
+      "notesEn": [
+        "Wife of Mykhailo Andriiovych"
+      ],
       "searchText": "Варвара Дмитрівна Нестеренко Дружина Михайла Андрійовича"
     },
     {
@@ -2728,6 +2901,9 @@
       "surname": "Нестеренко",
       "givenName": "Параскева",
       "displayName": "Нестеренко Параскева",
+      "notesEn": [
+        "Daughter of Mykhailo Andriiovych and Varvara Dmytrivna"
+      ],
       "searchText": "Нестеренко Параскева Дочка Михайла Андрійовича"
     },
     {
@@ -2769,6 +2945,9 @@
       "surname": "Нестеренко",
       "givenName": "Антоній",
       "displayName": "Нестеренко Антоній",
+      "notesEn": [
+        "Other children of Andrii Yakovych (1859)"
+      ],
       "searchText": "Нестеренко Антоній Брат Маркіяна"
     },
     {
@@ -2810,6 +2989,9 @@
       "surname": "Нестеренко",
       "givenName": "Синклітікія",
       "displayName": "Нестеренко Синклітікія",
+      "notesEn": [
+        "Other children of Andrii Yakovych (1859)"
+      ],
       "searchText": "Нестеренко Синклітікія Сестра Маркіяна"
     },
     {
@@ -2851,6 +3033,9 @@
       "surname": "Нестеренко",
       "givenName": "Іоанн",
       "displayName": "Нестеренко Іоанн",
+      "notesEn": [
+        "Other children of Andrii Yakovych (1859)"
+      ],
       "searchText": "Нестеренко Іоанн Брат Маркіяна"
     },
     {
@@ -2892,6 +3077,9 @@
       "surname": "Нестеренко",
       "givenName": "Євфросинія",
       "displayName": "Нестеренко Євфросинія",
+      "notesEn": [
+        "Other children of Andrii Yakovych (1859)"
+      ],
       "searchText": "Нестеренко Євфросинія Сестра Маркіяна"
     },
     {
@@ -2933,6 +3121,9 @@
       "surname": "Нестеренко",
       "givenName": "Феодосій",
       "displayName": "Нестеренко Феодосій",
+      "notesEn": [
+        "Other children of Andrii Yakovych (1859)"
+      ],
       "searchText": "Нестеренко Феодосій Брат Маркіяна"
     },
     {
@@ -2983,13 +3174,21 @@
       "surname": "Нестеренко",
       "givenName": "Андрій",
       "displayName": "Нестеренко Андрій Якович",
+      "notesEn": [
+        "Age 28 in 1842",
+        "In the 1859 confession list the patronymic is written by mistake as Ivanov; age 48",
+        "Sons: Markiian and brothers and sisters"
+      ],
       "searchText": "Нестеренко Андрій Якович пра4дід (7-ме покоління по батькові)"
     },
     {
       "patronymic": "Андріївна",
       "maidenName": null,
       "marriedSurname": "Нестеренко",
-      "aliases": [],
+      "aliases": [
+        "Марина",
+        "Марія / Марина"
+      ],
       "sex": "f",
       "birth": {
         "display": "~1818",
@@ -3029,9 +3228,13 @@
       "living": null,
       "highlight": false,
       "id": "mariia-maryna",
-      "givenName": "Марія / Марина",
-      "displayName": "Марія / Марина Андріївна",
-      "searchText": "Марія / Марина Андріївна Нестеренко пра4бабуся (7-ме покоління по батькові)"
+      "givenName": "Марія",
+      "displayName": "Марія Андріївна",
+      "notesEn": [
+        "Age 24 in 1842, age 41 in 1859",
+        "Wife of Andrii Yakovych"
+      ],
+      "searchText": "Марія Андріївна Нестеренко Марина Марія / Марина пра4бабуся (7-ме покоління по батькові)"
     },
     {
       "patronymic": "Якович",
@@ -3078,6 +3281,11 @@
       "surname": "Нестеренко",
       "givenName": "Нестор",
       "displayName": "Нестеренко Нестор Якович",
+      "notesEn": [
+        "Age 24 in 1842, age 43 in 1859",
+        "Wife: Mariana Pylypivna (age 38 in 1859)",
+        "Sons (1859): Makarii (15), Hryhorii (6), Stefan (3)"
+      ],
       "searchText": "Нестеренко Нестор Якович Брат Андрія Яковича"
     },
     {
@@ -3117,6 +3325,10 @@
       "id": "mariana-pylypivna",
       "givenName": "Маріана",
       "displayName": "Маріана Пилипівна",
+      "notesEn": [
+        "Age 38 in 1859",
+        "Wife of Nestor Yakovych"
+      ],
       "searchText": "Маріана Пилипівна Нестеренко Дружина Нестора Яковича"
     },
     {
@@ -3155,6 +3367,10 @@
       "surname": "Нестеренко",
       "givenName": "Макарій",
       "displayName": "Нестеренко Макарій",
+      "notesEn": [
+        "Age 15 in 1859",
+        "Son of Nestor Yakovych"
+      ],
       "searchText": "Нестеренко Макарій Син Нестора Яковича"
     },
     {
@@ -3193,6 +3409,10 @@
       "surname": "Нестеренко",
       "givenName": "Григорій",
       "displayName": "Нестеренко Григорій",
+      "notesEn": [
+        "Age 6 in 1859",
+        "Son of Nestor Yakovych"
+      ],
       "searchText": "Нестеренко Григорій Син Нестора Яковича"
     },
     {
@@ -3231,6 +3451,10 @@
       "surname": "Нестеренко",
       "givenName": "Стефан",
       "displayName": "Нестеренко Стефан",
+      "notesEn": [
+        "Age 3 in 1859",
+        "Son of Nestor Yakovych"
+      ],
       "searchText": "Нестеренко Стефан Син Нестора Яковича"
     },
     {
@@ -3276,6 +3500,11 @@
       "surname": "Нестеренко",
       "givenName": "Яків",
       "displayName": "Нестеренко Яків",
+      "notesEn": [
+        "Age 60, widower in 1842",
+        "Earliest ancestor found",
+        "Sons: Andrii (~1811–1814) and Nestor (~1816–1818)"
+      ],
       "searchText": "Нестеренко Яків пра5дід (8-ме покоління по батькові)"
     }
   ],
@@ -3386,7 +3615,7 @@
       "id": "crop_1875_klyment_markiyanovych_nesterenko",
       "file": "scans/crop_1875_klyment_markiyanovych_nesterenko.jpg",
       "title": "Народження Климента Маркіяновича",
-      "citation": "ЦДІАК, спр. 597, арк. 167, запис №9. Народження Климента (Клима) Маркіяновича, 24.01.1875 ст. ст.",
+      "citation": "ЦДІАК, спр. 597, арк. 167, запис №9. Народження Климента Маркіяновича, 24.01.1875 ст. ст.",
       "kind": "archive",
       "personIds": [
         "klyment",

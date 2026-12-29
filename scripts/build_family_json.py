@@ -10,6 +10,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from notes_en import NOTES_EN
+
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "family.json"
 
@@ -500,7 +502,7 @@ people = [
         surname="Невідомський",
         givenName="Іван",
         sex="m",
-        notes=["Чоловік Євгенії (Жені) Андріївни"],
+        notes=["Чоловік Євгенії Андріївни"],
         role="Чоловік Євгенії Андріївни",
         generationLabel="III · чоловік сестри діда",
         status="family",
@@ -600,7 +602,7 @@ people = [
         patronymic="Олександрович",
         sex="m",
         birth={"display": "1947", "year": 1947},
-        notes=["Син Марії (Марусі) Андріївни"],
+        notes=["Син Марії Андріївни"],
         role="Двоюрідний брат матері",
         generationLabel="II · двоюрідний брат матері",
         status="family",
@@ -616,7 +618,7 @@ people = [
         patronymic="Олександрович",
         sex="m",
         birth={"display": "10.03.1951", "year": 1951},
-        notes=["Син Марії (Марусі) Андріївни"],
+        notes=["Син Марії Андріївни"],
         role="Двоюрідний брат матері",
         generationLabel="II · двоюрідний брат матері",
         status="family",
@@ -1045,7 +1047,7 @@ people = [
         patronymic="Федорівна",
         marriedSurname="Нестеренко",
         sex="f",
-        notes=["Дружина Климента (Клима) Маркіяновича", "Мати Григорія Климовича"],
+        notes=["Дружина Климента Маркіяновича", "Мати Григорія Климовича"],
         role="Прапрабабуся (5-те покоління по батькові)",
         generationLabel="Прапрабабуся (5-те покоління по батькові)",
         status="archive",
@@ -1110,7 +1112,7 @@ people = [
         sex="m",
         places=["м. Полонне"],
         notes=[
-            "Батько Ксенії («баби Сяньки»), Горпини та сестри — матері М. О. Прядка",
+            "Батько Ксенії, Горпини та сестри — матері М. О. Прядка",
             "У СР 1913 р. Петропавл. ц. — 4 двори Мохначів",
             "Пошук Ксенії та Горпини серед дворів Мохначів 1913 р. (арк. 354–358) і в покажчику Покровської парафії (арк. 590): не знайдено.",
         ],
@@ -1432,7 +1434,8 @@ people = [
     ),
     person(
         id="mariia-maryna",
-        givenName="Марія / Марина",
+        givenName="Марія",
+        aliases=["Марина", "Марія / Марина"],
         patronymic="Андріївна",
         marriedSurname="Нестеренко",
         sex="f",
@@ -1581,6 +1584,12 @@ for p in people:
     if p["id"] == "nadiia-babok":
         p["displayName"] = "Бабок Надія Ігорівна"
     aliases = list(p.get("aliases") or [])
+    notes = p.get("notes") or []
+    if notes:
+        english = NOTES_EN.get(p["id"])
+        if not english or len(english) != len(notes):
+            raise SystemExit(f"notes_en mismatch for {p['id']}")
+        p["notesEn"] = english
     p["searchText"] = " ".join(
         x
         for x in [
@@ -1700,7 +1709,7 @@ scans = [
         "id": "crop_1875_klyment_markiyanovych_nesterenko",
         "file": "scans/crop_1875_klyment_markiyanovych_nesterenko.jpg",
         "title": "Народження Климента Маркіяновича",
-        "citation": "ЦДІАК, спр. 597, арк. 167, запис №9. Народження Климента (Клима) Маркіяновича, 24.01.1875 ст. ст.",
+        "citation": "ЦДІАК, спр. 597, арк. 167, запис №9. Народження Климента Маркіяновича, 24.01.1875 ст. ст.",
         "kind": "archive",
         "personIds": ["klyment", "markiian", "mariia-ihnativna"],
     },

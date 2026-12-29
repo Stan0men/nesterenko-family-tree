@@ -23,6 +23,7 @@ export interface Person {
   death: DateFact | null;
   places: string[];
   notes: string[];
+  notesEn?: string[];
   role: string | null;
   generationLabel: string | null;
   status: PersonStatus;
