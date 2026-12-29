@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Build data/family.json from facts extracted from the source HTML tree.
+"""Build data/family.json from the source HTML tree and later family accounts.
 
-Every name, date, place, note and hypothesis is taken from
-site_bundle/rodovid_nesterenko_full.html. Nothing is invented.
+Names, dates, places, notes and hypotheses from the HTML stay as recorded.
+People added later are included only when a family account names them.
+Nothing is invented: unknown surnames, patronymics and dates stay empty.
 """
 from __future__ import annotations
 
@@ -138,9 +139,11 @@ people = [
     ),
     person(
         id="valentyna-vasylivna",
-        surname="Нестеренко",
+        surname="Коваленко",
         givenName="Валентина",
         patronymic="Василівна",
+        maidenName="Нестеренко",
+        marriedSurname="Коваленко",
         sex="f",
         notes=["Дівоче прізвище: Нестеренко"],
         role="Тітка по батькові",
@@ -150,7 +153,7 @@ people = [
         line="collateral",
         fatherId="vasyl",
         motherId="lidiia",
-        sourceIds=["family-account"],
+        sourceIds=["family-account", "oleksandr-2026-12-29"],
     ),
     person(
         id="alla",
@@ -608,6 +611,88 @@ people = [
         line="collateral",
         fatherId="andrii-andriiovych",
         sourceIds=["family-account"],
+    ),
+    # --- cousins named by Oleksandr, 29.12.2026; dates unknown ---
+    person(
+        id="kateryna-viktorivna",
+        surname="Мельник",
+        givenName="Катерина",
+        patronymic="Вікторівна",
+        sex="f",
+        role="Троюрідна сестра по матері",
+        generationLabel="I · троюрідна сестра по матері",
+        status="family",
+        branch="maternal",
+        line="collateral",
+        fatherId="viktor-melnyk",
+        sourceIds=["oleksandr-2026-12-29"],
+    ),
+    person(
+        id="mykhailo-viktorovych",
+        surname="Мельник",
+        givenName="Михайло",
+        patronymic="Вікторович",
+        sex="m",
+        role="Троюрідний брат по матері",
+        generationLabel="I · троюрідний брат по матері",
+        status="family",
+        branch="maternal",
+        line="collateral",
+        fatherId="viktor-melnyk",
+        sourceIds=["oleksandr-2026-12-29"],
+    ),
+    person(
+        id="kateryna-babok",
+        surname="Бабок",
+        givenName="Катерина",
+        sex="f",
+        role="Двоюрідна сестра по матері",
+        generationLabel="I · двоюрідна сестра по матері",
+        status="family",
+        branch="maternal",
+        line="collateral",
+        motherId="alla",
+        sourceIds=["oleksandr-2026-12-29"],
+    ),
+    person(
+        id="nadiia-babok",
+        surname="Бабок",
+        givenName="Надія",
+        sex="f",
+        role="Двоюрідна сестра по матері",
+        generationLabel="I · двоюрідна сестра по матері",
+        status="family",
+        branch="maternal",
+        line="collateral",
+        motherId="alla",
+        sourceIds=["oleksandr-2026-12-29"],
+    ),
+    person(
+        id="oleksandr-kovalenko",
+        surname="Коваленко",
+        givenName="Олександр",
+        sex="m",
+        role="Двоюрідний брат по батькові",
+        generationLabel="I · двоюрідний брат по батькові",
+        status="family",
+        branch="paternal",
+        line="collateral",
+        motherId="valentyna-vasylivna",
+        sourceIds=["oleksandr-2026-12-29"],
+    ),
+    person(
+        id="olena-kovalenko",
+        surname="Коваленко",
+        givenName="Олена",
+        aliases=["Лена"],
+        sex="f",
+        role="Двоюрідна сестра по батькові",
+        generationLabel="I · двоюрідна сестра по батькові",
+        status="family",
+        branch="paternal",
+        line="collateral",
+        motherId="valentyna-vasylivna",
+        sourceIds=["oleksandr-2026-12-29"],
     ),
     # --- great-grandparents ---
     person(
@@ -1398,6 +1483,16 @@ def display_name(p):
 
 for p in people:
     p["displayName"] = display_name(p)
+    if p["id"] == "valentyna-vasylivna":
+        p["displayName"] = "Коваленко Валентина Василівна (дів. Нестеренко)"
+    if p["id"] == "oleksandr-kovalenko":
+        p["displayName"] = "Олександр Коваленко"
+    if p["id"] == "olena-kovalenko":
+        p["displayName"] = "Олена (Лена) Коваленко"
+    if p["id"] == "kateryna-babok":
+        p["displayName"] = "Катерина Бабок"
+    if p["id"] == "nadiia-babok":
+        p["displayName"] = "Надія Бабок"
     aliases = list(p.get("aliases") or [])
     p["searchText"] = " ".join(
         x
@@ -1431,6 +1526,12 @@ sources = [
         "type": "family",
         "label": "Родинна розповідь",
         "citation": "Родинні дані — від Наталії Миколаївни Нестеренко (дів. Мельник), родичів і самого Олександра.",
+    },
+    {
+        "id": "oleksandr-2026-12-29",
+        "type": "family",
+        "label": "Родинна розповідь",
+        "citation": "слова Олександра, 29.12.2026",
     },
     {
         "id": "cdiak-636",

@@ -166,6 +166,11 @@ const RELATION_EN: Record<string, string> = {
   "Брат діда Миколи": "Brother of grandfather Mykola",
   "Двоюрідний брат матері": "Cousin of the mother",
   "Двоюрідна сестра матері": "Cousin of the mother",
+  "Двоюрідний брат по батькові": "Cousin on the father's side",
+  "Двоюрідна сестра по батькові": "Cousin on the father's side",
+  "Двоюрідна сестра по матері": "Cousin on the mother's side",
+  "Троюрідний брат по матері": "Second cousin on the mother's side",
+  "Троюрідна сестра по матері": "Second cousin on the mother's side",
   "Прадід (4-те покоління по батькові)": "Great-grandfather (4th generation, paternal line)",
   "Прабабуся (4-те покоління по батькові)": "Great-grandmother (4th generation, paternal line)",
   "Прадід (4-те покоління по матері)": "Great-grandfather (4th generation, maternal line)",
@@ -350,8 +355,8 @@ function renderTree(): void {
         <g clip-path="url(#clip-${person.id})">
         <text class="role" x="10" y="16">${evidenceBadge(evidence)} ${escapeXml(relationLabel(person))}</text>
         <text class="name" x="10" y="36">${escapeXml(person.surname ? `${person.surname}` : person.givenName)}</text>
-        <text class="given" x="10" y="52">${escapeXml(person.surname ? `${person.givenName}${person.patronymic ? " " + person.patronymic : ""}` : (person.patronymic ?? person.aliases[0] ?? ""))}</text>
-        <text class="dates" x="10" y="66">${escapeXml(dates || person.places[0] || "")}</text>
+        <text class="given" x="10" y="52">${escapeXml(person.surname ? `${person.givenName}${person.aliases[0] ? " (" + person.aliases[0] + ")" : ""}${person.patronymic ? " " + person.patronymic : ""}` : (person.aliases[0] ?? person.patronymic ?? ""))}</text>
+        <text class="dates" x="10" y="66">${escapeXml(dates || person.places[0] || (person.maidenName && person.surname && person.maidenName !== person.surname ? `дів. ${person.maidenName}` : ""))}</text>
         </g>
       </g>
     `);
@@ -772,7 +777,8 @@ const LIST_GROUPS: { title: string; ids: string[] }[] = [
       "ioann", "yevfrosyniia", "feodosii", "klyment", "ahrypyna", "syla", "zina",
       "hryhorii-klymovych", "maryna-pylypivna", "vasyl", "hanna-hryhorivna",
       "halyna-hryhorivna", "mariia-hryhorivna", "tetiana-hryhorivna",
-      "mykola-vasylovych", "anatolii", "valentyna-vasylivna", "oleksandr", "oksana",
+      "mykola-vasylovych", "anatolii", "valentyna-vasylivna",
+      "oleksandr-kovalenko", "olena-kovalenko", "oleksandr", "oksana",
     ],
   },
   {
@@ -788,8 +794,9 @@ const LIST_GROUPS: { title: string; ids: string[] }[] = [
       "hryhorii-osypovych", "akylyna", "andrii-melnyk", "zhenia", "ivan-nevidomskyi",
       "dmytro-nevidomskyi", "oleksandr-nevidomskyi", "marusia", "ihor-kovalchuk",
       "kostiantyn-kovalchuk", "hrysha", "volodymyr-melnyk", "ruslan-melnyk",
-      "andrii-andriiovych", "viktor-melnyk", "valentyna-andriivna", "mykola-melnyk",
-      "nataliia", "alla",
+      "andrii-andriiovych", "viktor-melnyk", "kateryna-viktorivna", "mykhailo-viktorovych",
+      "valentyna-andriivna", "mykola-melnyk",
+      "nataliia", "alla", "kateryna-babok", "nadiia-babok",
     ],
   },
   {

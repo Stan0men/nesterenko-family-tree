@@ -93,7 +93,11 @@ const ROWS: { left: string[]; right: string[]; center?: string[] }[] = [
       "valentyna-andriivna",
     ],
   },
-  { left: [], right: [], center: ["oleksandr", "oksana"] },
+  {
+    left: ["oleksandr-kovalenko", "olena-kovalenko"],
+    right: ["kateryna-babok", "nadiia-babok", "kateryna-viktorivna", "mykhailo-viktorovych"],
+    center: ["oleksandr", "oksana"],
+  },
 ];
 
 export interface TreeBounds {
