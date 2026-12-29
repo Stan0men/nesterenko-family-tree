@@ -149,8 +149,8 @@ app.innerHTML = `
       <div class="zoom-controls">
         <button type="button" id="zoom-in" data-i18n-title="zoomIn">+</button>
         <button type="button" id="zoom-out" data-i18n-title="zoomOut">−</button>
-        <button type="button" id="zoom-fit" data-i18n-title="fit">⤢</button>
-        <button type="button" id="zoom-root" data-i18n-title="reset">◎</button>
+        <button type="button" id="zoom-fit" data-i18n-title="fullscreen">⤢</button>
+        <button type="button" id="zoom-root" data-i18n-title="fit">◎</button>
       </div>
       <p class="hint" data-i18n="hint"></p>
     </main>
@@ -418,7 +418,8 @@ function branchClass(level: Evidence, extra = ""): string {
 }
 
 function linePath(x1: number, y1: number, x2: number, y2: number, level: Evidence, extra = "", attrs = ""): string {
-  return `<path class="${branchClass(level, extra)}" pathLength="1" ${attrs} d="M ${x1} ${y1} L ${x2} ${y2}" />`;
+  const delay = 0.28 + ((layout.height - Math.min(y1, y2)) / Math.max(layout.height, 1)) * 1.7;
+  return `<path class="${branchClass(level, extra)}" pathLength="1" style="animation-delay:${delay.toFixed(2)}s" ${attrs} d="M ${x1} ${y1} L ${x2} ${y2}" />`;
 }
 
 const drawnBuses: { y: number; x1: number; x2: number; family: string }[] = [];
@@ -616,7 +617,7 @@ function renderTree(): void {
     const dates = datesLine(person);
     const evidence = statusClass(person);
     const fromTrunk = rowYs.length - 1 - rowYs.indexOf(node.y);
-    const delay = (prefersSimpleIntro() ? 280 : 720) + fromTrunk * (prefersSimpleIntro() ? 40 : 90);
+    const delay = (prefersReducedMotion() ? 180 : 420) + fromTrunk * (prefersReducedMotion() ? 90 : 240);
     cards.push(`
       <g class="node ${evidence} ${person.highlight ? "root" : ""} ${person.line === "collateral" || person.line === "sibling" || person.line === "spouse" ? "collateral" : ""}"
          data-id="${person.id}" transform="translate(${node.x} ${node.y})" style="--delay:${delay}ms">
@@ -720,12 +721,8 @@ function prefersSimpleIntro(): boolean {
 function startBloom(): void {
   const ambient = document.querySelector<HTMLElement>(".ambient");
   if (!ambient) return;
-  if (prefersReducedMotion()) {
-    ambient.classList.add("bloomed");
-    return;
-  }
   ambient.classList.add("blooming");
-  const duration = prefersSimpleIntro() ? 1000 : 2000;
+  const duration = prefersReducedMotion() ? 1600 : prefersSimpleIntro() ? 2200 : 3000;
   window.setTimeout(() => {
     ambient.classList.remove("blooming");
     ambient.classList.add("bloomed");
@@ -733,13 +730,13 @@ function startBloom(): void {
 }
 
 function startIntro(): void {
-  if (introFinished || prefersReducedMotion()) {
+  if (introFinished) {
     settleTree();
     return;
   }
   svg.classList.remove("settled");
   svg.classList.add("grown");
-  introTimer = window.setTimeout(settleTree, prefersSimpleIntro() ? 1400 : 2600);
+  introTimer = window.setTimeout(settleTree, prefersReducedMotion() ? 2200 : prefersSimpleIntro() ? 2800 : 3400);
 }
 
 function escapeXml(value: string): string {
@@ -1230,8 +1227,12 @@ function renderChrome(): void {
   });
   document.querySelectorAll<HTMLElement>("[data-i18n-title]").forEach((el) => {
     const key = el.dataset.i18nTitle as keyof typeof strings;
-    if (strings[key]) el.setAttribute("title", strings[key]);
+    if (strings[key]) {
+      el.setAttribute("title", strings[key]);
+      el.setAttribute("aria-label", strings[key]);
+    }
   });
+  syncFullscreenButton();
   renderLegend();
 }
 
@@ -1604,6 +1605,48 @@ function bindStage(): void {
   );
 }
 
+function fullscreenActive(): boolean {
+  const doc = document as Document & { webkitFullscreenElement?: Element | null };
+  return Boolean(document.fullscreenElement || doc.webkitFullscreenElement);
+}
+
+function syncFullscreenButton(): void {
+  const button = document.querySelector<HTMLButtonElement>("#zoom-fit");
+  if (!button) return;
+  const label = fullscreenActive() ? ui().exitFullscreen : ui().fullscreen;
+  button.title = label;
+  button.setAttribute("aria-label", label);
+}
+
+async function toggleFullscreen(): Promise<void> {
+  const root = document.documentElement as HTMLElement & {
+    webkitRequestFullscreen?: () => Promise<void> | void;
+  };
+  const doc = document as Document & {
+    webkitExitFullscreen?: () => Promise<void> | void;
+    webkitFullscreenElement?: Element | null;
+  };
+  try {
+    if (fullscreenActive()) {
+      if (document.exitFullscreen) await document.exitFullscreen();
+      else doc.webkitExitFullscreen?.();
+    } else if (root.requestFullscreen) {
+      await root.requestFullscreen();
+    } else if (root.webkitRequestFullscreen) {
+      await root.webkitRequestFullscreen();
+    } else {
+      document.body.classList.toggle("page-fullscreen");
+    }
+  } catch {
+    document.body.classList.toggle("page-fullscreen");
+  }
+  syncFullscreenButton();
+  window.setTimeout(() => {
+    sizeTreeSvg();
+    fitTree();
+  }, 80);
+}
+
 function bindUi(): void {
   document.querySelector("#zoom-in")!.addEventListener("click", () => {
     scale = Math.min(MAX_SCALE, scale * 1.15);
@@ -1614,11 +1657,15 @@ function bindUi(): void {
     applyTransform();
   });
   document.querySelector("#zoom-fit")!.addEventListener("click", () => {
+    void toggleFullscreen();
+  });
+  document.querySelector("#zoom-root")!.addEventListener("click", () => {
     branchFocus = null;
     fitTree();
     applyHighlight();
   });
-  document.querySelector("#zoom-root")!.addEventListener("click", () => focusPerson(data.meta.rootId));
+  document.addEventListener("fullscreenchange", syncFullscreenButton);
+  document.addEventListener("webkitfullscreenchange", syncFullscreenButton);
   const toggleLang = () => {
     lang = lang === "uk" ? "en" : "uk";
     localStorage.setItem(LANG_KEY, lang);
@@ -1685,7 +1732,7 @@ function bindUi(): void {
     }
   });
   window.addEventListener("resize", () => {
-    settleTree();
+    if (introFinished) settleTree();
     sizeTreeSvg();
     if (!selectedId) initialView();
     else applyTransformNow();
