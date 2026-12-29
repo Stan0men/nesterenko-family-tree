@@ -215,6 +215,7 @@ people = [
         id="ihor-babok",
         surname="Бабок",
         givenName="Ігор",
+        patronymic="Анатолійович",
         sex="m",
         role="Батько Катерини та Надії",
         generationLabel="II · батько Катерини та Надії",

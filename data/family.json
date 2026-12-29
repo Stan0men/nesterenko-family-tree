@@ -368,7 +368,7 @@
       "searchText": "Бабок Алла Миколаївна Мельник Тітка по матері"
     },
     {
-      "patronymic": null,
+      "patronymic": "Анатолійович",
       "maidenName": null,
       "marriedSurname": null,
       "aliases": [],
@@ -396,8 +396,8 @@
       "id": "ihor-babok",
       "surname": "Бабок",
       "givenName": "Ігор",
-      "displayName": "Бабок Ігор",
-      "searchText": "Бабок Ігор Батько Катерини та Надії"
+      "displayName": "Бабок Ігор Анатолійович",
+      "searchText": "Бабок Ігор Анатолійович Батько Катерини та Надії"
     },
     {
       "patronymic": "Григорович",
