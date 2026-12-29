@@ -378,6 +378,7 @@ people = [
         fatherId="terentii",
         motherId="oleksandra-datsenko",
         sourceIds=["dako-1940-satyrenko"],
+        scanIds=["zags_1940_mykola_satyrenko_front", "zags_1940_mykola_satyrenko_back"],
     ),
     person(
         id="yevheniia-terentiivna",
@@ -852,6 +853,7 @@ people = [
         line="direct",
         spouseIds=["oleksandra-datsenko"],
         sourceIds=["family-account", "dako-1940-satyrenko", "dako-1897-syniava"],
+        scanIds=["zags_1940_mykola_satyrenko_front", "zags_1940_mykola_satyrenko_back"],
     ),
     person(
         id="oleksandra-datsenko",
@@ -875,6 +877,7 @@ people = [
         line="direct",
         spouseIds=["terentii"],
         sourceIds=["family-account", "dako-1940-satyrenko"],
+        scanIds=["zags_1940_mykola_satyrenko_front", "zags_1940_mykola_satyrenko_back"],
     ),
     person(
         id="andrii-melnyk",
@@ -1836,6 +1839,22 @@ scans = [
         "citation": "Покажчик Покровської парафії, арк. 590. Мохначів немає. Лише контекст пошуку.",
         "kind": "searched-not-found",
         "personIds": ["ivan-mokhnach", "kseniia", "horpyna"],
+    },
+    {
+        "id": "zags_1940_mykola_satyrenko_front",
+        "file": "scans/zags_1940_mykola_satyrenko_front.jpg",
+        "title": "Народження Миколи Терентійовича Сатиренка, 1940 р.",
+        "citation": "ДАКО, ф. Р-5634, оп. 1, спр. 2915, арк. 263, запис № 32 від 26.03.1940. Микола Сатиренко, нар. 20.03.1940, с. Чапаєвка. Батько Сатиренко Терешко Сафронович, 23 р.; мати Сатиренко Санька Кононівна, 23 р.",
+        "kind": "archive",
+        "personIds": ["mykola-terentiiovych", "terentii", "oleksandra-datsenko"],
+    },
+    {
+        "id": "zags_1940_mykola_satyrenko_back",
+        "file": "scans/zags_1940_mykola_satyrenko_back.jpg",
+        "title": "Зворот запису про народження Миколи Сатиренка, 1940 р.",
+        "citation": "ДАКО, ф. Р-5634, оп. 1, спр. 2915, арк. 263 зв. Підпис батька: Сатиренко Терешко Сафронович, с. Чапаєвка.",
+        "kind": "archive",
+        "personIds": ["mykola-terentiiovych", "terentii", "oleksandra-datsenko"],
     },
 ]
 

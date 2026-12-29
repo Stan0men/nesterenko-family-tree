@@ -268,9 +268,20 @@ body {
   z-index: 1;
   opacity: 1;
 }
-.tree.grown:not(.settled) .trunk { animation: trunkGrow 0.55s ease forwards; }
-.tree.grown:not(.settled) .branch { opacity: 0; animation: branchIn 0.7s ease forwards; animation-delay: 0.4s; }
-.tree.grown:not(.settled) .node { opacity: 0; animation: cardIn 0.42s ease forwards; animation-delay: var(--delay); }
+.tree.grown:not(.settled) .trunk { animation: trunkGrow 0.7s ease forwards; }
+.tree.grown:not(.settled) .branch {
+  opacity: 1;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: branchDraw 0.85s ease forwards;
+  animation-delay: 0.35s;
+}
+.tree.grown:not(.settled) .branch.hypothesis {
+  stroke-dasharray: 0.08 0.05;
+  animation: branchIn 0.7s ease forwards;
+  animation-delay: 0.45s;
+}
+.tree.grown:not(.settled) .node { opacity: 0; animation: cardIn 0.5s ease forwards; animation-delay: var(--delay); }
 .branch {
   fill: none;
   stroke: var(--green);
@@ -667,6 +678,10 @@ body.list-mode .legend-bar { display: flex; }
 @keyframes trunkGrow {
   from { opacity: 0.2; transform: scaleY(0.15); }
   to { opacity: 0.92; transform: scaleY(1); }
+}
+@keyframes branchDraw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
 }
 @keyframes branchIn {
   from { opacity: 0; }

@@ -418,7 +418,7 @@ function branchClass(level: Evidence, extra = ""): string {
 }
 
 function linePath(x1: number, y1: number, x2: number, y2: number, level: Evidence, extra = "", attrs = ""): string {
-  return `<path class="${branchClass(level, extra)}" ${attrs} d="M ${x1} ${y1} L ${x2} ${y2}" />`;
+  return `<path class="${branchClass(level, extra)}" pathLength="1" ${attrs} d="M ${x1} ${y1} L ${x2} ${y2}" />`;
 }
 
 const drawnBuses: { y: number; x1: number; x2: number; family: string }[] = [];
@@ -714,7 +714,7 @@ function prefersReducedMotion(): boolean {
 }
 
 function prefersSimpleIntro(): boolean {
-  return prefersReducedMotion() || window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 820;
+  return prefersReducedMotion() || window.innerWidth < 820;
 }
 
 function startBloom(): void {
@@ -739,7 +739,7 @@ function startIntro(): void {
   }
   svg.classList.remove("settled");
   svg.classList.add("grown");
-  introTimer = window.setTimeout(settleTree, prefersSimpleIntro() ? 1000 : 1900);
+  introTimer = window.setTimeout(settleTree, prefersSimpleIntro() ? 1400 : 2600);
 }
 
 function escapeXml(value: string): string {
