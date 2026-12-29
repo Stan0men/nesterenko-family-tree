@@ -14,6 +14,12 @@ const PLACE_EN: Record<string, string> = {
   "с. Потоки (біля Лісовичів)": "Potoky (near Lisovychi)",
   "с. Чапаєвка": "Chapaievka",
   "с. Чапаєвка (нині Калинове)": "Chapaievka (now Kalynove)",
+  "с. Синява": "Syniava",
+};
+
+const DATE_EN: Record<string, string> = {
+  "~1914 (за родиною) / ~1916–17 (за актом 1940)": "~1914 (family account) / ~1916–17 (1940 birth record)",
+  "~1912 (за родиною) / ~1916–17 (за актом 1940)": "~1912 (family account) / ~1916–17 (1940 birth record)",
 };
 
 export function localizePlace(place: string, lang: Lang): string {
@@ -23,6 +29,7 @@ export function localizePlace(place: string, lang: Lang): string {
 
 export function localizeDate(display: string, lang: Lang): string {
   if (lang !== "en") return display;
+  if (DATE_EN[display]) return DATE_EN[display];
   return transliterate(display.replaceAll("ст. ст.", "O.S.").replaceAll("н. ст.", "N.S."));
 }
 
@@ -107,6 +114,14 @@ const CITATION_EN: Record<string, string> = {
   "ДАЖО ф.1 оп.73 спр.507, арк. 357. Двори Мохначів. Контекст пошуку: Ксенію та Горпину тут не знайдено.": "DAZhO fond 1, opys 73, sprava 507, folio 357. Mokhnach households. Search context: Kseniia and Horpyna were not found here.",
   "ДАЖО ф.1 оп.73 спр.507, арк. 358. Двори Мохначів. Контекст пошуку: Ксенію та Горпину тут не знайдено.": "DAZhO fond 1, opys 73, sprava 507, folio 358. Mokhnach households. Search context: Kseniia and Horpyna were not found here.",
   "Покажчик Покровської парафії, арк. 590. Мохначів немає. Лише контекст пошуку.": "Pokrovska parish index, folio 590. No Mokhnach family. Search context only.",
+  "ДАКО, ф. Р-5634, оп. 1, спр. 2915 (акти про народження, с. Чапаєвка Таращанського р-ну, 1940), арк. 263–263 зв., запис № 32 від 26.03.1940.": "DAKO (State Archives of Kyiv Oblast), fond R-5634, opys 1, sprava 2915 (birth records, village of Chapaievka, Tarashcha district, 1940), folios 263–263 verso, record No. 32 of 26.03.1940.",
+  "ДАКО ф. 384, оп. 5, спр. 341–344, перепис 1897 р., с. Синява. Гіпотеза щодо походження прізвища Сатиренко; зв’язок не доведений.": "DAKO (State Archives of Kyiv Oblast), fond 384, opys 5, sprava 341–344, 1897 census, village of Syniava. Hypothesis about the origin of the Satyrenko surname; the link is unproven.",
+  "ДАКО, ф. Р-5634, оп. 1, спр. 2915, арк. 263, запис № 32 від 26.03.1940. Микола Сатиренко, нар. 20.03.1940, с. Чапаєвка. Батько Сатиренко Терешко Сафронович, 23 р.; мати Сатиренко Санька Кононівна, 23 р.": "DAKO fond R-5634, opys 1, sprava 2915, folio 263, record No. 32 of 26.03.1940. Mykola Satyrenko, born 20.03.1940, village of Chapaievka. Father Satyrenko Tereshko Safronovych, age 23; mother Satyrenko Sanka Kononivna, age 23.",
+  "ДАКО, ф. Р-5634, оп. 1, спр. 2915, арк. 263 зв. Підпис батька: Сатиренко Терешко Сафронович, с. Чапаєвка.": "DAKO fond R-5634, opys 1, sprava 2915, folio 263 verso. Father's signature: Satyrenko Tereshko Safronovych, village of Chapaievka.",
+  "Народження Миколи Терентійовича Сатиренка, 1940 р.": "Birth of Mykola Terentiiovych Satyrenko, 1940",
+  "Зворот запису про народження Миколи Сатиренка, 1940 р.": "Back of the 1940 birth record of Mykola Satyrenko",
+  "ЗАГС 1940, Чапаєвка": "Civil registry 1940, Chapaievka",
+  "Перепис 1897, Синява": "1897 census, Syniava",
 };
 
 export function localizeCitation(text: string, lang: Lang): string {
@@ -115,6 +130,7 @@ export function localizeCitation(text: string, lang: Lang): string {
   const replaced = text
     .replaceAll("ЦДІАК", "TsDIAK (Central State Historical Archives of Ukraine, Kyiv)")
     .replaceAll("ДАЖО", "DAZhO (State Archives of Zhytomyr Oblast)")
+    .replaceAll("ДАКО", "DAKO (State Archives of Kyiv Oblast)")
     .replaceAll("ЕСУ", "Encyclopedia of Modern Ukraine")
     .replaceAll("Енциклопедія Сучасної України", "Encyclopedia of Modern Ukraine")
     .replaceAll("сповідний розпис", "confession list")

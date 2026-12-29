@@ -14,6 +14,7 @@ import {
   sourceLabel as localizedSourceLabel,
 } from "./localize";
 import { transliterate } from "./translit";
+import { highlightedEdgeIds, relationChain } from "./highlight";
 import { buildLayout, nodeCenter, type TreeLayout } from "./layout";
 import type { FamilyData, LayoutNode, Person, Scan } from "./types";
 
@@ -38,6 +39,8 @@ const LANG_KEY = "nesterenko-lang";
 let lang: Lang = localStorage.getItem(LANG_KEY) === "en" ? "en" : "uk";
 let selectedId: string | null = null;
 let hoverId: string | null = null;
+let branchFocus: "paternal" | "maternal" | null = null;
+let viewAnim = 0;
 let scale = 1;
 let tx = 0;
 let ty = 0;
@@ -56,8 +59,8 @@ app.innerHTML = `
         <h1></h1>
         <p class="short-title"></p>
         <div class="line-labels">
-          <p class="line-label paternal"></p>
-          <p class="line-label maternal"></p>
+          <button class="line-label paternal" type="button" data-branch="paternal" aria-pressed="false"></button>
+          <button class="line-label maternal" type="button" data-branch="maternal" aria-pressed="false"></button>
         </div>
       </div>
       <div class="toolbar">
@@ -74,9 +77,15 @@ app.innerHTML = `
         <div class="more-wrap">
           <button class="btn ghost icon-only" id="more-toggle" type="button" aria-expanded="false">⋮</button>
           <div class="more-menu" id="more-menu" hidden>
+            <button class="btn ghost line-label paternal" type="button" data-branch="paternal" aria-pressed="false"></button>
+            <button class="btn ghost line-label maternal" type="button" data-branch="maternal" aria-pressed="false"></button>
             <a class="btn pdf" id="pdf-link-mobile" download></a>
             <button class="btn ghost" id="lang-toggle-mobile" type="button"></button>
           </div>
+        </div>
+        <div class="mobile-lines">
+          <button class="line-label paternal" type="button" data-branch="paternal" aria-pressed="false"></button>
+          <button class="line-label maternal" type="button" data-branch="maternal" aria-pressed="false"></button>
         </div>
         <div class="mode-toggle" role="group" aria-label="Tree / List">
           <button class="btn ghost" id="mode-tree" type="button" data-i18n="treeMode"></button>
@@ -149,6 +158,7 @@ app.innerHTML = `
     <div class="sheet-backdrop" id="sheet-backdrop" hidden></div>
     <aside class="panel" id="panel" hidden></aside>
     <div class="tooltip" id="tooltip" hidden></div>
+    <div class="hover-caption" id="hover-caption" hidden></div>
     <div class="lightbox" id="lightbox" hidden></div>
   </div>
 `;
@@ -411,6 +421,19 @@ function linePath(x1: number, y1: number, x2: number, y2: number, level: Evidenc
   return `<path class="${branchClass(level, extra)}" ${attrs} d="M ${x1} ${y1} L ${x2} ${y2}" />`;
 }
 
+const drawnBuses: { y: number; x1: number; x2: number; family: string }[] = [];
+
+function claimBus(y: number, x1: number, x2: number, family: string): number {
+  let bus = y;
+  const left = Math.min(x1, x2);
+  const right = Math.max(x1, x2);
+  while (drawnBuses.some((seg) => Math.abs(seg.y - bus) < 7 && seg.x1 < right && seg.x2 > left && seg.family !== family)) {
+    bus += 8;
+  }
+  drawnBuses.push({ y: bus, x1: left, x2: right, family });
+  return bus;
+}
+
 function maidenNote(person: Person): string {
   if (!person.maidenName) return "";
   if (person.surname && person.maidenName === person.surname) return "";
@@ -472,6 +495,7 @@ function familyBranches(): string[] {
   }
 
   const paths: string[] = [];
+  drawnBuses.length = 0;
   for (const family of families.values()) {
     const parents = family.parentIds
       .map((id) => ({ id, node: layout.nodes.get(id) }))
@@ -489,10 +513,11 @@ function familyBranches(): string[] {
 
     const childTopY = Math.min(...children.map((c) => c.node.y));
     const parentBottom = Math.max(...parents.map((p) => p.node.y + p.node.h));
-    const busY = Math.max(childTopY - 18, parentBottom + 14);
+    const familyKey = [...family.parentIds].sort().join("+");
     const childXs = children.map((c) => cardTop(c.node).x);
-    const childAttr = `data-parents-of="${children.map((child) => child.id).join(" ")}"`;
-    const dropAttr = (id: string) => `data-parent-of="${id}"`;
+    const busY = claimBus(Math.max(childTopY - 18, parentBottom + 14), Math.min(...childXs), Math.max(...childXs), familyKey);
+    const coupleEdge = family.parentIds.length === 2 ? `data-edge="couple:${familyKey}"` : "";
+    const dropAttr = (id: string) => `data-edge="${family.parentIds.map((parent) => `down:${parent}>${id}`).join(" ")}" data-parent-of="${id}"`;
 
     let stemX: number;
     let stemStartY: number;
@@ -510,32 +535,32 @@ function familyBranches(): string[] {
         const barY = left.node.y + left.node.h / 2;
         const leftEdge = left.node.x + left.node.w;
         const rightEdge = right.node.x;
-        paths.push(linePath(leftEdge, barY, rightEdge, barY, weakerEvidence(personEvidence(left.id), personEvidence(right.id)), "couple", childAttr));
-        paths.push(`<circle class="couple-ring ${familyLevel}" ${childAttr} cx="${(leftEdge + rightEdge) / 2}" cy="${barY}" r="5" />`);
+        paths.push(linePath(leftEdge, barY, rightEdge, barY, weakerEvidence(personEvidence(left.id), personEvidence(right.id)), "couple", coupleEdge));
+        paths.push(`<circle class="couple-ring ${familyLevel}" ${coupleEdge} cx="${(leftEdge + rightEdge) / 2}" cy="${barY}" r="5" />`);
         stemX = (leftEdge + rightEdge) / 2;
         stemStartY = barY;
-        paths.push(linePath(stemX, stemStartY, stemX, busY, familyLevel, "", childAttr));
+        paths.push(linePath(stemX, stemStartY, stemX, busY, familyLevel, "", `data-edge="stem:${familyKey}"`));
       } else {
         stemX = (Math.min(...childXs) + Math.max(...childXs)) / 2;
         stemStartY = busY;
         for (const parent of parents) {
           const start = cardBottom(parent.node);
-          paths.push(linePath(start.x, start.y, start.x, busY, weakerEvidence(personEvidence(parent.id), childLevel), "", childAttr));
+          paths.push(linePath(start.x, start.y, start.x, busY, weakerEvidence(personEvidence(parent.id), childLevel), "", `data-edge="stem:${familyKey}"`));
         }
         const parentXs = parents.map((parent) => cardBottom(parent.node).x);
         const joinLeft = Math.min(stemX, ...parentXs);
         const joinRight = Math.max(stemX, ...parentXs);
-        paths.push(linePath(joinLeft, busY, joinRight, busY, familyLevel, "", childAttr));
+        paths.push(linePath(joinLeft, busY, joinRight, busY, familyLevel, "", `data-edge="stem:${familyKey}"`));
       }
     }
     if (parents.length === 1) {
-      paths.push(linePath(stemX, stemStartY, stemX, busY, weakerEvidence(personEvidence(parents[0].id), childLevel), "", childAttr));
+      paths.push(linePath(stemX, stemStartY, stemX, busY, weakerEvidence(personEvidence(parents[0].id), childLevel), "", `data-edge="stem:${familyKey}"`));
     }
 
     const spanLeft = Math.min(stemX, ...childXs);
     const spanRight = Math.max(stemX, ...childXs);
     if (spanRight - spanLeft > 0.5) {
-      paths.push(linePath(spanLeft, busY, spanRight, busY, familyLevel, "", childAttr));
+      paths.push(linePath(spanLeft, busY, spanRight, busY, familyLevel, "", `data-edge="bus:${familyKey}"`));
     }
     for (const child of children) {
       const top = cardTop(child.node);
@@ -565,8 +590,9 @@ function spouseLinks(): string[] {
       if (gap < -2 || gap > 48) continue;
       const y = left.y + left.h / 2;
       const level = weakerEvidence(personEvidence(person.id), personEvidence(spouseId));
-      paths.push(linePath(left.x + left.w, y, right.x, y, level, "couple"));
-      paths.push(`<circle class="couple-ring ${level}" cx="${(left.x + left.w + right.x) / 2}" cy="${y}" r="5" />`);
+      const coupleAttr = `data-edge="couple:${[person.id, spouseId].sort().join("+")}" data-couple="${person.id} ${spouseId}"`;
+      paths.push(linePath(left.x + left.w, y, right.x, y, level, "couple", coupleAttr));
+      paths.push(`<circle class="couple-ring ${level}" ${coupleAttr} cx="${(left.x + left.w + right.x) / 2}" cy="${y}" r="5" />`);
     }
   }
   return paths;
@@ -626,6 +652,11 @@ function renderTree(): void {
       </linearGradient>
     </defs>
     <rect width="${layout.width}" height="${layout.height}" fill="url(#parchment)"/>
+    <rect class="half-tint paternal-half" x="0" y="0" width="${layout.centerX}" height="${layout.height}" />
+    <rect class="half-tint maternal-half" x="${layout.centerX}" y="0" width="${layout.width - layout.centerX}" height="${layout.height}" />
+    <line class="half-axis" x1="${layout.centerX}" y1="18" x2="${layout.centerX}" y2="${layout.height - 18}" />
+    <text class="half-label paternal-half-label" x="${layout.centerX - 18}" y="28" text-anchor="end">${escapeXml(ui().paternalHalf)}</text>
+    <text class="half-label maternal-half-label" x="${layout.centerX + 18}" y="28" text-anchor="start">${escapeXml(ui().maternalHalf)}</text>
     <g class="foliage">
       <ellipse cx="${layout.width * 0.22}" cy="220" rx="260" ry="180" />
       <ellipse cx="${layout.width * 0.78}" cy="260" rx="280" ry="190" />
@@ -719,20 +750,59 @@ function escapeXml(value: string): string {
     .replaceAll('"', "&quot;");
 }
 
+function branchIds(branch: "paternal" | "maternal"): Set<string> {
+  return new Set(data.people.filter((person) => person.branch === branch).map((person) => person.id));
+}
+
+function edgeMatches(edge: string, lit: Set<string>): boolean {
+  if (!edge) return false;
+  if (edge.split(/\s+/).some((part) => lit.has(part))) return true;
+  if (!edge.startsWith("stem:") && !edge.startsWith("bus:")) return false;
+  const parents = edge.slice(edge.indexOf(":") + 1).split("+").filter(Boolean);
+  return [...lit].some((id) => id.startsWith("down:") && parents.includes(id.slice(5, id.indexOf(">"))));
+}
+
+function lineOwners(path: SVGElement): string[] {
+  return `${path.getAttribute("data-parent-of") ?? ""} ${path.getAttribute("data-parents-of") ?? ""} ${path.getAttribute("data-couple") ?? ""}`
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+}
+
 function applyHighlight(): void {
   const focus = hoverId ?? selectedId;
   const related = focus ? ancestorsAndDescendants(focus) : null;
+  const branch = !focus && branchFocus ? branchIds(branchFocus) : null;
   svg.querySelectorAll<SVGGElement>(".node").forEach((el) => {
     const id = el.dataset.id!;
+    const person = peopleById.get(id);
+    const onBranch = Boolean(branch && person && (person.branch === branchFocus || person.branch === "self"));
     el.classList.toggle("focus", focus === id);
-    el.classList.toggle("related", Boolean(related?.has(id)));
-    el.classList.toggle("dim", Boolean(related && !related.has(id)));
+    el.classList.toggle("related", Boolean(related?.has(id)) || onBranch);
+    el.classList.toggle("branch-focus", onBranch);
+    el.classList.toggle("dim", Boolean(related && !related.has(id)) || Boolean(branch && !onBranch));
   });
+  const lit = focus ? highlightedEdgeIds(focus, peopleById, childrenOf) : null;
   svg.querySelectorAll<SVGElement>(".branch, .couple-ring").forEach((path) => {
-    const owners = `${path.getAttribute("data-parent-of") ?? ""} ${path.getAttribute("data-parents-of") ?? ""}`.trim().split(/\s+/).filter(Boolean);
-    const parentFocus = Boolean(focus && owners.includes(focus));
+    const edge = path.getAttribute("data-edge") ?? "";
+    const owners = lineOwners(path);
+    const parentFocus = Boolean(lit && edgeMatches(edge, lit));
+    const branchLine = Boolean(branch && owners.some((id) => branch.has(id) || peopleById.get(id)?.branch === "self"));
     path.classList.toggle("parent-focus", parentFocus);
-    path.classList.toggle("dim", Boolean(related) && !parentFocus);
+    path.classList.toggle("branch-focus", branchLine && !parentFocus);
+    path.classList.toggle("dim", (Boolean(lit) && !parentFocus) || Boolean(branch && !branchLine));
+  });
+  const caption = document.querySelector<HTMLElement>("#hover-caption");
+  if (caption) {
+    if (focus && peopleById.get(focus)) {
+      caption.hidden = false;
+      caption.textContent = relationChain(peopleById.get(focus)!, data.meta.rootId, peopleById, lang, (person) => personName(person, lang));
+    } else caption.hidden = true;
+  }
+  document.querySelectorAll<HTMLButtonElement>("[data-branch]").forEach((btn) => {
+    const pressed = branchFocus === btn.dataset.branch;
+    btn.setAttribute("aria-pressed", String(pressed));
+    btn.classList.toggle("pressed", pressed);
   });
 }
 
@@ -755,10 +825,19 @@ function showTooltip(id: string, x: number, y: number): void {
   if (top + rect.height > window.innerHeight - pad) top = y - rect.height - 12;
   tooltip.style.left = `${Math.max(pad, left)}px`;
   tooltip.style.top = `${Math.max(pad, top)}px`;
+  const caption = document.querySelector<HTMLElement>("#hover-caption");
+  if (caption && !caption.hidden) {
+    caption.style.left = `${Math.max(pad, Math.min(x + 12, window.innerWidth - caption.offsetWidth - pad))}px`;
+    caption.style.top = `${Math.max(pad, y - caption.offsetHeight - 12)}px`;
+    caption.style.bottom = "auto";
+    caption.style.transform = "none";
+  }
 }
 
 function hideTooltip(): void {
   tooltip.hidden = true;
+  const caption = document.querySelector<HTMLElement>("#hover-caption");
+  if (caption) caption.hidden = true;
 }
 
 function personLink(id: string | null): string {
@@ -1010,15 +1089,80 @@ function applyTransformNow(): void {
   svg.querySelector(".viewport")?.setAttribute("transform", viewportTransform());
 }
 
-function fitTree(): void {
+function boundsOf(ids: Iterable<string>): TreeLayout["bounds"] {
+  const placed = [...ids].map((id) => layout.nodes.get(id)).filter((node): node is LayoutNode => Boolean(node));
+  const pad = 36;
+  const minX = Math.min(...placed.map((node) => node.x)) - pad;
+  const minY = Math.min(...placed.map((node) => node.y)) - pad;
+  const maxX = Math.max(...placed.map((node) => node.x + node.w)) + pad;
+  const maxY = Math.max(...placed.map((node) => node.y + node.h)) + pad;
+  return { minX, minY, maxX, maxY, width: maxX - minX, height: maxY - minY };
+}
+
+function viewFor(box: TreeLayout["bounds"]): { scale: number; tx: number; ty: number } {
   const rect = stage.getBoundingClientRect();
-  const box = layout.bounds;
   const sx = (rect.width - 12) / box.width;
   const sy = (rect.height - 12) / box.height;
-  scale = Math.min(sx, sy);
-  tx = (rect.width - box.width * scale) / 2 - box.minX * scale;
-  ty = (rect.height - box.height * scale) / 2 - box.minY * scale;
-  applyTransform();
+  const nextScale = Math.min(sx, sy);
+  return {
+    scale: nextScale,
+    tx: (rect.width - box.width * nextScale) / 2 - box.minX * nextScale,
+    ty: (rect.height - box.height * nextScale) / 2 - box.minY * nextScale,
+  };
+}
+
+function animateView(next: { scale: number; tx: number; ty: number }): void {
+  if (viewAnim) cancelAnimationFrame(viewAnim);
+  if (prefersReducedMotion()) {
+    scale = next.scale;
+    tx = next.tx;
+    ty = next.ty;
+    applyTransformNow();
+    return;
+  }
+  const from = { scale, tx, ty };
+  const started = performance.now();
+  const step = (now: number) => {
+    const t = Math.min(1, (now - started) / 480);
+    const eased = 1 - (1 - t) ** 3;
+    scale = from.scale + (next.scale - from.scale) * eased;
+    tx = from.tx + (next.tx - from.tx) * eased;
+    ty = from.ty + (next.ty - from.ty) * eased;
+    applyTransformNow();
+    viewAnim = t < 1 ? requestAnimationFrame(step) : 0;
+  };
+  viewAnim = requestAnimationFrame(step);
+}
+
+function fitTree(animate = false): void {
+  const next = viewFor(layout.bounds);
+  if (animate) animateView(next);
+  else {
+    scale = next.scale;
+    tx = next.tx;
+    ty = next.ty;
+    applyTransform();
+  }
+}
+
+function fitBranch(branch: "paternal" | "maternal"): void {
+  const ids = data.people.filter((person) => person.branch === branch || person.branch === "self").map((person) => person.id);
+  animateView(viewFor(boundsOf(ids)));
+}
+
+function setBranchFocus(branch: "paternal" | "maternal" | null): void {
+  branchFocus = branch;
+  applyHighlight();
+  if (viewMode === "list") {
+    if (branch) {
+      data.people.filter((person) => person.branch === branch).forEach((person) => expandedNodes.add(person.id));
+      renderList();
+      document.querySelector(`.outline-line.${branch}`)?.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
+    }
+    return;
+  }
+  if (branch) fitBranch(branch);
+  else fitTree(true);
 }
 
 function focusPerson(id: string, preferredScale?: number): void {
@@ -1062,8 +1206,14 @@ function renderChrome(): void {
   document.querySelector("#search-toggle")!.setAttribute("aria-label", strings.search);
   document.documentElement.lang = lang;
   document.title = lang === "en" ? "Nesterenko family tree" : "Родовід Нестеренків";
-  document.querySelector(".line-label.paternal")!.textContent = strings.paternalLine;
-  document.querySelector(".line-label.maternal")!.textContent = strings.maternalLine;
+  document.querySelectorAll<HTMLButtonElement>("[data-branch='paternal']").forEach((btn) => {
+    btn.textContent = btn.closest(".mobile-lines, .more-menu") ? strings.paternalShort : strings.paternalLine;
+    btn.setAttribute("aria-label", strings.paternalLine);
+  });
+  document.querySelectorAll<HTMLButtonElement>("[data-branch='maternal']").forEach((btn) => {
+    btn.textContent = btn.closest(".mobile-lines, .more-menu") ? strings.maternalShort : strings.maternalLine;
+    btn.setAttribute("aria-label", strings.maternalLine);
+  });
   searchInput.placeholder = strings.searchPlaceholder;
   for (const id of ["#pdf-link", "#pdf-link-mobile"]) {
     const pdf = document.querySelector<HTMLAnchorElement>(id)!;
@@ -1261,11 +1411,11 @@ function renderList(): void {
       </div>
       ${sisterHtml ? `<ul class="outline-children">${sisterHtml}</ul>` : ""}
     </section>
-    <section class="outline-line paternal">
+    <section class="outline-line paternal" id="outline-paternal">
       <h2>${escapeXml(strings.paternalLine)}</h2>
       <ul class="outline">${fatherHtml}</ul>
     </section>
-    <section class="outline-line maternal">
+    <section class="outline-line maternal" id="outline-maternal">
       <h2>${escapeXml(strings.maternalLine)}</h2>
       <ul class="outline">${motherHtml}</ul>
     </section>
@@ -1463,7 +1613,11 @@ function bindUi(): void {
     scale = Math.max(0.18, scale / 1.15);
     applyTransform();
   });
-  document.querySelector("#zoom-fit")!.addEventListener("click", fitTree);
+  document.querySelector("#zoom-fit")!.addEventListener("click", () => {
+    branchFocus = null;
+    fitTree();
+    applyHighlight();
+  });
   document.querySelector("#zoom-root")!.addEventListener("click", () => focusPerson(data.meta.rootId));
   const toggleLang = () => {
     lang = lang === "uk" ? "en" : "uk";
@@ -1493,6 +1647,14 @@ function bindUi(): void {
   });
   document.querySelector("#mode-tree")!.addEventListener("click", () => setMode("tree"));
   document.querySelector("#mode-list")!.addEventListener("click", () => setMode("list"));
+  document.querySelectorAll<HTMLButtonElement>("[data-branch]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const branch = btn.dataset.branch as "paternal" | "maternal";
+      setBranchFocus(branchFocus === branch ? null : branch);
+      const menu = document.querySelector<HTMLElement>("#more-menu");
+      if (menu) menu.hidden = true;
+    });
+  });
   sheetBackdrop.addEventListener("click", closePanel);
   searchInput.addEventListener("input", () => {
     const hits = searchPeople(searchInput.value);
