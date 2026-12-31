@@ -1,0 +1,68 @@
+import { execFileSync } from "node:child_process";
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import type { FamilyData } from "../src/types.ts";
+import { pdfFileName } from "./pdf_html.ts";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const data = JSON.parse(readFileSync(join(root, "data/family.json"), "utf8")) as FamilyData;
+
+const BANNED = [
+  "Клим",
+  "Гріша",
+  "Гриша",
+  "Шура",
+  "Женя",
+  "Маруся",
+  "Сянька",
+  "Лена",
+  "Люба",
+  "Зіна",
+  "Терешко",
+  "Санька",
+  "Сатир",
+  "Klym",
+  "Hrisha",
+  "Hrysha",
+  "Shura",
+  "Zhenia",
+  "Marusia",
+  "Sianka",
+  "Sanka",
+  "Lena",
+  "Liuba",
+  "Zina",
+  "Tereshko",
+  "Satyr",
+];
+
+function assert(condition: boolean, message: string): void {
+  if (!condition) throw new Error(message);
+}
+
+function pdfText(path: string): string {
+  return execFileSync("pdftotext", ["-layout", path, "-"], { encoding: "utf8" });
+}
+
+function hasBanned(text: string, word: string): boolean {
+  const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp(`(?<!\\p{L})${escaped}(?!\\p{L})`, "u").test(text);
+}
+
+for (const lang of ["uk", "en"] as const) {
+  const path = join(root, "public", pdfFileName(lang));
+  const text = pdfText(path);
+  const pages = execFileSync("pdfinfo", [path], { encoding: "utf8" });
+  assert(/Pages:\s+1\b/.test(pages), `${lang} PDF must be one page`);
+  for (const person of data.people) {
+    assert(text.includes(person.id), `${lang} PDF is missing person id ${person.id}`);
+  }
+  for (const word of BANNED) {
+    assert(!hasBanned(text, word), `${lang} PDF contains banned diminutive ${word}`);
+  }
+  assert(!/(?<!\p{L})помер(ла)?(?!\p{L})/u.test(text), `${lang} PDF prints помер without relying on a death date`);
+  assert(text.includes(lang === "en" ? "Nesterenko family tree" : "Родовід Нестеренків"), `${lang} PDF is missing the title`);
+}
+
+console.log("pdf tests passed");

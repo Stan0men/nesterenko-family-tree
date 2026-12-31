@@ -1296,11 +1296,14 @@ function renderChrome(): void {
     btn.setAttribute("aria-label", strings.maternalLine);
   });
   searchInput.placeholder = strings.searchPlaceholder;
+  const pdfName = lang === "en" ? "rodovid_nesterenkiv_en.pdf" : "rodovid_nesterenkiv_uk.pdf";
   const pdf = document.querySelector<HTMLAnchorElement>("#pdf-link")!;
-  pdf.href = asset(data.meta.pdf);
+  pdf.href = asset(pdfName);
+  pdf.setAttribute("download", pdfName);
   pdf.textContent = strings.downloadPdf;
   const pdfMobile = document.querySelector<HTMLAnchorElement>("#pdf-link-mobile")!;
-  pdfMobile.href = asset(data.meta.pdf);
+  pdfMobile.href = asset(pdfName);
+  pdfMobile.setAttribute("download", pdfName);
   pdfMobile.setAttribute("aria-label", strings.downloadPdf);
   pdfMobile.setAttribute("title", strings.downloadPdf);
   syncLangSwitch();

@@ -8,7 +8,7 @@ const ROW_H = 144;
 const TOP = 40;
 
 /** Same generation shares a row: paternal left, maternal right, root at the bottom. */
-const ROWS: { left: string[]; right: string[]; center?: string[] }[] = [
+export const ROWS: { left: string[]; right: string[]; center?: string[] }[] = [
   { left: ["yakiv"], right: [] },
   {
     left: ["andrii-yakovych", "mariia-maryna", "nestor", "mariana-pylypivna"],
