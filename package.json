@@ -4,12 +4,14 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "test": "node --experimental-strip-types scripts/test_highlight.ts && node --experimental-strip-types scripts/test_lang.ts",
-    "build": "npm test && tsc --noEmit && vite build",
+    "dev": "npm run pdf && vite",
+    "pdf": "node --experimental-strip-types --import ./scripts/register-ts-ext.mjs scripts/build_pdf.ts",
+    "test": "node --experimental-strip-types scripts/test_highlight.ts && node --experimental-strip-types scripts/test_lang.ts && node --experimental-strip-types --import ./scripts/register-ts-ext.mjs scripts/test_pdf.ts",
+    "build": "npm run pdf && npm test && tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1 --port 4173"
   },
   "devDependencies": {
+    "playwright": "^1.49.1",
     "typescript": "^5.7.3",
     "vite": "^6.0.11"
   }
