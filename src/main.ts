@@ -104,8 +104,9 @@ app.innerHTML = `
         <div class="desktop-actions">
           <a class="btn pdf" id="pdf-link" download></a>
         </div>
-        <a class="btn ghost icon-only pdf-icon" id="pdf-link-mobile" download aria-label="PDF">
+        <a class="btn ghost pdf-icon" id="pdf-link-mobile" download aria-label="PDF">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M5 18h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="pdf-label">PDF</span>
         </a>
         <div class="mobile-lines">
           <button class="line-label paternal" type="button" data-branch="paternal" aria-pressed="false"></button>
@@ -120,7 +121,10 @@ app.innerHTML = `
     </header>
 
     <section class="legend-bar" id="legend"></section>
-    <button class="legend-toggle" id="legend-toggle" type="button"></button>
+    <button class="legend-toggle" id="legend-toggle" type="button">
+      <span class="legend-toggle-icon" aria-hidden="true">ⓘ</span>
+      <span class="legend-toggle-label"></span>
+    </button>
     <div class="legend-sheet" id="legend-sheet" hidden></div>
 
     <main class="list-wrap" id="list-wrap" hidden></main>
@@ -1277,7 +1281,7 @@ function renderChrome(): void {
   const strings = ui();
   document.querySelector("h1")!.textContent = strings.siteTitle;
   document.querySelector(".short-title")!.textContent = strings.shortTitle;
-  document.querySelector("#legend-toggle")!.textContent = strings.legendButton;
+  document.querySelector("#legend-toggle .legend-toggle-label")!.textContent = strings.legendButton;
   document.querySelector("#search-toggle")!.setAttribute("aria-label", strings.search);
   document.querySelector("#search-toggle")!.setAttribute("title", strings.search);
   document.documentElement.lang = lang;
