@@ -81,55 +81,131 @@ export function highlightedEdgeIds(
   return edges;
 }
 
-function genitiveRole(role: string, lang: "uk" | "en"): string {
-  if (lang === "en") return role;
-  return role
-    .replace("пра5дід", "пра5діда")
-    .replace("пра4дід", "пра4діда")
-    .replace("пра3дід", "пра3діда")
-    .replace("Прапрадід", "прапрадіда")
-    .replace("Прадід", "прадіда")
-    .replace("Дідусь", "дідуся")
-    .replace("Батько", "батька")
-    .replace(/^пра/, "пра");
+function ancestorDepth(id: string, byId: Map<string, Person>): Map<string, number> {
+  const depth = new Map<string, number>([[id, 0]]);
+  const queue = [id];
+  while (queue.length) {
+    const current = queue.shift()!;
+    const nextDepth = (depth.get(current) ?? 0) + 1;
+    for (const parent of parentIds(byId.get(current))) {
+      if (depth.has(parent)) continue;
+      depth.set(parent, nextDepth);
+      queue.push(parent);
+    }
+  }
+  return depth;
 }
 
-export function relationChain(
+function pathDown(fromId: string, toId: string, childrenOf: Map<string, string[]>): string[] | null {
+  if (fromId === toId) return [fromId];
+  const queue: string[][] = [[fromId]];
+  const seen = new Set<string>([fromId]);
+  while (queue.length) {
+    const path = queue.shift()!;
+    const current = path[path.length - 1];
+    for (const child of childrenOf.get(current) ?? []) {
+      if (seen.has(child)) continue;
+      const next = [...path, child];
+      if (child === toId) return next;
+      seen.add(child);
+      queue.push(next);
+    }
+  }
+  return null;
+}
+
+function oldestStart(targetId: string, viaId: string, byId: Map<string, Person>, childrenOf: Map<string, string[]>): string {
+  const ancestors = ancestorDepth(targetId, byId);
+  let best = viaId;
+  let bestLen = -1;
+  for (const [id, depth] of ancestors) {
+    const person = byId.get(id);
+    if (!person || parentIds(person).length) continue;
+    const path = pathDown(id, targetId, childrenOf);
+    if (!path || !path.includes(viaId)) continue;
+    if (depth > bestLen) {
+      best = id;
+      bestLen = depth;
+    }
+  }
+  if (bestLen >= 0) return best;
+  let cursor = viaId;
+  const seen = new Set<string>();
+  while (!seen.has(cursor)) {
+    seen.add(cursor);
+    const parents = parentIds(byId.get(cursor));
+    if (!parents.length) return cursor;
+    cursor = parents[0];
+  }
+  return viaId;
+}
+
+function mostRecentCommonAncestor(a: string, b: string, byId: Map<string, Person>): string | null {
+  const left = ancestorDepth(a, byId);
+  const right = ancestorDepth(b, byId);
+  let best: string | null = null;
+  let bestScore = Infinity;
+  for (const [id, depth] of left) {
+    const other = right.get(id);
+    if (other === undefined) continue;
+    const score = depth + other;
+    if (score < bestScore) {
+      best = id;
+      bestScore = score;
+    }
+  }
+  return best;
+}
+
+function formatPath(ids: string[], nameOf: (person: Person) => string, byId: Map<string, Person>): string {
+  return ids.map((id) => nameOf(byId.get(id)!)).join(" → ");
+}
+
+export function relationLines(
   person: Person,
   rootId: string,
   byId: Map<string, Person>,
-  lang: "uk" | "en",
+  childrenOf: Map<string, string[]>,
   nameOf: (person: Person) => string = (item) => item.displayName,
-): string {
+): string[] {
   const root = byId.get(rootId);
-  const name = nameOf(person);
-  if (!root || person.id === rootId) {
-    return lang === "en" ? `${name} — the main person` : `${name} — головна особа`;
-  }
-  const rootAncestors = ancestorIds(rootId, byId);
-  if (rootAncestors.has(person.id)) {
-    const role = person.role || person.generationLabel || "";
-    return lang === "en"
-      ? `${name} — ${role} of Oleksandr`
-      : `${name} — ${genitiveRole(role, lang)} Олександра`;
-  }
+  if (!root) return [nameOf(person)];
 
-  const parents = parentIds(person);
-  for (const parent of parents) {
-    const siblings = [...byId.values()].filter((other) => other.id !== person.id && parentIds(other).includes(parent));
-    const linked = siblings.find((other) => other.id === rootId || rootAncestors.has(other.id));
-    if (linked) {
-      const kin = person.sex === "f" ? (lang === "en" ? "sister" : "сестра") : (lang === "en" ? "brother" : "брат");
-      if (linked.id === rootId) {
-        return lang === "en" ? `${name} — ${kin} of Oleksandr` : `${name} — ${kin} Олександра`;
-      }
-      const role = (linked.role || "").split(" (")[0];
-      return lang === "en"
-        ? `${name} — ${kin} of ${nameOf(linked)}, ${role} of Oleksandr`
-        : `${name} — ${kin} ${nameOf(linked)}, ${genitiveRole(role, lang)} Олександра`;
+  const subject = (() => {
+    if (person.fatherId || person.motherId || person.id === rootId) return person;
+    const partner = person.spouseIds.map((id) => byId.get(id)).find((item) => item && (item.id === rootId || item.fatherId || item.motherId));
+    return partner ?? person;
+  })();
+
+  if (subject.id === rootId) {
+    const lines: string[] = [];
+    for (const parentId of [root.fatherId, root.motherId]) {
+      if (!parentId) continue;
+      const start = oldestStart(rootId, parentId, byId, childrenOf);
+      const path = pathDown(start, rootId, childrenOf);
+      if (path) lines.push(formatPath(path, nameOf, byId));
     }
+    if (subject.id !== person.id) lines.push(`${nameOf(person)} · ${nameOf(subject)}`);
+    return lines.length ? lines : [nameOf(root)];
   }
 
-  const role = person.role || "";
-  return role ? `${name} — ${role}` : name;
+  if (ancestorIds(rootId, byId).has(subject.id)) {
+    const start = oldestStart(rootId, subject.id, byId, childrenOf);
+    const path = pathDown(start, rootId, childrenOf) ?? [subject.id, rootId];
+    const lines = [formatPath(path, nameOf, byId)];
+    if (subject.id !== person.id) lines.push(`${nameOf(person)} · ${nameOf(subject)}`);
+    return lines;
+  }
+
+  const shared = mostRecentCommonAncestor(subject.id, rootId, byId);
+  if (shared) {
+    const toPerson = pathDown(shared, subject.id, childrenOf) ?? [shared, subject.id];
+    const toRoot = pathDown(shared, rootId, childrenOf) ?? [shared, rootId];
+    const lines = [formatPath(toPerson, nameOf, byId), formatPath(toRoot, nameOf, byId)];
+    if (subject.id !== person.id) lines.push(`${nameOf(person)} · ${nameOf(subject)}`);
+    return lines;
+  }
+
+  return [nameOf(person)];
 }
+

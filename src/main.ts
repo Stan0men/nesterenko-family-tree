@@ -14,7 +14,7 @@ import {
   sourceLabel as localizedSourceLabel,
 } from "./localize";
 import { transliterate } from "./translit";
-import { highlightedEdgeIds, relationChain } from "./highlight";
+import { highlightedEdgeIds, relationLines } from "./highlight";
 import { buildLayout, nodeCenter, type TreeLayout } from "./layout";
 import type { FamilyData, LayoutNode, Person, Scan } from "./types";
 
@@ -51,8 +51,30 @@ let lightboxY = 0;
 const app = document.querySelector<HTMLDivElement>("#app");
 if (!app) throw new Error("Missing #app");
 
+const INTRO_TREE = `
+  <svg class="ambient-tree" viewBox="0 0 800 640" preserveAspectRatio="xMidYMid meet">
+    <g class="bloom-tree">
+      <path class="ambient-trunk" d="M378 640 C372 540, 384 450, 392 360 C396 330, 404 330, 408 360 C416 450, 428 540, 422 640 Z"/>
+      <path class="bloom-limb" pathLength="1" style="--limb-delay:700ms" d="M400 390 C340 350, 280 330, 210 300"/>
+      <path class="bloom-limb" pathLength="1" style="--limb-delay:780ms" d="M400 370 C460 330, 530 310, 600 280"/>
+      <path class="bloom-limb" pathLength="1" style="--limb-delay:900ms" d="M400 330 C360 280, 330 230, 300 180"/>
+      <path class="bloom-limb" pathLength="1" style="--limb-delay:980ms" d="M400 320 C450 270, 490 220, 520 160"/>
+      <path class="bloom-limb bloom-limb-extra" pathLength="1" style="--limb-delay:1200ms" d="M250 290 C210 260, 180 230, 150 190"/>
+      <path class="bloom-limb bloom-limb-extra" pathLength="1" style="--limb-delay:1280ms" d="M560 270 C610 240, 650 210, 690 170"/>
+      <path class="bloom-limb bloom-limb-extra" pathLength="1" style="--limb-delay:1360ms" d="M320 210 C290 170, 270 140, 250 100"/>
+      <path class="bloom-limb bloom-limb-extra" pathLength="1" style="--limb-delay:1440ms" d="M500 190 C530 150, 555 120, 580 80"/>
+      <g class="bloom-leaf" style="--leaf-delay:1750ms"><ellipse cx="230" cy="250" rx="46" ry="28"/><ellipse cx="190" cy="230" rx="28" ry="18"/></g>
+      <g class="bloom-leaf" style="--leaf-delay:1880ms"><ellipse cx="590" cy="230" rx="50" ry="30"/><ellipse cx="640" cy="210" rx="30" ry="18"/></g>
+      <g class="bloom-leaf" style="--leaf-delay:2000ms"><ellipse cx="300" cy="150" rx="42" ry="26"/><ellipse cx="250" cy="120" rx="26" ry="16"/></g>
+      <g class="bloom-leaf" style="--leaf-delay:2120ms"><ellipse cx="520" cy="130" rx="44" ry="26"/><ellipse cx="570" cy="100" rx="28" ry="16"/></g>
+      <g class="bloom-leaf bloom-leaf-extra" style="--leaf-delay:2240ms"><ellipse cx="150" cy="180" rx="32" ry="20"/><ellipse cx="690" cy="160" rx="34" ry="20"/></g>
+      <g class="bloom-leaf bloom-leaf-extra" style="--leaf-delay:2360ms"><ellipse cx="400" cy="90" rx="54" ry="32"/><ellipse cx="400" cy="150" rx="36" ry="22"/></g>
+    </g>
+  </svg>`;
+
 app.innerHTML = `
   <div class="page">
+    <div class="intro-screen blooming" id="intro-screen" aria-hidden="true">${INTRO_TREE}</div>
     <header class="topbar">
       <div class="brand">
         <p class="eyebrow" data-i18n="eyebrow"></p>
@@ -189,7 +211,7 @@ function isPhoneLayout(): boolean {
 function readMode(): ViewMode {
   const saved = localStorage.getItem(MODE_KEY);
   if (saved === "tree" || saved === "list") return saved;
-  return isPhoneLayout() ? "list" : "tree";
+  return "tree";
 }
 
 let viewMode: ViewMode = readMode();
@@ -745,17 +767,32 @@ function prefersSimpleIntro(): boolean {
 }
 
 let bloomStarted = false;
+let loadIntroStarted = false;
 
 function startBloom(): void {
   const ambient = document.querySelector<HTMLElement>(".ambient");
-  if (!ambient || bloomStarted || stageWrap.hidden) return;
+  if (!ambient || bloomStarted) return;
   bloomStarted = true;
-  ambient.classList.add("blooming");
-  const duration = prefersReducedMotion() ? 1600 : prefersSimpleIntro() ? 2600 : 3000;
+  ambient.classList.add("bloomed");
+}
+
+function playLoadIntro(): void {
+  if (loadIntroStarted) return;
+  loadIntroStarted = true;
+  document.body.classList.add("intro-playing");
+  const screen = document.querySelector<HTMLElement>("#intro-screen");
+  screen?.classList.add("blooming");
   window.setTimeout(() => {
-    ambient.classList.remove("blooming");
-    ambient.classList.add("bloomed");
-  }, duration);
+    screen?.classList.add("intro-done");
+    document.body.classList.remove("intro-playing");
+    document.body.classList.add("intro-finished");
+    startBloom();
+    if (viewMode === "tree") {
+      settleTree();
+      fitTree(true);
+    }
+    window.setTimeout(() => screen?.remove(), 700);
+  }, 2500);
 }
 
 function startIntro(): void {
@@ -823,7 +860,7 @@ function applyHighlight(): void {
   if (caption) {
     if (focus && peopleById.get(focus)) {
       caption.hidden = false;
-      caption.textContent = relationChain(peopleById.get(focus)!, data.meta.rootId, peopleById, lang, (person) => personName(person, lang));
+      caption.textContent = relationLines(peopleById.get(focus)!, data.meta.rootId, peopleById, childrenOf, (person) => crumbName(person)).join("\n");
     } else caption.hidden = true;
   }
   document.querySelectorAll<HTMLButtonElement>("[data-branch]").forEach((btn) => {
@@ -935,7 +972,7 @@ function openPerson(id: string): void {
     <div class="panel-head">
       <div>
         <p class="role-line">${escapeXml(relationLabel(person))}</p>
-        <p class="crumb">${ancestorPath(person.id).map((pid) => { const item = peopleById.get(pid); return escapeXml(item ? (lang === "en" ? transliterate(item.id === "mariia-maryna" ? "Марія" : item.givenName) : (item.id === "mariia-maryna" ? "Марія" : item.givenName)) : pid); }).join(" → ")}</p>
+        ${relationLines(person, data.meta.rootId, peopleById, childrenOf, (item) => crumbName(item)).map((line) => `<p class="crumb">${escapeXml(line)}</p>`).join("")}
         <h2>${escapeXml(personName(person, lang))}</h2>
         ${nameSubtitle(person, lang) ? `<p class="name-variant">${escapeXml(nameSubtitle(person, lang))}</p>` : ""}
         ${nameExplanation(person, lang) ? `<p class="name-note">${escapeXml(nameExplanation(person, lang))}</p>` : ""}
@@ -1204,10 +1241,6 @@ function focusPerson(id: string, preferredScale?: number): void {
 }
 
 function initialView(): void {
-  if (isPhoneLayout()) {
-    focusPerson(data.meta.rootId, 1.2);
-    return;
-  }
   fitTree();
 }
 
@@ -1309,30 +1342,9 @@ function generationNumber(id: string): number {
   return gens.get(id) ?? 1;
 }
 
-function ancestorPath(id: string): string[] {
-  const root = data.meta.rootId;
-  if (id === root) return [root];
-  const queue: string[][] = [[root]];
-  const seen = new Set<string>([root]);
-  while (queue.length) {
-    const path = queue.shift()!;
-    const current = path[path.length - 1];
-    const person = peopleById.get(current);
-    const nextIds = [
-      person?.fatherId,
-      person?.motherId,
-      ...(childrenOf.get(current) ?? []),
-      ...((person ? partnerIds(person) : [])),
-    ].filter((value): value is string => Boolean(value));
-    for (const next of nextIds) {
-      if (seen.has(next)) continue;
-      seen.add(next);
-      const nextPath = [...path, next];
-      if (next === id) return nextPath;
-      queue.push(nextPath);
-    }
-  }
-  return [root, id];
+function crumbName(person: Person): string {
+  const given = person.id === "mariia-maryna" ? "Марія" : person.givenName;
+  return lang === "en" ? transliterate(given) : given;
 }
 
 function partnerMarkup(person: Person): string {
@@ -1850,3 +1862,4 @@ renderTree();
 bindStage();
 bindUi();
 setMode(viewMode, false);
+playLoadIntro();
