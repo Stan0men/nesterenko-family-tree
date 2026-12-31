@@ -1,5 +1,5 @@
 import data from "../data/family.json" with { type: "json" };
-import { highlightedEdgeIds, relationChain } from "../src/highlight.ts";
+import { highlightedEdgeIds, relationLines } from "../src/highlight.ts";
 import type { Person } from "../src/types.ts";
 
 const people = data.people as Person[];
@@ -52,9 +52,19 @@ if (!vasyl.has("couple:lidiia+vasyl") || !vasyl.has("down:vasyl>mykola-vasylovyc
   throw new Error("Vasyl highlight missed spouse or descendant");
 }
 
-const caption = relationChain(byId.get("nestor")!, "oleksandr", byId, "uk");
-if (!caption.includes("Нестор") || !caption.includes("брат") || !caption.includes("Андрі")) {
-  throw new Error(`Unexpected caption: ${caption}`);
+const makarii = relationLines(byId.get("makarii")!, "oleksandr", byId, childrenOf, (person) => person.givenName);
+if (makarii[0] !== "Яків → Нестор → Макарій") {
+  throw new Error(`Unexpected collateral line: ${makarii.join(" | ")}`);
+}
+if (makarii[1] !== "Яків → Андрій → Маркіян → Климент → Григорій → Василь → Микола → Олександр") {
+  throw new Error(`Unexpected root line: ${makarii.join(" | ")}`);
+}
+const markiian = relationLines(byId.get("markiian")!, "oleksandr", byId, childrenOf, (person) => person.givenName);
+if (markiian.length !== 1 || markiian[0] !== "Яків → Андрій → Маркіян → Климент → Григорій → Василь → Микола → Олександр") {
+  throw new Error(`Unexpected ancestor line: ${markiian.join(" | ")}`);
+}
+if (makarii.some((line) => line.startsWith("Олександр"))) {
+  throw new Error("Relation line still starts from Oleksandr");
 }
 
 console.log("highlight tests passed");

@@ -252,6 +252,42 @@ body.page-fullscreen .stage { height: 100vh; min-height: 100vh; }
 .stage.gesturing .ambient,
 .stage.gesturing .ambient * { animation-play-state: paused; }
 
+.intro-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  background: #f4efe2;
+  opacity: 1;
+  transition: opacity 0.65s ease;
+}
+.intro-screen.intro-done { opacity: 0; pointer-events: none; }
+.intro-screen .ambient-tree {
+  width: min(98vw, 860px);
+  height: min(88vh, 780px);
+}
+.intro-screen .bloom-limb { stroke-width: 10; }
+.intro-screen.blooming .ambient-trunk {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: trunkBloom 0.75s ease forwards;
+}
+.intro-screen.blooming .bloom-limb {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: limbDraw 0.8s ease forwards;
+  animation-delay: var(--limb-delay);
+}
+.intro-screen.blooming .bloom-leaf {
+  opacity: 0;
+  transform: scale(0.2);
+  animation: leafBloom 0.5s ease forwards;
+  animation-delay: var(--leaf-delay);
+}
+body.intro-playing .page > :not(.intro-screen) { opacity: 0; }
+body.intro-finished .page > :not(.intro-screen) { opacity: 1; transition: opacity 0.65s ease; }
+
 .ambient {
   position: absolute;
   inset: 0;
@@ -551,7 +587,8 @@ body.page-fullscreen .stage { height: 100vh; min-height: 100vh; }
 .outline-line h2, .outline-root h2 { margin: 0 0 8px; font-family: "Cormorant Garamond", Georgia, serif; }
 .outline-line.paternal h2 { color: #1a4332; }
 .outline-line.maternal h2 { color: #1d6f8a; }
-.crumb { margin: 0 0 4px; color: var(--muted); font-size: 0.82rem; }
+.crumb { margin: 0 0 4px; color: var(--muted); font-size: 0.82rem; line-height: 1.35; }
+.hover-caption { white-space: pre-line; }
 .list-group { margin: 0 0 22px; }
 .list-group h2 {
   margin: 8px 0 10px;
@@ -788,6 +825,9 @@ body.list-mode .legend-bar { display: flex; }
   .ambient.blooming .ambient-trunk { animation-duration: 0.4s; }
   .ambient.blooming .bloom-limb { animation-duration: 0.45s; }
   .ambient.blooming .bloom-leaf { animation-duration: 0.3s; }
+  .intro-screen.blooming .ambient-trunk { animation-duration: 0.75s; }
+  .intro-screen.blooming .bloom-limb { animation-duration: 0.8s; }
+  .intro-screen.blooming .bloom-leaf { animation-duration: 0.5s; }
 }
 
 @media (max-width: 820px), ((max-height: 500px) and (max-width: 960px)) {
