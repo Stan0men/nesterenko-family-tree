@@ -106,35 +106,35 @@ app.innerHTML = `
           <svg class="ambient-tree" viewBox="0 0 800 640" preserveAspectRatio="xMidYMax meet">
             <g class="bloom-tree">
               <path class="ambient-trunk" d="M378 640 C372 540, 384 450, 392 360 C396 330, 404 330, 408 360 C416 450, 428 540, 422 640 Z"/>
-              <path class="bloom-limb" pathLength="1" style="--limb-delay:420ms" d="M400 390 C340 350, 280 330, 210 300"/>
-              <path class="bloom-limb" pathLength="1" style="--limb-delay:480ms" d="M400 370 C460 330, 530 310, 600 280"/>
-              <path class="bloom-limb" pathLength="1" style="--limb-delay:560ms" d="M400 330 C360 280, 330 230, 300 180"/>
-              <path class="bloom-limb" pathLength="1" style="--limb-delay:620ms" d="M400 320 C450 270, 490 220, 520 160"/>
-              <path class="bloom-limb bloom-limb-extra" pathLength="1" style="--limb-delay:700ms" d="M250 290 C210 260, 180 230, 150 190"/>
-              <path class="bloom-limb bloom-limb-extra" pathLength="1" style="--limb-delay:740ms" d="M560 270 C610 240, 650 210, 690 170"/>
-              <path class="bloom-limb bloom-limb-extra" pathLength="1" style="--limb-delay:780ms" d="M320 210 C290 170, 270 140, 250 100"/>
-              <path class="bloom-limb bloom-limb-extra" pathLength="1" style="--limb-delay:820ms" d="M500 190 C530 150, 555 120, 580 80"/>
-              <g class="bloom-leaf" style="--leaf-delay:1050ms">
+              <path class="bloom-limb" pathLength="1" style="--limb-delay:700ms" d="M400 390 C340 350, 280 330, 210 300"/>
+              <path class="bloom-limb" pathLength="1" style="--limb-delay:780ms" d="M400 370 C460 330, 530 310, 600 280"/>
+              <path class="bloom-limb" pathLength="1" style="--limb-delay:900ms" d="M400 330 C360 280, 330 230, 300 180"/>
+              <path class="bloom-limb" pathLength="1" style="--limb-delay:980ms" d="M400 320 C450 270, 490 220, 520 160"/>
+              <path class="bloom-limb bloom-limb-extra" pathLength="1" style="--limb-delay:1200ms" d="M250 290 C210 260, 180 230, 150 190"/>
+              <path class="bloom-limb bloom-limb-extra" pathLength="1" style="--limb-delay:1280ms" d="M560 270 C610 240, 650 210, 690 170"/>
+              <path class="bloom-limb bloom-limb-extra" pathLength="1" style="--limb-delay:1360ms" d="M320 210 C290 170, 270 140, 250 100"/>
+              <path class="bloom-limb bloom-limb-extra" pathLength="1" style="--limb-delay:1440ms" d="M500 190 C530 150, 555 120, 580 80"/>
+              <g class="bloom-leaf" style="--leaf-delay:1750ms">
                 <ellipse cx="230" cy="250" rx="46" ry="28"/>
                 <ellipse cx="190" cy="230" rx="28" ry="18"/>
               </g>
-              <g class="bloom-leaf" style="--leaf-delay:1120ms">
+              <g class="bloom-leaf" style="--leaf-delay:1880ms">
                 <ellipse cx="590" cy="230" rx="50" ry="30"/>
                 <ellipse cx="640" cy="210" rx="30" ry="18"/>
               </g>
-              <g class="bloom-leaf" style="--leaf-delay:1200ms">
+              <g class="bloom-leaf" style="--leaf-delay:2000ms">
                 <ellipse cx="300" cy="150" rx="42" ry="26"/>
                 <ellipse cx="250" cy="120" rx="26" ry="16"/>
               </g>
-              <g class="bloom-leaf" style="--leaf-delay:1280ms">
+              <g class="bloom-leaf" style="--leaf-delay:2120ms">
                 <ellipse cx="520" cy="130" rx="44" ry="26"/>
                 <ellipse cx="570" cy="100" rx="28" ry="16"/>
               </g>
-              <g class="bloom-leaf bloom-leaf-extra" style="--leaf-delay:1360ms">
+              <g class="bloom-leaf bloom-leaf-extra" style="--leaf-delay:2240ms">
                 <ellipse cx="150" cy="180" rx="32" ry="20"/>
                 <ellipse cx="690" cy="160" rx="34" ry="20"/>
               </g>
-              <g class="bloom-leaf bloom-leaf-extra" style="--leaf-delay:1440ms">
+              <g class="bloom-leaf bloom-leaf-extra" style="--leaf-delay:2360ms">
                 <ellipse cx="400" cy="90" rx="54" ry="32"/>
                 <ellipse cx="400" cy="150" rx="36" ry="22"/>
               </g>
@@ -343,16 +343,42 @@ function cardRelationLabel(person: Person): string {
   return CARD_RELATION_UK[raw] ?? relationLabel(person);
 }
 
-function fitCardLabels(): void {
-  svg.querySelectorAll<SVGTextElement>(".node .role").forEach((text) => {
-    const width = Number(text.closest(".node")?.querySelector(".card")?.getAttribute("width") ?? 196);
-    const max = width - 14;
-    let size = 8.5;
+function fitText(text: SVGTextElement, max: number, start: number, min: number): void {
+  let size = start;
+  text.style.fontSize = `${size}px`;
+  while (text.getComputedTextLength() > max && size > min) {
+    size -= 0.25;
     text.style.fontSize = `${size}px`;
-    while (text.getComputedTextLength() > max && size > 6.25) {
-      size -= 0.25;
-      text.style.fontSize = `${size}px`;
-    }
+  }
+}
+
+function fitCardLabels(): void {
+  svg.querySelectorAll<SVGGElement>(".node").forEach((node) => {
+    const width = Number(node.querySelector(".card")?.getAttribute("width") ?? 196);
+    const role = node.querySelector<SVGTextElement>(".role");
+    if (role) fitText(role, width - 14, 8.5, 6.25);
+    const max = width - 56;
+    node.querySelectorAll<SVGTextElement>(".name, .given").forEach((text) => fitText(text, max, 11.5, 9));
+    node.querySelectorAll<SVGTextElement>(".dates, .maiden").forEach((text) => fitText(text, max, 10, 6.5));
+    const given = node.querySelector<SVGTextElement>(".given");
+    if (!given || given.getComputedTextLength() <= max) return;
+    const words = (given.textContent ?? "").trim().split(/\s+/);
+    if (words.length < 2) return;
+    given.replaceChildren();
+    const first = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
+    first.setAttribute("x", "46");
+    first.setAttribute("dy", "0");
+    first.textContent = words[0];
+    const second = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
+    second.setAttribute("x", "46");
+    second.setAttribute("dy", "13");
+    second.textContent = words.slice(1).join(" ");
+    given.append(first, second);
+    fitText(given, max, 11, 9);
+    const dates = node.querySelector<SVGTextElement>(".dates");
+    const maiden = node.querySelector<SVGTextElement>(".maiden");
+    if (dates) dates.setAttribute("y", "80");
+    if (maiden) maiden.setAttribute("y", "96");
   });
 }
 
@@ -617,7 +643,7 @@ function renderTree(): void {
     const dates = datesLine(person);
     const evidence = statusClass(person);
     const fromTrunk = rowYs.length - 1 - rowYs.indexOf(node.y);
-    const delay = (prefersReducedMotion() ? 180 : 420) + fromTrunk * (prefersReducedMotion() ? 90 : 240);
+    const delay = (prefersReducedMotion() ? 900 : 1900) + fromTrunk * (prefersReducedMotion() ? 70 : 140);
     cards.push(`
       <g class="node ${evidence} ${person.highlight ? "root" : ""} ${person.line === "collateral" || person.line === "sibling" || person.line === "spouse" ? "collateral" : ""}"
          data-id="${person.id}" transform="translate(${node.x} ${node.y})" style="--delay:${delay}ms">
@@ -630,8 +656,8 @@ function renderTree(): void {
         <text class="role" x="8" y="15">${evidenceBadge(evidence)} ${escapeXml(cardRelationLabel(person))}</text>
         <text class="name" x="46" y="34">${escapeXml(lang === "en" ? transliterate(person.surname || (person.id === "mariia-maryna" ? "Марія" : person.givenName)) : (person.surname || (person.id === "mariia-maryna" ? "Марія" : person.givenName)))}</text>
         <text class="given" x="46" y="50">${escapeXml(person.surname ? (lang === "en" ? transliterate(`${person.id === "mariia-maryna" ? "Марія" : person.givenName}${person.patronymic ? " " + person.patronymic : ""}`) : `${person.id === "mariia-maryna" ? "Марія" : person.givenName}${person.patronymic ? " " + person.patronymic : ""}`) : (person.patronymic ? (lang === "en" ? transliterate(person.patronymic) : person.patronymic) : ""))}</text>
-        <text class="dates" x="46" y="64">${escapeXml(dates || (person.places[0] ? localizePlace(person.places[0], lang) : "") || nameSubtitle(person, lang))}</text>
-        ${maidenNote(person) ? `<text class="maiden" x="46" y="78">${escapeXml(maidenNote(person))}</text>` : ""}
+        <text class="dates" x="46" y="66">${escapeXml(dates || (person.places[0] ? localizePlace(person.places[0], lang) : "") || nameSubtitle(person, lang))}</text>
+        ${maidenNote(person) ? `<text class="maiden" x="46" y="82">${escapeXml(maidenNote(person))}</text>` : ""}
         </g>
       </g>
     `);
@@ -665,9 +691,9 @@ function renderTree(): void {
     </g>
     <g class="trunk-group">
       <path class="trunk" d="M ${layout.nodes.get("oleksandr")!.x + 70} ${layout.height - 8}
-        C ${layout.nodes.get("oleksandr")!.x + 68} ${layout.height - 40}, ${layout.nodes.get("oleksandr")!.x + 74} ${layout.nodes.get("oleksandr")!.y + 94}, ${layout.nodes.get("oleksandr")!.x + 79} ${layout.nodes.get("oleksandr")!.y + 88}
-        L ${layout.nodes.get("oleksandr")!.x + 97} ${layout.nodes.get("oleksandr")!.y + 88}
-        C ${layout.nodes.get("oleksandr")!.x + 92} ${layout.nodes.get("oleksandr")!.y + 94}, ${layout.nodes.get("oleksandr")!.x + 100} ${layout.height - 40}, ${layout.nodes.get("oleksandr")!.x + 98} ${layout.height - 8} Z"/>
+        C ${layout.nodes.get("oleksandr")!.x + 68} ${layout.height - 40}, ${layout.nodes.get("oleksandr")!.x + 74} ${layout.nodes.get("oleksandr")!.y + layout.nodes.get("oleksandr")!.h + 6}, ${layout.nodes.get("oleksandr")!.x + 79} ${layout.nodes.get("oleksandr")!.y + layout.nodes.get("oleksandr")!.h}
+        L ${layout.nodes.get("oleksandr")!.x + 97} ${layout.nodes.get("oleksandr")!.y + layout.nodes.get("oleksandr")!.h}
+        C ${layout.nodes.get("oleksandr")!.x + 92} ${layout.nodes.get("oleksandr")!.y + layout.nodes.get("oleksandr")!.h + 6}, ${layout.nodes.get("oleksandr")!.x + 100} ${layout.height - 40}, ${layout.nodes.get("oleksandr")!.x + 98} ${layout.height - 8} Z"/>
     </g>
     <g class="branches">${branches.join("")}</g>
     <g class="nodes">${cards.join("")}</g>
@@ -718,11 +744,14 @@ function prefersSimpleIntro(): boolean {
   return prefersReducedMotion() || window.innerWidth < 820;
 }
 
+let bloomStarted = false;
+
 function startBloom(): void {
   const ambient = document.querySelector<HTMLElement>(".ambient");
-  if (!ambient) return;
+  if (!ambient || bloomStarted || stageWrap.hidden) return;
+  bloomStarted = true;
   ambient.classList.add("blooming");
-  const duration = prefersReducedMotion() ? 1600 : prefersSimpleIntro() ? 2200 : 3000;
+  const duration = prefersReducedMotion() ? 1600 : prefersSimpleIntro() ? 2600 : 3000;
   window.setTimeout(() => {
     ambient.classList.remove("blooming");
     ambient.classList.add("bloomed");
@@ -734,9 +763,10 @@ function startIntro(): void {
     settleTree();
     return;
   }
+  if (stageWrap.hidden) return;
   svg.classList.remove("settled");
   svg.classList.add("grown");
-  introTimer = window.setTimeout(settleTree, prefersReducedMotion() ? 2200 : prefersSimpleIntro() ? 2800 : 3400);
+  introTimer = window.setTimeout(settleTree, prefersReducedMotion() ? 2400 : prefersSimpleIntro() ? 3200 : 3600);
 }
 
 function escapeXml(value: string): string {
@@ -1453,7 +1483,11 @@ function setMode(mode: ViewMode, persist = true): void {
   document.querySelector("#mode-list")?.classList.toggle("active", list);
   document.body.classList.toggle("list-mode", list);
   if (list) renderList();
-  else initialView();
+  else {
+    startBloom();
+    startIntro();
+    initialView();
+  }
 }
 
 function searchPeople(query: string): Person[] {
@@ -1683,10 +1717,21 @@ function bindUi(): void {
     document.querySelector(".topbar")!.classList.toggle("search-open");
     if (document.querySelector(".topbar")!.classList.contains("search-open")) searchInput.focus();
   });
-  document.querySelector("#more-toggle")!.addEventListener("click", () => {
+  document.querySelector("#more-toggle")!.addEventListener("click", (ev) => {
+    ev.stopPropagation();
     const menu = document.querySelector<HTMLElement>("#more-menu")!;
     menu.hidden = !menu.hidden;
     document.querySelector("#more-toggle")!.setAttribute("aria-expanded", String(!menu.hidden));
+    if (!menu.hidden) placeMoreMenu();
+  });
+  document.addEventListener("pointerdown", (ev) => {
+    const menu = document.querySelector<HTMLElement>("#more-menu");
+    const wrap = document.querySelector("#more-toggle");
+    if (!menu || menu.hidden) return;
+    const target = ev.target as Node;
+    if (menu.contains(target) || wrap?.contains(target)) return;
+    menu.hidden = true;
+    document.querySelector("#more-toggle")!.setAttribute("aria-expanded", "false");
   });
   document.querySelector("#legend-toggle")!.addEventListener("click", () => {
     const sheet = document.querySelector<HTMLElement>("#legend-sheet")!;
@@ -1739,8 +1784,22 @@ function bindUi(): void {
   });
 }
 
+function placeMoreMenu(): void {
+  const menu = document.querySelector<HTMLElement>("#more-menu");
+  const button = document.querySelector<HTMLElement>("#more-toggle");
+  if (!menu || !button || menu.hidden) return;
+  const rect = button.getBoundingClientRect();
+  menu.style.position = "fixed";
+  menu.style.top = `${Math.round(rect.bottom + 6)}px`;
+  menu.style.right = "auto";
+  const width = Math.max(menu.offsetWidth, 180);
+  const left = Math.max(8, Math.min(rect.left, window.innerWidth - width - 8));
+  menu.style.left = `${Math.round(left)}px`;
+}
+
 renderChrome();
-startBloom();
+stageWrap.hidden = viewMode === "list";
+listWrap.hidden = viewMode !== "list";
 renderTree();
 bindStage();
 bindUi();
