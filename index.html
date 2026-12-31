@@ -4,10 +4,36 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta
+      id="meta-description"
       name="description"
       content="Інтерактивне родовідне дерево Олександра Миколайовича Нестеренка: архівні записи, родинні розповіді та гіпотези."
     />
     <title>Родовід Нестеренків</title>
+    <script>
+      (function () {
+        try {
+          var params = new URLSearchParams(location.search);
+          var fromUrl = params.get("lang");
+          var saved = localStorage.getItem("nesterenko-lang");
+          var lang = fromUrl === "en" || fromUrl === "uk" ? fromUrl : saved === "en" || saved === "uk" ? saved : "";
+          if (!lang) {
+            var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+            var uk = false;
+            for (var i = 0; i < list.length; i++) {
+              var code = String(list[i] || "").toLowerCase();
+              if (code === "uk" || code.indexOf("uk-") === 0 || code === "ru" || code.indexOf("ru-") === 0) uk = true;
+            }
+            lang = uk ? "uk" : "en";
+          }
+          document.documentElement.lang = lang;
+          if (lang === "en") {
+            document.title = "Nesterenko family tree";
+            var meta = document.querySelector('meta[name="description"]');
+            if (meta) meta.setAttribute("content", "Interactive family tree of Oleksandr Mykolaiovych Nesterenko: archive records, family accounts, and hypotheses.");
+          }
+        } catch (e) {}
+      })();
+    </script>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
