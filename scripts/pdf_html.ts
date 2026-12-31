@@ -275,7 +275,6 @@ export function buildPrintHtml(data: FamilyData, lang: Lang, generatedOn: string
       ${name.secondary ? `<div class="given">${escapeHtml(name.secondary)}</div>` : ""}
       ${maiden ? `<div class="maiden">${escapeHtml(maiden)}</div>` : ""}
       ${dates ? `<div class="dates">${escapeHtml(dates)}</div>` : ""}
-      <div class="pid">${escapeHtml(person.id)}</div>
     </article>`;
   }).join("");
 
@@ -323,14 +322,13 @@ export function buildPrintHtml(data: FamilyData, lang: Lang, generatedOn: string
     .card.family { border-color: #1d6f8a; background: #f4f9fb; }
     .card.hypothesis { border-style: dashed; border-color: #c47a12; background: #fff8ea; }
     .card.root { background: #1b4332; border-color: #143426; color: #f4fbf6; }
-    .role, .maiden, .dates, .pid { font-size: 10px; line-height: 1.2; }
+    .role, .maiden, .dates { font-size: 10px; line-height: 1.2; }
     .role { font-weight: 700; color: #1f4b37; }
     .card.family .role { color: #1d6f8a; }
     .card.hypothesis .role { color: #8a5410; }
-    .card.root .role, .card.root .maiden, .card.root .dates, .card.root .pid { color: #d8efe3; }
-    .name, .given { margin-top: 2px; font-size: 12px; line-height: 1.2; font-weight: 700; overflow-wrap: normal; word-break: normal; }
+    .card.root .role, .card.root .maiden, .card.root .dates { color: #d8efe3; }
+    .name, .given { margin-top: 3px; font-size: 16px; line-height: 1.2; font-weight: 700; overflow-wrap: normal; word-break: normal; }
     .maiden, .dates { margin-top: 2px; color: #36453c; overflow-wrap: anywhere; }
-    .pid { margin-top: 2px; color: #5a6358; }
   </style>
 </head>
 <body>

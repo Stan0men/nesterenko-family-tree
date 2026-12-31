@@ -4,6 +4,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { FamilyData } from "../src/types.ts";
 import { pdfFileName } from "./pdf_html.ts";
+import { formalName } from "./pdf_labels.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const data = JSON.parse(readFileSync(join(root, "data/family.json"), "utf8")) as FamilyData;
@@ -43,7 +44,7 @@ function assert(condition: boolean, message: string): void {
 
 function pdfText(path: string): string {
   try {
-    return execFileSync("pdftotext", ["-layout", path, "-"], { encoding: "utf8" });
+    return execFileSync("pdftotext", [path, "-"], { encoding: "utf8" });
   } catch (error) {
     const code = error && typeof error === "object" && "code" in error ? String(error.code) : "";
     if (code === "ENOENT") throw new Error("pdftotext is required to check the generated PDFs");
@@ -59,6 +60,7 @@ function hasBanned(text: string, word: string): boolean {
 for (const lang of ["uk", "en"] as const) {
   const path = join(root, "public", pdfFileName(lang));
   const text = pdfText(path);
+  const flat = text.replace(/\s+/g, " ");
   let pages = "";
   try {
     pages = execFileSync("pdfinfo", [path], { encoding: "utf8" });
@@ -69,7 +71,9 @@ for (const lang of ["uk", "en"] as const) {
   }
   assert(/Pages:\s+1\b/.test(pages), `${lang} PDF must be one page`);
   for (const person of data.people) {
-    assert(text.includes(person.id), `${lang} PDF is missing person id ${person.id}`);
+    const name = formalName(person, lang);
+    assert(flat.includes(name), `${lang} PDF is missing ${name}`);
+    assert(!text.includes(person.id), `${lang} PDF still prints internal id ${person.id}`);
   }
   for (const word of BANNED) {
     assert(!hasBanned(text, word), `${lang} PDF contains banned diminutive ${word}`);
