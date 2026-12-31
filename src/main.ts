@@ -40,6 +40,7 @@ if (isLang(new URLSearchParams(location.search).get("lang"))) {
   localStorage.setItem(LANG_KEY, lang);
 }
 document.documentElement.lang = lang;
+let langFade = 0;
 let selectedId: string | null = null;
 let hoverId: string | null = null;
 let branchFocus: "paternal" | "maternal" | null = null;
@@ -88,9 +89,9 @@ app.innerHTML = `
           <button class="line-label maternal" type="button" data-branch="maternal" aria-pressed="false"></button>
         </div>
       </div>
-      <div class="lang-switch" id="lang-switch" role="group" aria-label="Language / Мова" title="Language / Мова">
+      <div class="seg lang-switch" id="lang-switch" data-lang="uk" role="group" aria-label="Language / Мова" title="Language / Мова">
+        <span class="seg-thumb" aria-hidden="true"></span>
         <button type="button" data-lang="uk" aria-pressed="true">UA</button>
-        <span class="lang-sep" aria-hidden="true">|</span>
         <button type="button" data-lang="en" aria-pressed="false">EN</button>
       </div>
       <div class="toolbar">
@@ -103,21 +104,17 @@ app.innerHTML = `
         <div class="desktop-actions">
           <a class="btn pdf" id="pdf-link" download></a>
         </div>
-        <div class="more-wrap">
-          <button class="btn ghost icon-only" id="more-toggle" type="button" aria-expanded="false">⋮</button>
-          <div class="more-menu" id="more-menu" hidden>
-            <button class="btn ghost line-label paternal" type="button" data-branch="paternal" aria-pressed="false"></button>
-            <button class="btn ghost line-label maternal" type="button" data-branch="maternal" aria-pressed="false"></button>
-            <a class="btn pdf" id="pdf-link-mobile" download></a>
-          </div>
-        </div>
+        <a class="btn ghost icon-only pdf-icon" id="pdf-link-mobile" download aria-label="PDF">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M5 18h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
         <div class="mobile-lines">
           <button class="line-label paternal" type="button" data-branch="paternal" aria-pressed="false"></button>
           <button class="line-label maternal" type="button" data-branch="maternal" aria-pressed="false"></button>
         </div>
-        <div class="mode-toggle" role="group" aria-label="Tree / List">
-          <button class="btn ghost" id="mode-tree" type="button" data-i18n="treeMode"></button>
-          <button class="btn ghost" id="mode-list" type="button" data-i18n="listMode"></button>
+        <div class="seg mode-toggle" id="mode-toggle" data-mode="tree" role="group" aria-label="Tree / List">
+          <span class="seg-thumb" aria-hidden="true"></span>
+          <button type="button" id="mode-tree" data-i18n="treeMode"></button>
+          <button type="button" id="mode-list" data-i18n="listMode"></button>
         </div>
       </div>
     </header>
@@ -1263,31 +1260,10 @@ function renderLegend(): void {
   document.querySelector("#legend-sheet")!.innerHTML = legendHtml;
 }
 
-function renderChrome(): void {
+function syncLangSwitch(): void {
   const strings = ui();
-  document.querySelector("h1")!.textContent = strings.siteTitle;
-  document.querySelector(".short-title")!.textContent = strings.shortTitle;
-  document.querySelector("#legend-toggle")!.textContent = strings.legendButton;
-  document.querySelector("#more-toggle")!.setAttribute("aria-label", strings.moreMenu);
-  document.querySelector("#search-toggle")!.setAttribute("aria-label", strings.search);
-  document.documentElement.lang = lang;
-  document.title = strings.pageTitle;
-  document.querySelector("#meta-description")?.setAttribute("content", strings.metaDescription);
-  document.querySelectorAll<HTMLButtonElement>("[data-branch='paternal']").forEach((btn) => {
-    btn.textContent = btn.closest(".mobile-lines, .more-menu") ? strings.paternalShort : strings.paternalLine;
-    btn.setAttribute("aria-label", strings.paternalLine);
-  });
-  document.querySelectorAll<HTMLButtonElement>("[data-branch='maternal']").forEach((btn) => {
-    btn.textContent = btn.closest(".mobile-lines, .more-menu") ? strings.maternalShort : strings.maternalLine;
-    btn.setAttribute("aria-label", strings.maternalLine);
-  });
-  searchInput.placeholder = strings.searchPlaceholder;
-  for (const id of ["#pdf-link", "#pdf-link-mobile"]) {
-    const pdf = document.querySelector<HTMLAnchorElement>(id)!;
-    pdf.href = asset(data.meta.pdf);
-    pdf.textContent = strings.downloadPdf;
-  }
   const langSwitch = document.querySelector<HTMLElement>("#lang-switch")!;
+  langSwitch.dataset.lang = lang;
   langSwitch.setAttribute("aria-label", strings.languageSwitch);
   langSwitch.setAttribute("title", strings.languageSwitch);
   langSwitch.querySelectorAll<HTMLButtonElement>("[data-lang]").forEach((btn) => {
@@ -1295,6 +1271,35 @@ function renderChrome(): void {
     btn.classList.toggle("active", active);
     btn.setAttribute("aria-pressed", String(active));
   });
+}
+
+function renderChrome(): void {
+  const strings = ui();
+  document.querySelector("h1")!.textContent = strings.siteTitle;
+  document.querySelector(".short-title")!.textContent = strings.shortTitle;
+  document.querySelector("#legend-toggle")!.textContent = strings.legendButton;
+  document.querySelector("#search-toggle")!.setAttribute("aria-label", strings.search);
+  document.querySelector("#search-toggle")!.setAttribute("title", strings.search);
+  document.documentElement.lang = lang;
+  document.title = strings.pageTitle;
+  document.querySelector("#meta-description")?.setAttribute("content", strings.metaDescription);
+  document.querySelectorAll<HTMLButtonElement>("[data-branch='paternal']").forEach((btn) => {
+    btn.textContent = btn.closest(".mobile-lines") ? strings.paternalShort : strings.paternalLine;
+    btn.setAttribute("aria-label", strings.paternalLine);
+  });
+  document.querySelectorAll<HTMLButtonElement>("[data-branch='maternal']").forEach((btn) => {
+    btn.textContent = btn.closest(".mobile-lines") ? strings.maternalShort : strings.maternalLine;
+    btn.setAttribute("aria-label", strings.maternalLine);
+  });
+  searchInput.placeholder = strings.searchPlaceholder;
+  const pdf = document.querySelector<HTMLAnchorElement>("#pdf-link")!;
+  pdf.href = asset(data.meta.pdf);
+  pdf.textContent = strings.downloadPdf;
+  const pdfMobile = document.querySelector<HTMLAnchorElement>("#pdf-link-mobile")!;
+  pdfMobile.href = asset(data.meta.pdf);
+  pdfMobile.setAttribute("aria-label", strings.downloadPdf);
+  pdfMobile.setAttribute("title", strings.downloadPdf);
+  syncLangSwitch();
   document.querySelector("#mode-tree")!.textContent = strings.treeMode;
   document.querySelector("#mode-list")!.textContent = strings.listMode;
   document.querySelectorAll<HTMLElement>("[data-i18n]").forEach((el) => {
@@ -1551,6 +1556,9 @@ function setMode(mode: ViewMode, persist = true): void {
   stageWrap.hidden = list;
   document.querySelector("#mode-tree")?.classList.toggle("active", !list);
   document.querySelector("#mode-list")?.classList.toggle("active", list);
+  document.querySelector("#mode-toggle")?.setAttribute("data-mode", mode);
+  document.querySelector("#mode-tree")?.setAttribute("aria-pressed", String(!list));
+  document.querySelector("#mode-list")?.setAttribute("aria-pressed", String(list));
   document.body.classList.toggle("list-mode", list);
   if (list) renderList();
   else {
@@ -1777,13 +1785,18 @@ function bindUi(): void {
     const url = new URL(location.href);
     url.searchParams.set("lang", lang);
     history.replaceState(null, "", url);
-    renderChrome();
-    renderTree();
-    if (viewMode === "tree") initialView();
-    settleTree();
-    if (selectedId) openPerson(selectedId);
-    if (viewMode === "list") renderList();
-    document.querySelector<HTMLElement>("#more-menu")!.hidden = true;
+    syncLangSwitch();
+    document.body.classList.add("lang-switching");
+    window.clearTimeout(langFade);
+    langFade = window.setTimeout(() => {
+      renderChrome();
+      renderTree();
+      if (viewMode === "tree") initialView();
+      settleTree();
+      if (selectedId) openPerson(selectedId);
+      if (viewMode === "list") renderList();
+      requestAnimationFrame(() => document.body.classList.remove("lang-switching"));
+    }, 180);
   };
   document.querySelector("#lang-switch")!.addEventListener("click", (ev) => {
     const btn = (ev.target as HTMLElement).closest<HTMLButtonElement>("[data-lang]");
@@ -1793,22 +1806,6 @@ function bindUi(): void {
   document.querySelector("#search-toggle")!.addEventListener("click", () => {
     document.querySelector(".topbar")!.classList.toggle("search-open");
     if (document.querySelector(".topbar")!.classList.contains("search-open")) searchInput.focus();
-  });
-  document.querySelector("#more-toggle")!.addEventListener("click", (ev) => {
-    ev.stopPropagation();
-    const menu = document.querySelector<HTMLElement>("#more-menu")!;
-    menu.hidden = !menu.hidden;
-    document.querySelector("#more-toggle")!.setAttribute("aria-expanded", String(!menu.hidden));
-    if (!menu.hidden) placeMoreMenu();
-  });
-  document.addEventListener("pointerdown", (ev) => {
-    const menu = document.querySelector<HTMLElement>("#more-menu");
-    const wrap = document.querySelector("#more-toggle");
-    if (!menu || menu.hidden) return;
-    const target = ev.target as Node;
-    if (menu.contains(target) || wrap?.contains(target)) return;
-    menu.hidden = true;
-    document.querySelector("#more-toggle")!.setAttribute("aria-expanded", "false");
   });
   document.querySelector("#legend-toggle")!.addEventListener("click", () => {
     const sheet = document.querySelector<HTMLElement>("#legend-sheet")!;
@@ -1821,8 +1818,6 @@ function bindUi(): void {
     btn.addEventListener("click", () => {
       const branch = btn.dataset.branch as "paternal" | "maternal";
       setBranchFocus(branchFocus === branch ? null : branch);
-      const menu = document.querySelector<HTMLElement>("#more-menu");
-      if (menu) menu.hidden = true;
     });
   });
   sheetBackdrop.addEventListener("click", closePanel);
@@ -1860,19 +1855,6 @@ function bindUi(): void {
     if (!selectedId) initialView();
     else applyTransformNow();
   });
-}
-
-function placeMoreMenu(): void {
-  const menu = document.querySelector<HTMLElement>("#more-menu");
-  const button = document.querySelector<HTMLElement>("#more-toggle");
-  if (!menu || !button || menu.hidden) return;
-  const rect = button.getBoundingClientRect();
-  menu.style.position = "fixed";
-  menu.style.top = `${Math.round(rect.bottom + 6)}px`;
-  menu.style.right = "auto";
-  const width = Math.max(menu.offsetWidth, 180);
-  const left = Math.max(8, Math.min(rect.left, window.innerWidth - width - 8));
-  menu.style.left = `${Math.round(left)}px`;
 }
 
 renderChrome();
