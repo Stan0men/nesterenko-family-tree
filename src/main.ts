@@ -1182,9 +1182,9 @@ function setBranchFocus(branch: "paternal" | "maternal" | null): void {
   applyHighlight();
   if (viewMode === "list") {
     if (branch) {
-      data.people.filter((person) => person.branch === branch).forEach((person) => expandedNodes.add(person.id));
+      data.people.filter((person) => person.branch === branch || person.branch === "self").forEach((person) => expandedNodes.add(person.id));
       renderList();
-      document.querySelector(`.outline-line.${branch}`)?.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
+      scrollListTo(`#outline-${branch}`);
     }
     return;
   }
@@ -1349,41 +1349,77 @@ function partnerMarkup(person: Person): string {
     .join("");
 }
 
-function outlineKids(id: string, skip: Set<string>, walkUp: boolean): string[] {
+function birthYear(person: Person): number {
+  return person.birth?.year ?? 9999;
+}
+
+function byOlderFirst(a: string, b: string): number {
+  const left = peopleById.get(a);
+  const right = peopleById.get(b);
+  if (!left || !right) return 0;
+  const gen = generationNumber(b) - generationNumber(a);
+  if (gen) return gen;
+  const year = birthYear(left) - birthYear(right);
+  if (year) return year;
+  return personName(left, lang).localeCompare(personName(right, lang), lang === "en" ? "en" : "uk");
+}
+
+function outlineKids(id: string, skip: Set<string>): string[] {
   const person = peopleById.get(id);
   if (!person) return [];
   const kids: string[] = [];
-  if (walkUp) {
-    for (const parentId of [person.fatherId, person.motherId]) {
-      if (parentId && !skip.has(parentId)) kids.push(parentId);
-    }
-  }
-  for (const childId of childrenOf.get(id) ?? []) {
-    if (!skip.has(childId)) kids.push(childId);
-  }
-  const root = peopleById.get(data.meta.rootId);
+  const add = (childId: string) => {
+    if (!skip.has(childId) && !kids.includes(childId)) kids.push(childId);
+  };
+  for (const childId of childrenOf.get(id) ?? []) add(childId);
   for (const partnerId of partnerIds(person)) {
-    if (partnerId === root?.fatherId || partnerId === root?.motherId) continue;
-    const partner = peopleById.get(partnerId);
-    for (const parentId of [partner?.fatherId, partner?.motherId]) {
-      if (parentId && !skip.has(parentId)) kids.push(parentId);
-    }
+    for (const childId of childrenOf.get(partnerId) ?? []) add(childId);
   }
-  return kids;
+  return kids.sort((a, b) => {
+    const left = peopleById.get(a);
+    const right = peopleById.get(b);
+    const year = birthYear(left ?? person) - birthYear(right ?? person);
+    if (year) return year;
+    return (left ? personName(left, lang) : a).localeCompare(right ? personName(right, lang) : b, lang === "en" ? "en" : "uk");
+  });
 }
 
-function renderOutlineNode(id: string, skip: Set<string>, walkUp = true): string {
+function lineRoots(branch: "paternal" | "maternal"): string[] {
+  const roots = data.people.filter((person) => person.branch === branch && !person.fatherId && !person.motherId);
+  const ranked = [...roots].sort((a, b) => {
+    const gen = generationNumber(b.id) - generationNumber(a.id);
+    if (gen) return gen;
+    if (a.sex !== b.sex) return a.sex === "m" ? -1 : b.sex === "m" ? 1 : 0;
+    return byOlderFirst(a.id, b.id);
+  });
+  const chosen: string[] = [];
+  const seen = new Set<string>();
+  for (const person of ranked) {
+    if (seen.has(person.id)) continue;
+    const anchored = partnerIds(person).some((partnerId) => {
+      const partner = peopleById.get(partnerId);
+      return Boolean(partner?.fatherId || partner?.motherId);
+    });
+    if (anchored) continue;
+    chosen.push(person.id);
+    seen.add(person.id);
+    partnerIds(person).forEach((partnerId) => seen.add(partnerId));
+  }
+  return chosen;
+}
+
+function renderOutlineNode(id: string, skip: Set<string>): string {
   if (skip.has(id)) return "";
   const person = peopleById.get(id);
   if (!person) return "";
   skip.add(id);
   partnerIds(person).forEach((partnerId) => skip.add(partnerId));
   const strings = ui();
-  const nestedIds = outlineKids(id, skip, walkUp);
+  const nestedIds = outlineKids(id, skip);
   const open = expandedNodes.has(id);
   const dates = datesLine(person);
   const evidence = statusClass(person);
-  const kids = open ? nestedIds.map((childId) => renderOutlineNode(childId, skip, walkUp)).join("") : "";
+  const kids = open ? nestedIds.map((childId) => renderOutlineNode(childId, skip)).join("") : "";
   return `
     <li class="outline-node">
       <div class="outline-row ${evidence}">
@@ -1406,71 +1442,80 @@ function renderOutlineNode(id: string, skip: Set<string>, walkUp = true): string
 function seedExpanded(): void {
   if (listExpandReady) return;
   listExpandReady = true;
-  expandedNodes.add(data.meta.rootId);
-  expandedNodes.add("oksana");
-  expandedNodes.add("mykola-vasylovych");
-  expandedNodes.add("nataliia");
+  for (const id of [...lineRoots("paternal"), ...lineRoots("maternal")]) expandedNodes.add(id);
+}
+
+let lastListActionAt = 0;
+
+function listActionAllowed(): boolean {
+  const now = Date.now();
+  if (now - lastListActionAt < 320) return false;
+  lastListActionAt = now;
+  return true;
+}
+
+function rerenderList(): void {
+  const top = listWrap.scrollTop;
+  renderList();
+  listWrap.scrollTop = top;
+}
+
+function scrollListTo(selector: string): void {
+  const section = document.querySelector<HTMLElement>(selector);
+  if (!section) return;
+  const top = section.getBoundingClientRect().top - listWrap.getBoundingClientRect().top + listWrap.scrollTop;
+  listWrap.scrollTo({ top: Math.max(0, top - 8), behavior: prefersReducedMotion() ? "auto" : "smooth" });
+}
+
+function bindListUi(): void {
+  listWrap.addEventListener("click", (ev) => {
+    const target = ev.target as HTMLElement | null;
+    if (!target) return;
+    const toggle = target.closest<HTMLButtonElement>("[data-toggle]");
+    if (toggle && listWrap.contains(toggle)) {
+      if (!listActionAllowed()) return;
+      const id = toggle.dataset.toggle!;
+      if (expandedNodes.has(id)) expandedNodes.delete(id);
+      else expandedNodes.add(id);
+      rerenderList();
+      return;
+    }
+    if (target.closest("#expand-all")) {
+      if (!listActionAllowed()) return;
+      data.people.forEach((person) => expandedNodes.add(person.id));
+      rerenderList();
+      return;
+    }
+    if (target.closest("#collapse-all")) {
+      if (!listActionAllowed()) return;
+      expandedNodes.clear();
+      rerenderList();
+      return;
+    }
+    const go = target.closest<HTMLButtonElement>("[data-goto]");
+    if (go && listWrap.contains(go)) openPerson(go.dataset.goto!);
+  });
 }
 
 function renderList(): void {
   seedExpanded();
   const strings = ui();
-  const root = peopleById.get(data.meta.rootId)!;
-  const skip = new Set<string>([root.id, ...partnerIds(root)]);
-  const sister = (childrenOf.get(root.fatherId ?? "") ?? []).filter((id) => id !== root.id);
-  const sisterHtml = sister.map((id) => renderOutlineNode(id, skip, false)).join("");
-  const fatherHtml = root.fatherId ? renderOutlineNode(root.fatherId, new Set(skip)) : "";
-  const motherHtml = root.motherId ? renderOutlineNode(root.motherId, new Set(skip)) : "";
-  const dates = datesLine(root);
+  const paternalHtml = lineRoots("paternal").map((id) => renderOutlineNode(id, new Set<string>())).join("");
+  const maternalHtml = lineRoots("maternal").map((id) => renderOutlineNode(id, new Set<string>())).join("");
   listWrap.innerHTML = `
     <div class="outline-tools">
       <button type="button" class="btn ghost" id="expand-all">${strings.expandAll}</button>
       <button type="button" class="btn ghost" id="collapse-all">${strings.collapseAll}</button>
     </div>
-    <section class="outline-root">
-      <div class="outline-row ${statusClass(root)}">
-        <span class="outline-toggle spacer"></span>
-        <button type="button" class="outline-open" data-goto="${root.id}">
-          <span class="gen-badge">1 ${strings.generationShort}</span>
-          <span class="evidence-badge">${evidenceBadge(statusClass(root))}</span>
-          <strong>${escapeXml(personName(root, lang))}</strong>
-          ${maidenNote(root) ? `<span class="outline-maiden">${escapeXml(maidenNote(root))}</span>` : ""}
-          <span class="outline-rel">${escapeXml(relationLabel(root))}</span>
-          ${dates ? `<span class="outline-dates">${escapeXml(dates)}</span>` : ""}
-        </button>
-        ${partnerMarkup(root)}
-      </div>
-      ${sisterHtml ? `<ul class="outline-children">${sisterHtml}</ul>` : ""}
-    </section>
     <section class="outline-line paternal" id="outline-paternal">
       <h2>${escapeXml(strings.paternalLine)}</h2>
-      <ul class="outline">${fatherHtml}</ul>
+      <ul class="outline">${paternalHtml}</ul>
     </section>
     <section class="outline-line maternal" id="outline-maternal">
       <h2>${escapeXml(strings.maternalLine)}</h2>
-      <ul class="outline">${motherHtml}</ul>
+      <ul class="outline">${maternalHtml}</ul>
     </section>
   `;
-  listWrap.querySelectorAll<HTMLButtonElement>("[data-goto]").forEach((btn) => {
-    btn.addEventListener("click", () => openPerson(btn.dataset.goto!));
-  });
-  listWrap.querySelectorAll<HTMLButtonElement>("[data-toggle]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const id = btn.dataset.toggle!;
-      if (expandedNodes.has(id)) expandedNodes.delete(id);
-      else expandedNodes.add(id);
-      renderList();
-    });
-  });
-  listWrap.querySelector("#expand-all")?.addEventListener("click", () => {
-    data.people.forEach((person) => expandedNodes.add(person.id));
-    renderList();
-  });
-  listWrap.querySelector("#collapse-all")?.addEventListener("click", () => {
-    expandedNodes.clear();
-    expandedNodes.add(data.meta.rootId);
-    renderList();
-  });
 }
 
 function setMode(mode: ViewMode, persist = true): void {
@@ -1737,6 +1782,7 @@ function bindUi(): void {
     const sheet = document.querySelector<HTMLElement>("#legend-sheet")!;
     sheet.hidden = !sheet.hidden;
   });
+  bindListUi();
   document.querySelector("#mode-tree")!.addEventListener("click", () => setMode("tree"));
   document.querySelector("#mode-list")!.addEventListener("click", () => setMode("list"));
   document.querySelectorAll<HTMLButtonElement>("[data-branch]").forEach((btn) => {
