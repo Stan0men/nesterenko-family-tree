@@ -43,7 +43,7 @@ body {
 .topbar {
   display: flex;
   gap: 16px;
-  justify-content: space-between;
+  justify-content: flex-start;
   align-items: flex-end;
   padding: 16px 18px 10px;
   background: rgba(253, 251, 245, 0.86);
@@ -54,6 +54,7 @@ body {
   z-index: 5;
 }
 
+.brand { margin-right: auto; }
 .brand h1 {
   margin: 0;
   font-family: "Cormorant Garamond", Georgia, serif;
@@ -508,6 +509,34 @@ body.intro-finished .page > :not(.intro-screen) { opacity: 1; transition: opacit
   border-radius: 0;
 }
 .mode-toggle { display: inline-flex; gap: 6px; }
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid #c9b89a;
+  border-radius: 999px;
+  background: #fffdf8;
+  flex: 0 0 auto;
+}
+.lang-switch button {
+  min-width: 40px;
+  min-height: 34px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--green-deep);
+  font: inherit;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  padding: 4px 10px;
+}
+.lang-switch button.active {
+  background: var(--green-deep);
+  color: #f4fbf6;
+}
+.lang-sep { color: #8a7355; font-weight: 700; padding: 0 1px; }
 .short-title, .legend-toggle, .legend-sheet, .more-wrap, #search-toggle { display: none; }
 .desktop-actions { display: contents; }
 .mode-toggle .btn.active { background: var(--green-deep); color: #f4fbf6; border-color: var(--green-deep); }
@@ -849,6 +878,11 @@ body.list-mode .legend-bar { display: flex; }
   .brand { min-width: 0; flex: 1; }
   .toolbar { width: 100%; flex-basis: 100%; }
   .eyebrow, .brand h1, .line-labels, .legend-bar, .desktop-actions, .hint { display: none; }
+  .topbar { display: flex; flex-wrap: wrap; align-items: center; }
+  .brand { order: 1; flex: 1 1 auto; min-width: 0; }
+  .lang-switch { order: 2; margin-left: auto; }
+  .lang-switch button { min-width: 44px; min-height: 44px; padding: 6px 10px; }
+  .toolbar { order: 3; }
   .mobile-lines { display: flex; gap: 6px; width: 100%; }
   .mobile-lines .line-label {
     flex: 1;
@@ -882,7 +916,7 @@ body.list-mode .legend-bar { display: flex; }
     font-size: 1.2rem;
   }
   .search { display: none; }
-  .topbar.search-open .brand, .topbar.search-open .mode-toggle, .topbar.search-open .more-wrap { display: none; }
+  .topbar.search-open .brand, .topbar.search-open .mode-toggle, .topbar.search-open .more-wrap, .topbar.search-open .lang-switch { display: none; }
   .topbar.search-open .search { display: block; flex: 1; }
   .search input { width: 100%; min-height: 44px; }
   .more-wrap { position: relative; }

@@ -1,6 +1,6 @@
 import familyJson from "../data/family.json";
 import "./styles.css";
-import { t, type Lang } from "./i18n";
+import { LANG_KEY, isLang, readLang, t, type Lang } from "./i18n";
 import {
   localizeCitation,
   localizeDate,
@@ -35,8 +35,11 @@ for (const person of data.people) {
   }
 }
 
-const LANG_KEY = "nesterenko-lang";
-let lang: Lang = localStorage.getItem(LANG_KEY) === "en" ? "en" : "uk";
+let lang: Lang = readLang();
+if (isLang(new URLSearchParams(location.search).get("lang"))) {
+  localStorage.setItem(LANG_KEY, lang);
+}
+document.documentElement.lang = lang;
 let selectedId: string | null = null;
 let hoverId: string | null = null;
 let branchFocus: "paternal" | "maternal" | null = null;
@@ -85,6 +88,11 @@ app.innerHTML = `
           <button class="line-label maternal" type="button" data-branch="maternal" aria-pressed="false"></button>
         </div>
       </div>
+      <div class="lang-switch" id="lang-switch" role="group" aria-label="Language / Мова" title="Language / Мова">
+        <button type="button" data-lang="uk" aria-pressed="true">UA</button>
+        <span class="lang-sep" aria-hidden="true">|</span>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
       <div class="toolbar">
         <button class="btn ghost icon-only" id="search-toggle" type="button" aria-label="Search">⌕</button>
         <label class="search">
@@ -94,7 +102,6 @@ app.innerHTML = `
         </label>
         <div class="desktop-actions">
           <a class="btn pdf" id="pdf-link" download></a>
-          <button class="btn ghost" id="lang-toggle" type="button"></button>
         </div>
         <div class="more-wrap">
           <button class="btn ghost icon-only" id="more-toggle" type="button" aria-expanded="false">⋮</button>
@@ -102,7 +109,6 @@ app.innerHTML = `
             <button class="btn ghost line-label paternal" type="button" data-branch="paternal" aria-pressed="false"></button>
             <button class="btn ghost line-label maternal" type="button" data-branch="maternal" aria-pressed="false"></button>
             <a class="btn pdf" id="pdf-link-mobile" download></a>
-            <button class="btn ghost" id="lang-toggle-mobile" type="button"></button>
           </div>
         </div>
         <div class="mobile-lines">
@@ -1265,7 +1271,8 @@ function renderChrome(): void {
   document.querySelector("#more-toggle")!.setAttribute("aria-label", strings.moreMenu);
   document.querySelector("#search-toggle")!.setAttribute("aria-label", strings.search);
   document.documentElement.lang = lang;
-  document.title = lang === "en" ? "Nesterenko family tree" : "Родовід Нестеренків";
+  document.title = strings.pageTitle;
+  document.querySelector("#meta-description")?.setAttribute("content", strings.metaDescription);
   document.querySelectorAll<HTMLButtonElement>("[data-branch='paternal']").forEach((btn) => {
     btn.textContent = btn.closest(".mobile-lines, .more-menu") ? strings.paternalShort : strings.paternalLine;
     btn.setAttribute("aria-label", strings.paternalLine);
@@ -1280,8 +1287,14 @@ function renderChrome(): void {
     pdf.href = asset(data.meta.pdf);
     pdf.textContent = strings.downloadPdf;
   }
-  document.querySelector("#lang-toggle")!.textContent = strings.lang;
-  document.querySelector("#lang-toggle-mobile")!.textContent = strings.lang;
+  const langSwitch = document.querySelector<HTMLElement>("#lang-switch")!;
+  langSwitch.setAttribute("aria-label", strings.languageSwitch);
+  langSwitch.setAttribute("title", strings.languageSwitch);
+  langSwitch.querySelectorAll<HTMLButtonElement>("[data-lang]").forEach((btn) => {
+    const active = btn.dataset.lang === lang;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-pressed", String(active));
+  });
   document.querySelector("#mode-tree")!.textContent = strings.treeMode;
   document.querySelector("#mode-list")!.textContent = strings.listMode;
   document.querySelectorAll<HTMLElement>("[data-i18n]").forEach((el) => {
@@ -1757,9 +1770,13 @@ function bindUi(): void {
   });
   document.addEventListener("fullscreenchange", syncFullscreenButton);
   document.addEventListener("webkitfullscreenchange", syncFullscreenButton);
-  const toggleLang = () => {
-    lang = lang === "uk" ? "en" : "uk";
+  const setLang = (next: Lang) => {
+    if (next === lang) return;
+    lang = next;
     localStorage.setItem(LANG_KEY, lang);
+    const url = new URL(location.href);
+    url.searchParams.set("lang", lang);
+    history.replaceState(null, "", url);
     renderChrome();
     renderTree();
     if (viewMode === "tree") initialView();
@@ -1768,8 +1785,11 @@ function bindUi(): void {
     if (viewMode === "list") renderList();
     document.querySelector<HTMLElement>("#more-menu")!.hidden = true;
   };
-  document.querySelector("#lang-toggle")!.addEventListener("click", toggleLang);
-  document.querySelector("#lang-toggle-mobile")!.addEventListener("click", toggleLang);
+  document.querySelector("#lang-switch")!.addEventListener("click", (ev) => {
+    const btn = (ev.target as HTMLElement).closest<HTMLButtonElement>("[data-lang]");
+    if (!btn || !isLang(btn.dataset.lang)) return;
+    setLang(btn.dataset.lang);
+  });
   document.querySelector("#search-toggle")!.addEventListener("click", () => {
     document.querySelector(".topbar")!.classList.toggle("search-open");
     if (document.querySelector(".topbar")!.classList.contains("search-open")) searchInput.focus();

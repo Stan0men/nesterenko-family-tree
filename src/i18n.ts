@@ -1,10 +1,46 @@
 export type Lang = "uk" | "en";
 
+export const LANG_KEY = "nesterenko-lang";
+
+export function isLang(value: string | null | undefined): value is Lang {
+  return value === "uk" || value === "en";
+}
+
+function prefersUkrainian(languages: readonly string[]): boolean {
+  return languages.some((item) => {
+    const code = item.toLowerCase();
+    return code === "uk" || code.startsWith("uk-") || code === "ru" || code.startsWith("ru-");
+  });
+}
+
+export function resolveLang(input: {
+  search?: string;
+  saved?: string | null;
+  languages?: readonly string[];
+}): Lang {
+  const params = new URLSearchParams(input.search ?? "");
+  const fromUrl = params.get("lang");
+  if (isLang(fromUrl)) return fromUrl;
+  if (isLang(input.saved)) return input.saved;
+  return prefersUkrainian(input.languages ?? []) ? "uk" : "en";
+}
+
+export function readLang(): Lang {
+  return resolveLang({
+    search: typeof location === "undefined" ? "" : location.search,
+    saved: typeof localStorage === "undefined" ? null : localStorage.getItem(LANG_KEY),
+    languages: typeof navigator === "undefined" ? [] : navigator.languages?.length ? navigator.languages : [navigator.language],
+  });
+}
+
 const STRINGS = {
   uk: {
     eyebrow: "Родовід",
     siteTitle: "Родовідне дерево Олександра Миколайовича Нестеренка",
     shortTitle: "Родовід Нестеренків",
+    pageTitle: "Родовід Нестеренків",
+    metaDescription: "Інтерактивне родовідне дерево Олександра Миколайовича Нестеренка: архівні записи, родинні розповіді та гіпотези.",
+    languageSwitch: "Language / Мова",
     moreMenu: "Меню",
     legendButton: "ⓘ Легенда",
     datesNote: "Дати до 1918 р.: ст. ст. / н. ст.",
@@ -63,7 +99,6 @@ const STRINGS = {
     daughterOf: "Донька",
     husbandLabel: "Чоловік",
     wifeLabel: "Дружина",
-    lang: "EN",
     treeMode: "Дерево",
     listMode: "Список",
     familyOnly: "Дані лише з родинної розповіді. Архівного скана для цієї людини немає.",
@@ -80,6 +115,9 @@ const STRINGS = {
     eyebrow: "Family tree",
     siteTitle: "Family tree of Oleksandr Mykolaiovych Nesterenko",
     shortTitle: "Nesterenko family tree",
+    pageTitle: "Nesterenko family tree",
+    metaDescription: "Interactive family tree of Oleksandr Mykolaiovych Nesterenko: archive records, family accounts, and hypotheses.",
+    languageSwitch: "Language / Мова",
     moreMenu: "Menu",
     legendButton: "ⓘ Legend",
     datesNote: "Dates before 1918: O.S. / N.S.",
@@ -138,7 +176,6 @@ const STRINGS = {
     daughterOf: "Daughter of",
     husbandLabel: "Husband",
     wifeLabel: "Wife",
-    lang: "UA",
     treeMode: "Tree",
     listMode: "List",
     familyOnly: "Family account only. There is no archive scan for this person.",

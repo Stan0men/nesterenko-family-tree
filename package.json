@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "test": "node --experimental-strip-types scripts/test_highlight.ts",
+    "test": "node --experimental-strip-types scripts/test_highlight.ts && node --experimental-strip-types scripts/test_lang.ts",
     "build": "npm test && tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1 --port 4173"
   },
