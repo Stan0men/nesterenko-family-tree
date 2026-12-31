@@ -1,10 +1,10 @@
 import type { LayoutNode, Person } from "./types";
 
-const CARD_W = 168;
-const CARD_H = 88;
+const CARD_W = 196;
+const CARD_H = 108;
 const GAP_X = 12;
 const SIDE_GAP = 72;
-const ROW_H = 124;
+const ROW_H = 144;
 const TOP = 40;
 
 /** Same generation shares a row: paternal left, maternal right, root at the bottom. */
